@@ -1162,6 +1162,62 @@
         {
           "id": "icon-minimize-2",
           "name": "minimize-2.svg"
+        },
+        {
+          "id": "icon-package",
+          "name": "package.svg"
+        },
+        {
+          "id": "icon-hammer",
+          "name": "hammer.svg"
+        },
+        {
+          "id": "icon-download",
+          "name": "download.svg"
+        },
+        {
+          "id": "icon-app-window",
+          "name": "app-window.svg"
+        },
+        {
+          "id": "icon-dustpan",
+          "name": "dustpan.svg"
+        },
+        {
+          "id": "icon-weight",
+          "name": "weight.svg"
+        },
+        {
+          "id": "icon-disc",
+          "name": "disc.svg"
+        },
+        {
+          "id": "icon-ghost",
+          "name": "ghost.svg"
+        },
+        {
+          "id": "icon-mail",
+          "name": "mail.svg"
+        },
+        {
+          "id": "icon-container",
+          "name": "container.svg"
+        },
+        {
+          "id": "icon-braces",
+          "name": "braces.svg"
+        },
+        {
+          "id": "icon-smartphone",
+          "name": "smartphone.svg"
+        },
+        {
+          "id": "icon-bot",
+          "name": "bot.svg"
+        },
+        {
+          "id": "icon-database",
+          "name": "database.svg"
         }
       ]
     }

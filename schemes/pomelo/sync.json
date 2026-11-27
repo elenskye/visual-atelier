@@ -306,6 +306,10 @@
           "src": "marks/icons/alarm-clock.svg"
         },
         {
+          "to": "marks/icons/app-window.svg",
+          "src": "marks/icons/app-window.svg"
+        },
+        {
           "to": "marks/icons/archive-restore.svg",
           "src": "marks/icons/archive-restore.svg"
         },
@@ -344,6 +348,14 @@
         {
           "to": "marks/icons/bookmark.svg",
           "src": "marks/icons/bookmark.svg"
+        },
+        {
+          "to": "marks/icons/bot.svg",
+          "src": "marks/icons/bot.svg"
+        },
+        {
+          "to": "marks/icons/braces.svg",
+          "src": "marks/icons/braces.svg"
         },
         {
           "to": "marks/icons/brain.svg",
@@ -450,6 +462,10 @@
           "src": "marks/icons/compass.svg"
         },
         {
+          "to": "marks/icons/container.svg",
+          "src": "marks/icons/container.svg"
+        },
+        {
           "to": "marks/icons/copy.svg",
           "src": "marks/icons/copy.svg"
         },
@@ -462,12 +478,28 @@
           "src": "marks/icons/database-backup.svg"
         },
         {
+          "to": "marks/icons/database.svg",
+          "src": "marks/icons/database.svg"
+        },
+        {
+          "to": "marks/icons/disc.svg",
+          "src": "marks/icons/disc.svg"
+        },
+        {
           "to": "marks/icons/divider.svg",
           "src": "marks/icons/divider.svg"
         },
         {
+          "to": "marks/icons/download.svg",
+          "src": "marks/icons/download.svg"
+        },
+        {
           "to": "marks/icons/dumbbell.svg",
           "src": "marks/icons/dumbbell.svg"
+        },
+        {
+          "to": "marks/icons/dustpan.svg",
+          "src": "marks/icons/dustpan.svg"
         },
         {
           "to": "marks/icons/ellipsis.svg",
@@ -570,6 +602,10 @@
           "src": "marks/icons/gamepad-2.svg"
         },
         {
+          "to": "marks/icons/ghost.svg",
+          "src": "marks/icons/ghost.svg"
+        },
+        {
           "to": "marks/icons/gift.svg",
           "src": "marks/icons/gift.svg"
         },
@@ -584,6 +620,10 @@
         {
           "to": "marks/icons/grip-vertical.svg",
           "src": "marks/icons/grip-vertical.svg"
+        },
+        {
+          "to": "marks/icons/hammer.svg",
+          "src": "marks/icons/hammer.svg"
         },
         {
           "to": "marks/icons/hard-drive.svg",
@@ -698,6 +738,10 @@
           "src": "marks/icons/luggage.svg"
         },
         {
+          "to": "marks/icons/mail.svg",
+          "src": "marks/icons/mail.svg"
+        },
+        {
           "to": "marks/icons/map-pin.svg",
           "src": "marks/icons/map-pin.svg"
         },
@@ -740,6 +784,10 @@
         {
           "to": "marks/icons/notebook.svg",
           "src": "marks/icons/notebook.svg"
+        },
+        {
+          "to": "marks/icons/package.svg",
+          "src": "marks/icons/package.svg"
         },
         {
           "to": "marks/icons/palette.svg",
@@ -854,6 +902,10 @@
           "src": "marks/icons/sliders-horizontal.svg"
         },
         {
+          "to": "marks/icons/smartphone.svg",
+          "src": "marks/icons/smartphone.svg"
+        },
+        {
           "to": "marks/icons/smile.svg",
           "src": "marks/icons/smile.svg"
         },
@@ -960,6 +1012,10 @@
         {
           "to": "marks/icons/wand-sparkles.svg",
           "src": "marks/icons/wand-sparkles.svg"
+        },
+        {
+          "to": "marks/icons/weight.svg",
+          "src": "marks/icons/weight.svg"
         },
         {
           "to": "marks/icons/wikilink.svg",

@@ -7,9 +7,11 @@
 //   rect   圆角方块 [[x, y, w, h, r], …]
 //   dots   实心小点 [[cx, cy, r], …]
 //   name   中文名
-//   for    它替换的 Lucide 图标（Pomelo 里现在用的名字）；没有的是外框自己的
-//   batch  第几批验收：1 是到处都有的（方向、增删改、文件、状态），2 是指东西的（模块、标签、自建模块能选的），3 是见字如面的格式条和左栏
-import { P, circle, rrect, handStroke, handFill, f } from '../../../tooling/handmade/line.mjs';
+//   for    它替换的 Lucide 图标（Pomelo 里现在用的名字）；没有的是外框自己的。第 4 批的 Dustpan 是 Pomelo 起的名字，Lucide 没有
+//   batch  第几批验收：1 是到处都有的（方向、增删改、文件、状态），2 是指东西的（模块、标签、自建模块能选的），3 是见字如面的格式条和左栏，
+//          4 是 DevJanitor「清理」「环境」两页的类别徽章
+// 小点（dots）的半径至少 0.95：handFill 每三个取样点留一个，0.9 及更小只剩两个点、没有面积，看不见；0.95–1.3 是三个点（圆头的小三角，越小越扁），1.35 起是四个点。
+import { P, circle, rrect, rotate, move, cmdsToD, handStroke, handFill, f } from '../../../tooling/handmade/line.mjs';
 
 const FILE = 'M6 3.5 L14 3.5 L18.5 8 L18.5 20.5 L6 20.5 Z M14 3.5 L14 8 L18.5 8';
 const FOLDER = 'M3.5 6 L9.5 6 L11.5 8.5 L20.5 8.5 L20.5 18.5 L3.5 18.5 Z';
@@ -51,6 +53,28 @@ const petals = Array.from({ length: 5 }, (_, i) => {
   const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
   return [Number(f(12 + Math.cos(a) * 3.9)), Number(f(8.8 + Math.sin(a) * 3.9)), 2.1];
 });
+// ---- 第 4 批用的 ----
+// 画正的再歪：绕 (12, 12) 转 deg 度（顺时针为正），再挪 (dx, dy) 放回正中；小点照同样转
+const turn = (d, deg, dx = 0, dy = 0) => cmdsToD(move(rotate(P(d), 12, 12, deg), dx, dy));
+const turnDot = ([x, y, r], deg, dx = 0, dy = 0) => {
+  const a = (deg * Math.PI) / 180;
+  return [Number(f(12 + (x - 12) * Math.cos(a) - (y - 12) * Math.sin(a) + dx)), Number(f(12 + (x - 12) * Math.sin(a) + (y - 12) * Math.cos(a) + dy)), r];
+};
+const arcLine = (cx, cy, r, a0, a1, n = 10) => `M${Array.from({ length: n + 1 }, (_, i) => {
+  const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
+  return `${f(cx + r * Math.cos(t))} ${f(cy + r * Math.sin(t))}`;
+}).join(' L')}`;
+// 小幽灵：圆顶，下摆三个往下鼓的弧
+const GHOST = `M5.5 18.2 L5.5 11 C5.5 7 8.4 4 12 4 C15.6 4 18.5 7 18.5 11 L18.5 18.2 ${Array.from({ length: 31 }, (_, i) => {
+  const t = i / 30;
+  return `L${f(18.5 - 13 * t)} ${f(18.2 + 1.8 * Math.abs(Math.sin(Math.PI * 3 * t)))}`;
+}).join(' ')}`;
+// 锤子：竖着画（锤头在上，左边平头、右边羊角），再往右歪 40°
+const HAMMER = 'M6 4.5 L13.8 4.5 C16 4.5 17.8 5.5 19 7.4 C17.3 7.2 15.6 7.7 13.8 8.6 L6 8.6 Z M10.6 8.6 L10.6 18.8 C10.6 19.6 11.2 20.2 12 20.2 C12.8 20.2 13.4 19.6 13.4 18.8 L13.4 8.6';
+// 簸箕：正面看（前沿宽、后面一道拱起的罩子、中间一根把），往左歪 10°；三粒碎屑在簸箕里
+const DUSTPAN = 'M4.5 19 L19.5 19 L17 11 C15.6 8.6 8.4 8.6 7 11 Z M7 11 L17 11 M12 9.2 L12 4';
+// 数据库的顶，和「备份」database-backup 的顶一样
+const DB_TOP = 'M4.5 6.5 C4.5 4.8 8 3.8 12 3.8 C16 3.8 19.5 4.8 19.5 6.5 C19.5 8.2 16 9.2 12 9.2 C8 9.2 4.5 8.2 4.5 6.5 Z';
 
 export const UI_ICONS = {
   // ---------- 第一批：方向、增删改、文件、状态 ----------
@@ -226,6 +250,21 @@ export const UI_ICONS = {
   fold: { name: '折叠', for: ['ListCollapse'], batch: 3, d: 'M3.4 6.1 L6.2 9.1 L9 6.1 M3.4 17.9 L6.2 14.9 L9 17.9 M13 6 Q17.1 6.1 21 5.9 M13 12.1 L21 12 M13 18.1 L19.5 17.9' }, // Codex b28c553（站主 11-16 挑，0.9.0）
   'tag-off': { name: '没标签', for: ['TagOff'], batch: 3, d: 'M4 4.5 L11.5 4.5 L20 13 L13 20 L4 11.5 Z M3.5 20.5 L20.5 3.5', dots: [[7.7, 8.2, 1.1]] },
   'minimize-2': { name: '缩小', for: ['Minimize2'], batch: 3, d: 'M19.5 4.5 L14 10 M14 4.5 L14 10 L19.5 10 M4.5 19.5 L10 14 M10 19.5 L10 14 L4.5 14' },
+  // ---- batch 4：DevJanitor「清理」「环境」两页的类别徽章（Pomelo 1.1.5；站主 2026-11-27 在对话里授权直接定，没在 bench 过目） ----
+  package: { name: '依赖包', for: ['Package'], batch: 4, d: 'M4 9 L15.5 9 L15.5 20.5 L4 20.5 Z M4 9 L8.5 4.5 L20 4.5 L15.5 9 M20 4.5 L20 16 L15.5 20.5 M9.75 9 L14.25 4.5 M8.2 9 L8.2 12.8 L11.3 12.8 L11.3 9' },
+  hammer: { name: '锤子', for: ['Hammer'], batch: 4, d: turn(HAMMER, 40, -0.8, 1.5) },
+  download: { name: '下载', for: ['Download'], batch: 4, d: 'M12 3.5 L12 14.5 M7.5 10 L12 14.5 L16.5 10 M4 14 L4 17.5 C4 18.9 5.1 20 6.5 20 L17.5 20 C18.9 20 20 18.9 20 17.5 L20 14' },
+  'app-window': { name: 'App 窗口', for: ['AppWindow'], batch: 4, d: 'M3.5 9.8 L20.5 9.8', rect: [[3.5, 4.5, 17, 15, 2.5]], dots: [[6.9, 7.15, 1.15], [9.9, 7.15, 1.15]] },
+  dustpan: { name: '簸箕', for: ['Dustpan'], batch: 4, d: turn(DUSTPAN, -10, 0, -0.5), dots: [[9, 16.1, 1.25], [12.4, 16.5, 1], [10.9, 13.7, 0.95]].map((p) => turnDot(p, -10, 0, -0.5)) },
+  weight: { name: '秤砣', for: ['Weight'], batch: 4, d: 'M7.5 9 L16.5 9 C17.4 9 18 9.5 18.2 10.3 L20.2 18 C20.4 19 19.8 19.8 18.8 19.8 L5.2 19.8 C4.2 19.8 3.6 19 3.8 18 L5.8 10.3 C6 9.5 6.6 9 7.5 9 Z M7.9 12.4 L7.3 15', o: [[12, 5.8, 2.3]] },
+  disc: { name: '光盘', for: ['Disc3'], batch: 4, d: arcLine(12, 12, 5.3, 200, 255), o: [[12, 12, 8.5], [12, 12, 2.2]] },
+  ghost: { name: '小幽灵', for: ['Ghost'], batch: 4, d: GHOST, dots: [[9.6, 11.2, 1.1], [14.4, 11.2, 1.1]] },
+  mail: { name: '信封', for: ['Mail'], batch: 4, d: 'M4.5 7.5 L12 13 L19.5 7.5', rect: [[3.5, 5.5, 17, 13, 2.5]] },
+  container: { name: '集装箱', for: ['Container'], batch: 4, d: 'M3 9 L15.5 9 L15.5 19.5 L3 19.5 Z M3 9 L8 5 L20.5 5 L15.5 9 M20.5 5 L20.5 15.5 L15.5 19.5 M6.2 11.8 L6.2 16.7 M9.25 11.8 L9.25 16.7 M12.3 11.8 L12.3 16.7' },
+  braces: { name: '花括号', for: ['Braces'], batch: 4, d: 'M8.5 4 C6.5 4 6 5 6 6.5 L6 9.5 C6 11 5.3 12 4 12 C5.3 12 6 13 6 14.5 L6 17.5 C6 19 6.5 20 8.5 20 M15.5 4 C17.5 4 18 5 18 6.5 L18 9.5 C18 11 18.7 12 20 12 C18.7 12 18 13 18 14.5 L18 17.5 C18 19 17.5 20 15.5 20' },
+  smartphone: { name: '手机', for: ['Smartphone'], batch: 4, d: 'M10.5 17.8 L13.5 17.8', rect: [[6.5, 3, 11, 18, 2.6]] },
+  bot: { name: '小机器人', for: ['Bot'], batch: 4, d: 'M12 8 L12 5.4 M5 13.5 L3.2 13.5 M19 13.5 L20.8 13.5 M10 16.2 C11.3 17 12.7 17 14 16.2', rect: [[5, 8, 14, 11, 3]], dots: [[12, 4.2, 1.25], [9.3, 12.6, 1.15], [14.7, 12.6, 1.15]] },
+  database: { name: '数据库', for: ['Database'], batch: 4, d: `${DB_TOP} M4.5 6.5 L4.5 17.5 C4.5 19.2 8 20.2 12 20.2 C16 20.2 19.5 19.2 19.5 17.5 L19.5 6.5 M4.5 12 C4.5 13.7 8 14.7 12 14.7 C16 14.7 19.5 13.7 19.5 12` },
 };
 export const UI_ICON_ORDER = Object.keys(UI_ICONS);
 

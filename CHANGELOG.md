@@ -2,6 +2,13 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-11-27 · Pomelo 1.0.2：DevJanitor 的 14 个界面小图标（Pomelo 的会话；非本体，仓库还是 1.0.3）
+
+- **第 4 批界面小图标**（`schemes/pomelo/marks/icons.mjs`，一共 182 个）：DevJanitor「清理」「环境」两页的类别徽章：依赖包 `package`、锤子 `hammer`、下载 `download`、App 窗口 `app-window`、簸箕 `dustpan`（三粒碎屑，和 DevJanitor 的扫帚一对）、秤砣 `weight`、光盘 `disc`、小幽灵 `ghost`、信封 `mail`、集装箱 `container`、花括号 `braces`、手机 `smartphone`、小机器人 `bot`、数据库 `database`（和「备份」同一个顶）。`for` 是 Pomelo 取用的 Lucide 名字，簸箕的 `Dustpan` 是 Pomelo 起的。站主 2026-11-27 在对话里授权 Pomelo 的会话照方案直接定、直接发，没在 bench 过目，`manifest.json` 记成 approved。
+- **发现**：实心小点 `dots` 半径 0.9 及以下画不出来（`handFill` 每三个取样点留一个，只剩两个点、没有面积）；批过的磁盘、日历、是什么、问我四个图标里 0.9 的小点因此一直看不见。批过的几何不改，写进 `icons.mjs` 开头和 `DESIGN.md` §6。
+- **Design System**：源跟着改（`system.json` 的 Icons 加 14 个，三处说明改成 182 个）；云端没发（默认只在本地），所以本地构建没写 index，bench 按记录补、新图标不列。
+- **验证**：`node tooling/handmade/marks.mjs --check` 一致；14 个在 16、20、24、72 号、明暗下截图，和现有的并排看过；`npm run all` 全过（Pomelo 资产 525/525）。tag `pomelo-v1.0.2`。
+
 ## 1.0.3 · 2026-11-27 · 用 Atelier 的项目有全部权限，四个仓库的规则对齐（在 pith 环境里做）
 
 - **权限**（站主 2026-11-27，取代 11-26「各管自己那块」）：Pomelo、Peck、Pith 这些用 Atelier 的项目，对本仓库有全部权限：本体（`bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录、`package.json`）和自己负责的那块都能直接改、照本仓库的规矩提交、打 tag，不用问；只有改别家的方案、给 Atelier 加新功能先问站主，修小毛病按 1.0.x 直接做。用到本仓库之前先读 `CLAUDE.md`。写在 `CLAUDE.md`「几个会话怎么分」，`docs/sessions.md`、`ROADMAP.md`「授权记录」、`schemes/peck/CLAUDE.md` 跟着改。

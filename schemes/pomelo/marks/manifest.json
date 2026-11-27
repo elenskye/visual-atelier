@@ -4491,6 +4491,258 @@
       },
       "notes": "兴趣 · pink；外面设 --mark-color、--mark-color-soft 能换成别的分类色",
       "sha256": "0ac99186ab74b0d1f4627bd32430c390f9a7826f59d13a3cee1ba8c71c3b5f6c"
+    },
+    {
+      "id": "icon-package",
+      "title": "图标 · 依赖包",
+      "file": "icons/package.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Package",
+      "sha256": "830b7c9e277a52aeab67776d8db11973c357d406cd7e1837b5127504387888b0"
+    },
+    {
+      "id": "icon-hammer",
+      "title": "图标 · 锤子",
+      "file": "icons/hammer.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Hammer",
+      "sha256": "1388ba718f3b6a8e4efd8c5114c726ca862ac2010be10d65b9d48b1fb4808605"
+    },
+    {
+      "id": "icon-download",
+      "title": "图标 · 下载",
+      "file": "icons/download.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Download",
+      "sha256": "868e134a916d5db1127dc0a555af72b520190352cf99251139314b19e115c05e"
+    },
+    {
+      "id": "icon-app-window",
+      "title": "图标 · App 窗口",
+      "file": "icons/app-window.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 AppWindow",
+      "sha256": "517774bbe37fc42f8bd1c657dac841bc66072faf5c816a58f93b6098f63b0965"
+    },
+    {
+      "id": "icon-dustpan",
+      "title": "图标 · 簸箕",
+      "file": "icons/dustpan.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Dustpan",
+      "sha256": "221c7a550b80da047973de6c644f89819c781b8fb257c2addf4a12b1fd96d7d4"
+    },
+    {
+      "id": "icon-weight",
+      "title": "图标 · 秤砣",
+      "file": "icons/weight.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Weight",
+      "sha256": "d978b440ba66da0ab725b53c70c7f47ec66883b461f357f6118883298f3f3bad"
+    },
+    {
+      "id": "icon-disc",
+      "title": "图标 · 光盘",
+      "file": "icons/disc.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Disc3",
+      "sha256": "18a76a9ce59e51da721b419801d54e7031fea5fd3e500277cf896e1b6e8a9579"
+    },
+    {
+      "id": "icon-ghost",
+      "title": "图标 · 小幽灵",
+      "file": "icons/ghost.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Ghost",
+      "sha256": "9b7c6dfb5c02d22f0bafd1adf899d794254f9eb3842d9e522ba3d1f23845a07f"
+    },
+    {
+      "id": "icon-mail",
+      "title": "图标 · 信封",
+      "file": "icons/mail.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Mail",
+      "sha256": "85423b70ec9a8f3f27d90fd7d45293fac89586b3e9de50c06d0b6ed4494445ae"
+    },
+    {
+      "id": "icon-container",
+      "title": "图标 · 集装箱",
+      "file": "icons/container.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Container",
+      "sha256": "2a38d1f1febe0c17a2f0671779148bcebf2d8b692c180dd02875a1df2f70b13c"
+    },
+    {
+      "id": "icon-braces",
+      "title": "图标 · 花括号",
+      "file": "icons/braces.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Braces",
+      "sha256": "02989e4c884c82f8ce7245cd1cca74dbee13b0ee4c976da52fa633a4900736ab"
+    },
+    {
+      "id": "icon-smartphone",
+      "title": "图标 · 手机",
+      "file": "icons/smartphone.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Smartphone",
+      "sha256": "84db128c8d7d1931cb3c199e93474a50fea684b92de1336ffa24536b86a1a03e"
+    },
+    {
+      "id": "icon-bot",
+      "title": "图标 · 小机器人",
+      "file": "icons/bot.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Bot",
+      "sha256": "c37e696c7bb18a25e8e958704b1d6a5427e46ab47bf4edd8d150563f5386794b"
+    },
+    {
+      "id": "icon-database",
+      "title": "图标 · 数据库",
+      "file": "icons/database.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-11-27 在对话里授权直接定（Pomelo 1.1.5 DevJanitor「清理」「环境」的类别徽章），没在 bench 过目",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 4 批；替换 Lucide 的 Database",
+      "sha256": "35604427e0156878429dbbe025014211777b810cdedfd0c323d43be024c73e84"
     }
   ]
 }
