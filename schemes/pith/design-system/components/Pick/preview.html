@@ -1,0 +1,46 @@
+<!-- @dsCard group="控件" height=380 width=960 subtitle="两层选框（待批）：输入框下面一行字的、设置里有框的；打开的弹出层（左边几家、右边这一家的模型）" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Pick</title>
+<style>
+  html, body { margin: 0; }
+  .demo { display: flex; gap: 48px; padding: 24px 32px; }
+  .lb { margin: 0 0 10px; font: 700 11px/1 var(--font-sans); letter-spacing: .1em; color: var(--color-text-4); }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pith-pick-pop.is-demo { position: static; animation: none; width: 460px; height: 270px; }
+</style>
+</head>
+<body class="pith">
+<div class="demo">
+  <div class="col">
+    <p class="lb">按钮</p>
+    <button class="pith-pick pith-pick--line"><span>Claude Sonnet 5.5</span><em>想 · 中</em></button>
+    <button class="pith-pick pith-pick--line is-open"><span>DeepSeek V4</span><em class="is-mock">模拟</em></button>
+    <button class="pith-pick pith-pick--field" style="width:300px"><span class="pith-pick-p">Anthropic</span><span class="pith-pick-m">Claude Opus 5.5</span></button>
+  </div>
+  <div class="col">
+    <p class="lb">打开</p>
+    <div class="pith-pick-pop is-demo">
+      <div class="pith-pick-cols">
+        <div class="pith-pick-side">
+          <button class="pith-pick-group is-side is-on"><i class="is-ready"></i><span>Anthropic</span></button>
+          <button class="pith-pick-group"><i class="is-ready"></i><span>OpenAI</span></button>
+          <button class="pith-pick-group"><i></i><span>Google</span></button>
+          <button class="pith-pick-group"><i class="is-ready"></i><span>DeepSeek</span></button>
+        </div>
+        <div class="pith-pick-stack">
+          <div class="pith-pick-list is-side">
+            <button class="pith-pick-item is-on"><b>Claude Sonnet 5.5</b><span><em>想 · 中</em><em>$3 / $15</em></span></button>
+            <button class="pith-pick-item is-active"><b>Claude Opus 5.5</b><span><em>想 · 深</em><em>$5 / $25</em></span></button>
+            <button class="pith-pick-item"><b>Claude Haiku 5.5</b><span><em>能关</em><em>$1 / $5</em></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pith-pick-foot"><button class="pith-link">在设置里管各家 →</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

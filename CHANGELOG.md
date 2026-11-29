@@ -2,6 +2,13 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-11-29 · Pith 1.4.0：两层选框 Pick（Pith 的会话；非本体，仓库还是 1.0.3）
+
+- **两层选框 `Pick`**（待批）：先一家、再这一家的模型，从 Pith 1.1.0 验收时的「选模型」来（Pith `decisions/0041`），样式从 Pith 的 `app.css` 搬进 `bundle.css`（`pith-pick-*`），组件页 `components/Pick/`。顺手改了一处：没密钥时那一行提示原来是珊瑚色的字，改成绯红（珊瑚不写字）。
+- **`pith-link` 不能点时变淡**（以前没有样子）；`Select` 的 README 写了定位：列表按内容定宽、放不下翻过去，量宽要量排版的宽（出场动画缩着 0.985，`getBoundingClientRect` 量出来短几个像素、最后一个字被省略）。Pith 里所有弹出层用同一套定位（`useAnchoredPop`）。
+- **DESIGN.md**：第 5 节控件写进 `Pick` 和一套定位；第 7 节写洇开的圈里跟着整页轻轻漾（Pith 那边的做法）；第 9 节写设置页的块是 Pith 自己的版面。
+- **验证**：`npm run qa -- --scheme pith` 168 项全过；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题，`Pick` 的截图看过。云端没发（默认只在本地）。tag `pith-v1.4.0`，站主同意后同步进 Pith 1.2.0。
+
 ## 2026-11-27 · Pomelo 1.0.2：DevJanitor 的 14 个界面小图标（Pomelo 的会话；非本体，仓库还是 1.0.3）
 
 - **第 4 批界面小图标**（`schemes/pomelo/marks/icons.mjs`，一共 182 个）：DevJanitor「清理」「环境」两页的类别徽章：依赖包 `package`、锤子 `hammer`、下载 `download`、App 窗口 `app-window`、簸箕 `dustpan`（三粒碎屑，和 DevJanitor 的扫帚一对）、秤砣 `weight`、光盘 `disc`、小幽灵 `ghost`、信封 `mail`、集装箱 `container`、花括号 `braces`、手机 `smartphone`、小机器人 `bot`、数据库 `database`（和「备份」同一个顶）。`for` 是 Pomelo 取用的 Lucide 名字，簸箕的 `Dustpan` 是 Pomelo 起的。站主 2026-11-27 在对话里授权 Pomelo 的会话照方案直接定、直接发，没在 bench 过目，`manifest.json` 记成 approved。

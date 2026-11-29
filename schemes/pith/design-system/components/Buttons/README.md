@@ -4,4 +4,4 @@
 
 链接：强调色的字、无衬线粗体（`pith-link`），悬停上浮 1px、珊瑚色下划线从两端收拢。
 
-小一号的 `pith-button--s`（面板里、弹窗里的小动作）；删除这类危险的 `pith-button--danger`（绯红）；危险的链接 `pith-link is-danger`。不能点的按钮变淡（`:disabled`）。
+小一号的 `pith-button--s`（面板里、弹窗里的小动作）；删除这类危险的 `pith-button--danger`（绯红）；危险的链接 `pith-link is-danger`。不能点的按钮、链接都变淡（`:disabled`；链接的 1.4.0 补上）。
