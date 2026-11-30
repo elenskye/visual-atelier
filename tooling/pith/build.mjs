@@ -63,7 +63,7 @@ const svgFile = (inner, cls) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox
 
 const approved = '站主 2026-11-24 验收 Pith Explore EX11（「验收完毕，开始做优化页、建 schemes/pith/」）';
 const src = { generator: 'tooling/pith/build.mjs', geometry: 'tooling/pith/glyphs.mjs', rules: 'schemes/pith/DESIGN.md §4' };
-const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab 作品'], ['answer', '存下的回答']];
+const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab 作品'], ['answer', '存下的回答'], ['image', '图片']];
 const STAGES = [['seed', '发芽'], ['sprout', '生长'], ['evergreen', '常青']];
 const ICONS = [['kb', '知识库', '叶序：一根茎上三片互生的叶，顶上一颗珊瑚色的芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，环心是珊瑚色的髓'], ['new', '新对话', '一颗芽从横线上长起来'], ['search', '搜索 ⌘K', '放大镜，镜里一颗种子'], ['send', '发送', '一根细线推着实心的箭头']];
 
@@ -86,7 +86,9 @@ add('home-leaf', '首页 · 叶子', 'garden/leaf.svg', leafFile(leafMark()), {
   use: '首页的背景（V1「生长」）：放在 color-accent 里（color: var(--color-accent)），叶面、叶脉、叶缘的淡度写在文件里，芽的底是 color-page。坐标是 1280×800 窗口里的（主脉 y = 448，和对话框的中线对齐）。打开时的生长动画还没做成零件，照画布 R1 的首页（canvases/pith-explore/src/garden.mjs）。Design System 的封面也用它。',
 });
 for (const [id, t, use] of ICONS) add(`icon-${id}`, `图标 · ${t}`, `icons/${id}.svg`, svgFile(ICON[id], `pith-icon pith-icon--${id}`), { use });
-TYPES.forEach(([id, t]) => add(`type-${id}`, `记录 · ${t}`, `types/${id}.svg`, svgFile(TYPE[id], `pith-type pith-type--${id}`), { use: `知识库卡片的类型标签（16px，第二色）：${t}` }));
+// 图片（1.5.0，Pith 1.3.0 第 6 期）还没批
+const PENDING = { image: { status: 'proposed', approved: undefined, notes: '1.5.0 加的，待批：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）' } };
+TYPES.forEach(([id, t]) => add(`type-${id}`, `记录 · ${t}`, `types/${id}.svg`, svgFile(TYPE[id], `pith-type pith-type--${id}`), { use: `知识库卡片的类型标签（16px，第二色）：${t}`, ...PENDING[id] }));
 STAGES.forEach(([id, t], k) => add(`stage-${id}`, `生长阶段 · ${t}`, `stages/${id}.svg`, svgFile(STAGE[k], `pith-stage pith-stage--${id}`), { use: '交付卡、知识库卡片上的生长阶段（强调色）；界面不写阶段的名字' }));
 for (const a of AGENTS) add(`agent-${a.id}`, `Agent · ${a.name}`, `agents/${a.id}.svg`, svgFile(a.g, `pith-agent pith-agent--${a.id}`), { use: `${a.when}。状态行：「${a.line}」。动画在 motion/agents/（${a.dur}）` });
 

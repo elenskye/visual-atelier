@@ -4,7 +4,7 @@ Pith 的图形，全部由 `node tooling/pith/build.mjs` 从 `tooling/pith/glyph
 
 - `logo/`：`pith.svg` 蕨芽 Logo；`pith-grow.svg` 会长的那一版（只在 `motion/logo-grow/` 用）；`app-icon.svg` App 图标（颜色写死，纸与海）。
 - `icons/`：顶栏三个（kb、lib、set）、界面三个（new、search、send）。
-- `types/`：知识库的十种记录。`stages/`：生长阶段（seed、sprout、evergreen）。
+- `types/`：知识库的十一种记录（`image` 图片 1.5.0 加的，待批）。`stages/`：生长阶段（seed、sprout、evergreen）。
 - `agents/`：十四个 Agent 图标的静止样子（会动的在 `motion/agents/`）。
 - `garden/`：`leaf.svg` 首页的那片叶子（主脉、十对侧脉、叶缘、五颗芽，1280×800 窗口里的坐标，裁到叶子那一块）；放在 `color-accent` 里用，淡度写在文件里。Design System 的封面也用它。
 

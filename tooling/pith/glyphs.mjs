@@ -91,7 +91,7 @@ const SEARCH = `<g class="t"><path class="so" fill-rule="evenodd" d="M20 6A14 14
 const SEND = `<g class="t">${st('M6 24L32 24')}<path class="so" d="M27.5 12L44 24L27.5 36L31.6 24Z"/></g>`;
 export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND };
 
-// ---------- 知识库里的十种记录 ----------
+// ---------- 知识库里的十一种记录（图片 1.5.0 加的） ----------
 export const TYPE = {
   full: `<g class="t"><path class="co" d="M25.6 7L20.6 7C14 7 9.6 11.4 9.6 17C9.6 22.6 14 27 20.6 27L25.6 27Z"/>${rect(23, 7, 4.6, 34)}${rect(31.6, 7, 2.4, 34, 0.4)}${rect(23, 7, 11, 2.6, 0.3)}</g>`,
   excerpt: `<g class="t">${[[0, 'so'], [15, 'co']].map(([dx, c]) => `<g transform="translate(${dx} 0)"><circle class="${c}" cx="16.5" cy="28" r="6"/><path class="${c}" d="M10.6 27.4C10 18.6 13.4 13.2 20.4 9.6L21.8 11.6C17.2 14.4 15.4 18 15.8 22Z"/></g>`).join('')}</g>`,
@@ -103,6 +103,8 @@ export const TYPE = {
   report: `<g class="t"><path class="so" fill-rule="evenodd" d="M24 6A18 18 0 1 1 24 42A18 18 0 1 1 24 6ZM24 9.4A14.6 14.6 0 1 0 24 38.6A14.6 14.6 0 1 0 24 9.4Z"/><path class="co" d="M14.2 24.6L17.6 21.2L21.6 25.2L30.6 15.4L34 18.8L21.6 32.2Z"/></g>`,
   wonder: `<g class="t">${rect(9.4, 27, 5, 14, 0.4)}${ball(11.9, 23.4, 3.4, 'so')}${rect(21.5, 19, 5, 22, 0.4)}${ball(24, 15.4, 3.4, 'so')}${rect(33.6, 12, 5, 29, 0.4)}${ball(36.1, 8.4, 3.4)}${st('M5 43L43 43')}</g>`,
   answer: `<g class="t"><path class="so" d="M10 9L38 9C40.2 9 42 10.8 42 13L42 30C42 32.2 40.2 34 38 34L22 34L13 42L14 34L10 34C7.8 34 6 32.2 6 30L6 13C6 10.8 7.8 9 10 9Z"/>${leaf([33, 12], [37.6, 2.4], 3.4, { rib: false, cls: 'co' })}</g>`,
+  // 图片（1.5.0，Pith 1.3.0 第 6 期，待批）：粗框（实心的铅字框），框里一大一小两片叶从底边长起来，左上一颗珊瑚色的太阳
+  image: `<g class="t"><path class="so" fill-rule="evenodd" d="M5.5 8.5L42.5 8.5L42.5 39.5L5.5 39.5ZM10 13L10 35L38 35L38 13Z"/>${leaf([16.6, 35], [12.2, 21.4], 3.8, { rib: false })}${leaf([21, 35], [33, 19.6], 5.6)}${ball(19.6, 18.4, 3)}</g>`,
 };
 
 /** 生长阶段：一颗珊瑚色的种子 → 四瓣 → 八瓣，芯一直是珊瑚色。

@@ -347,6 +347,22 @@
       "sha256": "a7b5fb1bbe7fc2a5ec8c4042a2d822d2c4fd2c4d3372b15f0836c3c112579c25"
     },
     {
+      "id": "type-image",
+      "title": "记录 · 图片",
+      "file": "types/image.svg",
+      "kind": "svg",
+      "status": "proposed",
+      "colorMode": "currentColor",
+      "use": "知识库卡片的类型标签（16px，第二色）：图片",
+      "notes": "1.5.0 加的，待批：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "5bcf20584052cbdffec483de5c7a3b729ee2d2ba4a89109c7dafd59b3bfc655c"
+    },
+    {
       "id": "stage-seed",
       "title": "生长阶段 · 发芽",
       "file": "stages/seed.svg",

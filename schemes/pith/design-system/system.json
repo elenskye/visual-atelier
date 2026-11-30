@@ -98,6 +98,10 @@
         {
           "id": "type-answer",
           "name": "pith-type-answer.svg"
+        },
+        {
+          "id": "type-image",
+          "name": "pith-type-image.svg"
         }
       ]
     },
