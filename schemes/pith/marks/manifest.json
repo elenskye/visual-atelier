@@ -351,10 +351,11 @@
       "title": "记录 · 图片",
       "file": "types/image.svg",
       "kind": "svg",
-      "status": "proposed",
+      "status": "approved",
+      "approved": "站主 2026-11-30 在 Pith 1.3.0 第 6 期的对话里看了图批的",
       "colorMode": "currentColor",
       "use": "知识库卡片的类型标签（16px，第二色）：图片",
-      "notes": "1.5.0 加的，待批：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）",
+      "notes": "1.5.0 加的：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",

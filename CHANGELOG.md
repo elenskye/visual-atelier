@@ -4,9 +4,9 @@
 
 ## 2026-11-30 · Pith 1.5.0：第十一种记录「图片」的类型图标（Pith 的会话；非本体，仓库还是 1.0.3）
 
-- **`types/image`**（待批，`manifest.json` 记 `proposed`）：Pith 1.3.0 知识库收图片以后一直借扫描件的图标。照「铅字 × 数字花园」画：实心的粗框，框里一大一小两片叶从底边长起来（大的带叶脉），左上一颗珊瑚色的太阳。几何在 `tooling/pith/glyphs.mjs`，`build.mjs` 写出 SVG；画了四种（叶、山、两片叶、太阳在右），15px 下叶加铅笔的那种像「编辑」、山太像所有 App，挑了这个，框加粗到和别的类型图标一样重。
+- **`types/image`**（站主 11-30 看了图批的）：Pith 1.3.0 知识库收图片以后一直借扫描件的图标。照「铅字 × 数字花园」画：实心的粗框，框里一大一小两片叶从底边长起来（大的带叶脉），左上一颗珊瑚色的太阳。几何在 `tooling/pith/glyphs.mjs`，`build.mjs` 写出 SVG；画了四种（叶、山、两片叶、太阳在右），15px 下叶加铅笔的那种像「编辑」、山太像所有 App，挑了这个，框加粗到和别的类型图标一样重。
 - **跟着改**：`DESIGN.md` 第 5、6 节「十一种记录」；Design System 的 Records、Icons 预览、KnowledgeCard 的说明，`system.json` 的 Records 加一项。
-- **验证**：`node tooling/pith/build.mjs --check` 一致（38 个资产）；`npm run qa -- --scheme pith` 170 项全过；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题，Icons 那张看过、和别的十种并排 15px 和 96px 明暗都看过。云端没发（默认只在本地）。tag `pith-v1.5.0`，站主同意后同步进 Pith 1.3.0。
+- **验证**：`node tooling/pith/build.mjs --check` 一致（38 个资产）；`npm run qa -- --scheme pith` 170 项全过；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题，Icons 那张看过、和别的十种并排 15px 和 96px 明暗都看过。云端没发（默认只在本地）。tag `pith-v1.5.0`，同步进 Pith 1.3.0（站主在对话里说了）。同步清单 `sync.json` 一个个列文件，新图标要加一行，第一次漏了、补上以后重打的 tag（没推过）。
 
 ## 2026-11-29 · Pith 1.4.0：两层选框 Pick（Pith 的会话；非本体，仓库还是 1.0.3）
 
