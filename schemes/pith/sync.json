@@ -98,6 +98,10 @@
           "src": "marks/types/answer.svg"
         },
         {
+          "to": "marks/types/image.svg",
+          "src": "marks/types/image.svg"
+        },
+        {
           "to": "marks/stages/seed.svg",
           "src": "marks/stages/seed.svg"
         },
