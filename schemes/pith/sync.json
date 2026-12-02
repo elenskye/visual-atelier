@@ -2,7 +2,7 @@
   "$note": "同步清单：哪些文件复制到 Pith 的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；dist 取构建产物（dist/pith/ 下），src 取方案里的文件。pith.css 是网页方言的变量（两套配色、明暗，根上 data-palette、data-theme 换），bundle.css 是 Design System 的 pith- 组件样式加全部动效零件，tokens.ts 是同一份 token 的常量；marks/ 是全部已批的 SVG，App 图标另给 1024 的 PNG（tauri icon 用它生成）。字体用 Google Fonts 托管的，不同步（要不要打包见 DESIGN.md 第 8 节）。目标目录整个归同步管，Pith 不手改，里面另写 VERSION、SHA256SUMS 与 README.md。",
   "consumers": {
     "pith": {
-      "root": "~/Documents/GitHub/pith",
+      "root": "~/Documents/Forge/pith",
       "dir": "src/vendor/pith",
       "files": [
         {

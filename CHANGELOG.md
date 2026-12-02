@@ -2,6 +2,12 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-02 · 1.0.4：`~/Documents/GitHub` 改成 `~/Documents/Forge`（Pith 的会话；本体）
+
+- 站主把 `~/Documents/GitHub/` 改名成 `~/Documents/Forge/`（工程级的项目都在这里）。跟着改：`CLAUDE.md`、`ROADMAP.md`、`docs/adoption.md`、`docs/sessions.md`、`tooling/README.md` 和 `tooling/qa/` 两个脚本开头的用法、四套方案 `sync.json` 的 `root`、`schemes/peck/CLAUDE.md`、`schemes/pith/CLAUDE.md`。`history/` 下的旧记录不改。
+- `.claude/launch.json` 里网站和 Pomelo 的路径改成相对的（`../personal-website`、`../pomelo`），再改名不用跟着改。
+- **验证**：`npm test`。
+
 ## 2026-11-30 · Pith 1.5.0：第十一种记录「图片」的类型图标（Pith 的会话；非本体，仓库还是 1.0.3）
 
 - **`types/image`**（站主 11-30 看了图批的）：Pith 1.3.0 知识库收图片以后一直借扫描件的图标。照「铅字 × 数字花园」画：实心的粗框，框里一大一小两片叶从底边长起来（大的带叶脉），左上一颗珊瑚色的太阳。几何在 `tooling/pith/glyphs.mjs`，`build.mjs` 写出 SVG；画了四种（叶、山、两片叶、太阳在右），15px 下叶加铅笔的那种像「编辑」、山太像所有 App，挑了这个，框加粗到和别的类型图标一样重。

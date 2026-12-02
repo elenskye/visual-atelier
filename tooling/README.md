@@ -64,10 +64,10 @@
 | `npm run build:catalog` | 在检查之后重新生成目录页，目录页才会带上检查结果 |
 | `npm run check:ds` | 渲染 Design System 的组件预览自检（需要联网取字体） |
 | `npm run check:canvases -- --canvas pomelo-explore` | 各画布的板和生成器对不对得上（已在 `npm run all` 里）；`--keep` 留下临时目录看差在哪 |
-| `npm run qa -- --origin ~/Documents/GitHub/personal-website` | 质量检查，并只读对照网站现用的文件 |
+| `npm run qa -- --origin ~/Documents/Forge/personal-website` | 质量检查，并只读对照网站现用的文件 |
 | `npm run qa:determinism` | 确定性检查 |
 | `npm run qa:watermark` | 作品水印的检查（已在 `npm run all` 里） |
-| `npm run qa:parity -- --origin ~/Documents/GitHub/personal-website` | 网站现用的动效是否与零件一致 |
+| `npm run qa:parity -- --origin ~/Documents/Forge/personal-website` | 网站现用的动效是否与零件一致 |
 | `npm run sync -- --scheme <方案> --to <消费方> --tag <方案>-v<版本>` | 把已发版本同步到消费方（每次都要站主授权）；`--check` 核对消费方的副本 |
 
 通用参数：`--scheme <名字>` 只处理一个方案，`--out <目录>` 改输出位置，`--verbose` 列出检查的每一项。

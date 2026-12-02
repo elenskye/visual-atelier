@@ -31,7 +31,7 @@
 - **一个 Agent 一个 worktree、一条分支**：分支 `agent/<claude|codex|argon>/<任务>`，worktree 在仓库旁边 `../visual-atelier-<claude|codex|argon>`。站主开工前在主工作区建好（主工作区不切分支），再在各家的 App 里打开那个目录开新会话：
 
   ```bash
-  git -C ~/Documents/GitHub/visual-atelier worktree add ../visual-atelier-codex -b agent/codex/<任务> main
+  git -C ~/Documents/Forge/visual-atelier worktree add ../visual-atelier-codex -b agent/codex/<任务> main
   ```
 
 - **能用的 Git 命令**（都在自己的 worktree 里）：`status`、`diff`、`log`、`show`；`add` 自己改的文件；`commit`（只在自己的分支上）。别的（`push`、`merge`、`reset`、`stash`、`tag`、换分支、删分支或 worktree、改主工作区和别人的文件）都不做，由站主做或站主让 Claude 做。

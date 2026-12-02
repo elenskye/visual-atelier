@@ -1,5 +1,5 @@
 // 质量检查。fail 让进程退出码非 0；warn / info 只提示。
-// 用法：npm run qa  或  npm run qa -- --origin ~/Documents/GitHub/personal-website
+// 用法：npm run qa  或  npm run qa -- --origin ~/Documents/Forge/personal-website
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { existsSync, statSync, readFileSync } from 'node:fs';

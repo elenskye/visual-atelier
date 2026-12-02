@@ -2,7 +2,7 @@
   "$note": "同步清单：哪些文件复制到哪个消费方的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；dist 取构建产物（dist/<方案>/ 下）。tokens/ 和 design-system 的 bundle.js 跟着方案本身的状态（scheme.json 的 status）走，marks/ 的资产照清单里自己的状态（approved 才能同步），App 图标用站主挑的方格纸（2026-11-07）。ds.css 是 Design System 的变量加 bundle.css（组件的样子和 approved 的动效零件，Dawn Plan · Phase 4、5）。目标目录整个归同步管，消费方不手改，里面另写 VERSION、SHA256SUMS 与 README.md。 marks/icons/ 是界面小图标（Dawn Plan · Phase 7）。content-icons.json 是 Vermilion 的内容图标清单（from: vermilion），只给「呦呦漫游」的内容图标选择器用。 atlas/ 是 Atlas 的设计快照（atlas/releases/，冻结以后不改）：一条线（版本前两位一样）只留最新的一份，小修替掉旧的那两行，升了前两位是新的定稿、加两行（站主 2026-11-11）；消费方的旧年度总结照同一条线里最新的那份画。",
   "consumers": {
     "pomelo": {
-      "root": "~/Documents/GitHub/pomelo",
+      "root": "~/Documents/Forge/pomelo",
       "dir": "src/vendor/pomelo",
       "files": [
         {

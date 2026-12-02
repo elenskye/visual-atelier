@@ -52,7 +52,7 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **网站**：默认只读，要改照 `CLAUDE.md`「权限边界」按文件问站主。
 - **用 Atelier 的项目**（站主 2026-11-27）：Pomelo、Peck、Pith 的会话对本仓库有全部权限，照 `CLAUDE.md`「几个会话怎么分」；三家的仓库里也写了（各自 `CLAUDE.md` 讲 visual-atelier 的那一节）。
 - **Pomelo 仓库**：站主 2026-11-07 给的全部开发权限，由 Pomelo 的会话用；本仓库的会话只读，要改先问站主。例外：能写 Pomelo 的 `docs/atelier-sync.md`（站主 2026-11-15；用时再建，Pomelo 做完删）。
-- **Pith 仓库**（`~/Documents/GitHub/pith`）：由 Pith 的会话开发，照它自己的 `CLAUDE.md`；本仓库别的会话对它只读。同步进 Pith 照 `docs/adoption.md`，每次要站主说一声。
+- **Pith 仓库**（`~/Documents/Forge/pith`）：由 Pith 的会话开发，照它自己的 `CLAUDE.md`；本仓库别的会话对它只读。同步进 Pith 照 `docs/adoption.md`，每次要站主说一声。
 - **Codex、Antigravity 的配置**：项目级配置进了仓库（2026-11-15）；用户目录里的没改。
 - **第二条线**：做版的 Agent 能在自己的分支 `agent/<名字>/<任务>` 上提交（站主 2026-11-15 批，`docs/sessions.md`「第二条线」）；现在没有进行中的。
 - **GitHub**：`github.com/elenskye/visual-atelier`（私有，11-24 重建）；每轮由 Agent 自己 commit、打 tag，push（连 tag）由站主做（`CLAUDE.md`「版本与 Git」）。

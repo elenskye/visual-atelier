@@ -6,7 +6,7 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
-        "/Users/elenskye/Documents/GitHub/personal-website",
+        "../personal-website",
         "run",
         "dev",
         "--",
@@ -20,7 +20,7 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
-        "/Users/elenskye/Documents/GitHub/personal-website",
+        "../personal-website",
         "run",
         "preview",
         "--",
@@ -56,7 +56,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--dir",
-        "/Users/elenskye/Documents/GitHub/pomelo",
+        "../pomelo",
         "dev"
       ],
       "port": 1420

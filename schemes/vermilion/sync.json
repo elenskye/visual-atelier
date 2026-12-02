@@ -2,7 +2,7 @@
   "$note": "同步清单：哪些文件复制到哪个消费方的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；src 取方案目录里的源文件，dist 取构建产物（dist/<方案>/ 下），tool 取 tooling/ 下的生成模块（状态跟着 asset 登记的资产走）。目标目录整个归同步管，消费方不手改，里面另写 VERSION、SHA256SUMS 与 README.md。 2026-11-01 起网站不用名字字标与分区装饰（站主决定），这两项不再同步。",
   "consumers": {
     "personal-website": {
-      "root": "~/Documents/GitHub/personal-website",
+      "root": "~/Documents/Forge/personal-website",
       "dir": "src/vendor/vermilion",
       "files": [
         { "to": "graphic.css", "src": "marks/graphic/graphic.css" },

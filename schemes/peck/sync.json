@@ -2,7 +2,7 @@
   "$note": "同步清单：哪些文件复制到 Peck 的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；dist 取构建产物（dist/peck/ 下），src 取方案里的文件。peck.css 是 Design System 的 tokens.css（变量、字体样式、两个字体的 @font-face，字体在 fonts/），bundle.css 是 pk- 组件的样式；DESIGN.md、peck-rules.md、DESIGN-SYSTEM.md 和 components/ 的说明与示例给 Peck 的云端开发看（它看不到本仓库）。目标目录整个归同步管，Peck 不手改，里面另写 VERSION、SHA256SUMS 与 README.md。",
   "consumers": {
     "peck": {
-      "root": "~/Documents/GitHub/personal-cli-studio/peck",
+      "root": "~/Documents/Forge/personal-cli-studio/peck",
       "dir": "src/vendor/peck",
       "files": [
         {

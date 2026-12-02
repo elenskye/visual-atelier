@@ -1,5 +1,5 @@
 // 把动效零件与网站「真实实现」逐帧比较（像素级）。比较哪些、怎么比，写在零件 motion.json 的 parity 里。
-// 用法：npm run qa:parity -- --origin ~/Documents/GitHub/personal-website
+// 用法：npm run qa:parity -- --origin ~/Documents/Forge/personal-website
 import path from 'node:path';
 import { parseArgs, schemesToBuild, schemeDir, readText, loadTokens, motionParts, expandHome, log, isMain } from '../lib/common.mjs';
 import { launchBrowser } from '../lib/browser.mjs';
