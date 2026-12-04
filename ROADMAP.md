@@ -2,9 +2,9 @@
 
 visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各自的仓库）。做完的计划和逐条记录在 `history/`（索引 `history/README.md`），结果的摘要在 `CHANGELOG.md`。方案的版本号各记各的，和仓库的版本号分开。
 
-## 现在（2026-11-26）
+## 现在（2026-12-04）
 
-- **仓库 `1.0.3`**：用 Atelier 的项目对本仓库有全部权限、用到前先读 `CLAUDE.md`，三家 App 的规则跟着统一（1.0.2：修 `dw` 的帮助和一批小毛病、清死代码、文档精简；`CHANGELOG.md`）。到 v1.0 的计划（Phase 0–6）都做完了，经过在 `history/`。
+- **仓库 `1.0.5`**：已按公开仓库更新文档。版本记录见 `CHANGELOG.md`。到 v1.0 的计划（Phase 0–6）都做完了，经过在 `history/`。
 - **方案**（每个方案一行，各会话只改自己那一行）：
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。Design System「Vermilion 朱红」（https://claude.ai/artifact/B89E9carxtZjjkT4adbNer ）和画布 Vermilion Explore 在现用账号。
   - **Pomelo** `1.0.3`（12-04 加了大柚子的 5 个动作，Pomelo 2.0 P3 用；1.0.2 是 11-27 的 14 个界面小图标）：Design System「Pomelo 柚儿园」（https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3 ）云端还是 1.0.1（之后的都没上传，默认不发）；12-04 同步进 Pomelo（App 2.0.0 P3 在做）。方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
@@ -55,4 +55,4 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **Pith 仓库**（`~/Documents/Forge/pith`）：由 Pith 的会话开发，照它自己的 `CLAUDE.md`；本仓库别的会话对它只读。同步进 Pith 照 `docs/adoption.md`，每次要站主说一声。
 - **Codex、Antigravity 的配置**：项目级配置进了仓库（2026-11-15）；用户目录里的没改。
 - **第二条线**：做版的 Agent 能在自己的分支 `agent/<名字>/<任务>` 上提交（站主 2026-11-15 批，`docs/sessions.md`「第二条线」）；现在没有进行中的。
-- **GitHub**：`github.com/elenskye/visual-atelier`（私有，11-24 重建）；每轮由 Agent 自己 commit、打 tag，push（连 tag）由站主做（`CLAUDE.md`「版本与 Git」）。
+- **GitHub**：`github.com/elenskye/visual-atelier`（公开，11-24 重建）；每轮由 Agent 自己 commit、打 tag，push（连 tag）由站主做（`CLAUDE.md`「版本与 Git」）。

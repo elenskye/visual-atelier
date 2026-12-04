@@ -62,4 +62,4 @@ canvases/<画布名>/
 - **发布前 `node bench/bin/dw.js check <画布名>`**：每张板截图、零报错、版面，再跑这块自带的 `lint.mjs`。
 - **板和生成器要对得上**：改了方案、生成器以后重跑用到它的页；`npm run check:canvases` 在临时目录里把生成器全跑一遍、和 `project/` 逐个文件比，对不上就列出来（站主 2026-11-24 定，`npm run all` 的一步）。新画布有生成器就登记进 `tooling/qa/canvases.mjs` 的 `GENERATORS`；冻结的、跑不了的不登记。
 - **生成器取用仓库里的东西只走 `_lib/root.mjs`**：`rootImport('tooling/…')` 引入工具，`rootPackage('apca-w3')` 引入根目录装好的依赖（CommonJS 的包也能按名字取导出），`ROOT` 是仓库根目录，`RUNTIME` 是画布运行时的副本。画板外壳、对比度、中文字体子集用共用的 `_lib/board.mjs`、`_lib/apca.mjs`、`tooling/fonts/subset.mjs`，别各写一份（Phase 5 三家各写了一遍）。
-- **内容**：仓库私有，为推进项目站主少量的作品和文章可以进；Pomelo 的真实数据不进。
+- **内容**：画布源随仓库公开。选用作品、文章和演示数据时，见根目录 `CLAUDE.md`「权限边界」。
