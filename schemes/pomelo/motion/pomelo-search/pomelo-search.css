@@ -1,0 +1,10 @@
+/* 柚子 · 查数据（大柚子的动作）：放大镜往左挪、停一下、再往右，另一只眼睛跟着看。一圈 2.4 秒。
+   白边（.wb）的第 9–11 条是放大镜（把手、镜片、镜片里的眼睛）。 */
+.pm-pomelo[data-face="search"] > svg { animation: pm-pomelo-breathe 2.4s ease-in-out infinite; }
+.pm-pomelo[data-face="search"] .lens, .pm-pomelo[data-face="search"] .wb > path:nth-child(n+9) { animation: pm-pomelo-scan 2.4s ease-in-out infinite; }
+.pm-pomelo[data-face="search"] .eyes { animation: pm-pomelo-scan-eye 2.4s ease-in-out infinite; }
+@keyframes pm-pomelo-scan { 0%, 8%, 100% { transform: translate(0, 0); } 28%, 44% { transform: translate(-6px, 1.5px); } 64%, 82% { transform: translate(3px, -1px); } }
+@keyframes pm-pomelo-scan-eye { 0%, 8%, 100% { transform: translateX(0); } 28%, 44% { transform: translateX(-1.6px); } 64%, 82% { transform: translateX(1.4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pm-pomelo[data-face="search"] > svg, .pm-pomelo[data-face="search"] .pt, .pm-pomelo[data-face="search"] .wb > path { animation: none !important; }
+}

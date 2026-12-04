@@ -1,0 +1,8 @@
+/* 柚子 · 记下了（大柚子的动作）：小便签从上面拍下来、压一下贴住（0.5 秒），柚子跟着跳一下。1.1 秒。
+   白边（.wb）的第 8、9 条是便签和勾。 */
+.pm-pomelo[data-face="note"] > svg { animation: pm-pomelo-jump .7s ease-out .35s both; }
+.pm-pomelo[data-face="note"] .note, .pm-pomelo[data-face="note"] .wb > path:nth-child(n+8) { animation: pm-pomelo-slap .55s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes pm-pomelo-slap { 0% { opacity: 0; transform: translate(4px, -10px) scale(1.7) rotate(-16deg); } 55% { opacity: 1; transform: translate(0, 0) scale(.9) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pm-pomelo[data-face="note"] > svg, .pm-pomelo[data-face="note"] .pt, .pm-pomelo[data-face="note"] .wb > path { animation: none !important; }
+}

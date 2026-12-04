@@ -58,6 +58,26 @@
           "src": "marks/pomelo/pomelo-worried.svg"
         },
         {
+          "to": "marks/pomelo-write.svg",
+          "src": "marks/pomelo/pomelo-write.svg"
+        },
+        {
+          "to": "marks/pomelo-search.svg",
+          "src": "marks/pomelo/pomelo-search.svg"
+        },
+        {
+          "to": "marks/pomelo-note.svg",
+          "src": "marks/pomelo/pomelo-note.svg"
+        },
+        {
+          "to": "marks/pomelo-send.svg",
+          "src": "marks/pomelo/pomelo-send.svg"
+        },
+        {
+          "to": "marks/pomelo-point.svg",
+          "src": "marks/pomelo/pomelo-point.svg"
+        },
+        {
           "to": "marks/ai-button.svg",
           "src": "marks/pomelo/ai-button.svg"
         },

@@ -54,6 +54,11 @@ Pomelo 的动效零件：每个零件一个目录，一份规格（`motion.json`
 | `pomelo-think/` | expressive（循环 1.6 秒） | 柚子在想：一压一弹，眼睛跟着转，三个想法泡泡依次往上浮 |
 | `pomelo-sleepy/` | expressive（循环 5.2 秒） | 柚子睡着了：慢慢呼吸，z 一个接一个往上飘 |
 | `pomelo-worried/` | expressive（循环 5.2 秒） | 柚子担心：平常的呼吸加往下看（简报说有烦心事的那一小时，顶栏的柚子换成这张脸） |
+| `pomelo-write/` | expressive（循环 2.4 秒） | 大柚子 · 写：笔尖一下下地划，眼睛跟着笔 |
+| `pomelo-search/` | expressive（循环 2.4 秒） | 大柚子 · 查数据：放大镜左看右看 |
+| `pomelo-point/` | expressive（循环 2.4 秒） | 大柚子 · 等你点卡片：身前的小卡片一下下晃 |
+| `pomelo-note/` | expressive（1.1 秒） | 大柚子 · 记下了：小便签拍下来贴住，跳一下 |
+| `pomelo-send/` | expressive（1.3 秒） | 大柚子 · 委派出去了：纸飞机沿着身子右边的航迹飞上去 |
 | `pomelo-wink/` | expressive（0.7 秒） | 柚子眨眼：歪一下头 |
 | `pomelo-happy/` | expressive（1.3 秒） | 柚子开心：跳两下，小星星闪一闪 |
 | `pomelo-error/` | expressive（0.9 秒） | 柚子出错：摇头，红色的「!」弹出来 |

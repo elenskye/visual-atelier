@@ -1,0 +1,49 @@
+{
+  "id": "pomelo-note",
+  "title": "柚子 · 记下了",
+  "status": "approved",
+  "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+  "tier": "expressive",
+  "surface": "pomelo-face",
+  "trigger": "柚子记下了一条（换成 data-face=\"note\"，放完换回平常）",
+  "durationMs": 1100,
+  "loop": false,
+  "reducedMotion": "不动：便签贴好了的脸",
+  "use": "柚子页主对话旁边的大柚子（Pomelo 2.0 P3）",
+  "source": "Pomelo 2.0 P3 画的（canvases/pomelo-explore 的 Motion-Actions）",
+  "contract": "<span class=\"pm-pomelo\" data-face=\"note\">pomelo-note.svg</span>：脸一出现动画就开始，放完停在这张脸上",
+  "requires": [
+    "motion/pomelo-idle/pomelo-idle.css"
+  ],
+  "files": {
+    "css": "pomelo-note.css",
+    "html": "pomelo-note.fragment.html"
+  },
+  "capture": {
+    "host": ".pomelo-demo",
+    "steps": [
+      {
+        "at": 0,
+        "on": ".pomelo-demo .pm-pomelo",
+        "attr": {
+          "hidden": null
+        }
+      }
+    ],
+    "viewport": [
+      200,
+      190
+    ],
+    "scale": 2,
+    "padPx": 0,
+    "fps": 25,
+    "skipRest": true,
+    "holdStartMs": 600,
+    "holdEndMs": 1000,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "loop": 0
+  }
+}

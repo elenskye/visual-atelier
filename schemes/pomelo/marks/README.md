@@ -1,6 +1,6 @@
 # marks
 
-Pomelo 的静态资产：柚子（8 个表情，加撕起贴纸后的印子）、AI 按钮、菜单栏的小柚子、App 图标、模块贴纸（22 个模块自己的，加 32 个通用的，都在 `modules/`）、空状态插图（8 张，在 `empty/`）。
+Pomelo 的静态资产：柚子（8 个表情、担心、大柚子的 5 个动作，加撕起贴纸后的印子）、AI 按钮、菜单栏的小柚子、App 图标、模块贴纸（22 个模块自己的，加 32 个通用的，都在 `modules/`）、空状态插图（8 张，在 `empty/`）。
 
 - **源是 `art.mjs`**：几何和构图。画法在 `tooling/handmade/`（和 Design System 的 `bundle.js` 同一份），数值在 `../tokens/handmade.json`。
 - **SVG 是生成的**：`node tooling/handmade/marks.mjs` 写出 `pomelo/`、`app-icon/`、`modules/`、`empty/` 下的 SVG 并更新 `manifest.json`；`--check` 只比较。不要手改 SVG，改 `art.mjs` 再生成。

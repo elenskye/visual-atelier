@@ -1,0 +1,12 @@
+/* 柚子 · 写（大柚子的动作）：笔尖一下一下地划（0.6 秒一下），眼睛跟着笔，身子慢慢呼吸。一圈 2.4 秒。
+   白边（.wb）的第 11–13 条是笔的。笔是三块（笔杆、笔尖、橡皮），只平移不转，三块才不会错开。 */
+.pm-pomelo[data-face="write"] > svg { animation: pm-pomelo-breathe 2.4s ease-in-out infinite; }
+.pm-pomelo[data-face="write"] .pen, .pm-pomelo[data-face="write"] .wb > path:nth-child(n+11) { animation: pm-pomelo-scribble .6s ease-in-out infinite; }
+.pm-pomelo[data-face="write"] .eyes { animation: pm-pomelo-follow .6s ease-in-out infinite; }
+.pm-pomelo[data-face="write"] .ink, .pm-pomelo[data-face="write"] .wb > path:nth-child(10) { animation: pm-pomelo-ink 2.4s ease-in-out infinite; }
+@keyframes pm-pomelo-scribble { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-2.4px, 1.6px); } 60% { transform: translate(1px, -.6px); } 80% { transform: translate(-1px, 1px); } }
+@keyframes pm-pomelo-follow { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-1px); } 60% { transform: translateX(.6px); } }
+@keyframes pm-pomelo-ink { 0%, 100% { opacity: 1; } 45%, 55% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .pm-pomelo[data-face="write"] > svg, .pm-pomelo[data-face="write"] .pt, .pm-pomelo[data-face="write"] .wb > path { animation: none !important; }
+}

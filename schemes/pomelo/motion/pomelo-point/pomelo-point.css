@@ -1,0 +1,11 @@
+/* 柚子 · 等你点卡片（大柚子的动作）：身前的小卡片一下下晃着举起来（1.2 秒一下：往上抬、左右摆一下），绿色的钮跟着亮一下，
+   眼睛跟着卡片，身子慢慢呼吸。一圈 2.4 秒。白边（.wb）的第 10–12 条是卡片（卡、两行字、钮）；
+   卡片三块以画面里同一个点为轴（transform-box: view-box），一起转。 */
+.pm-pomelo[data-face="point"] > svg { animation: pm-pomelo-breathe 2.4s ease-in-out infinite; }
+.pm-pomelo[data-face="point"] .card, .pm-pomelo[data-face="point"] .wb > path:nth-child(n+10) { transform-box: view-box; transform-origin: 82px 94px; animation: pm-pomelo-wave 1.2s ease-in-out infinite; }
+.pm-pomelo[data-face="point"] .eyes { animation: pm-pomelo-peek 1.2s ease-in-out infinite; }
+@keyframes pm-pomelo-wave { 0%, 100% { transform: translateY(0) rotate(0); } 22% { transform: translateY(-4px) rotate(-5deg); } 44% { transform: translateY(-2px) rotate(4deg); } 64% { transform: translateY(0) rotate(0); } }
+@keyframes pm-pomelo-peek { 0%, 64%, 100% { transform: translateY(0); } 22% { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pm-pomelo[data-face="point"] > svg, .pm-pomelo[data-face="point"] .pt, .pm-pomelo[data-face="point"] .wb > path { animation: none !important; }
+}

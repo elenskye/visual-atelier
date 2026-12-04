@@ -4743,6 +4743,91 @@
       },
       "notes": "界面小图标，第 4 批；替换 Lucide 的 Database",
       "sha256": "35604427e0156878429dbbe025014211777b810cdedfd0c323d43be024c73e84"
+    },
+    {
+      "id": "pomelo-write",
+      "title": "柚子 · 写",
+      "file": "pomelo/pomelo-write.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+      "colorMode": "roles",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
+      "sha256": "67739e6e87fd808c67fd2a743833a904cc4a66e7b2a84ff2ece73dddafa99a49"
+    },
+    {
+      "id": "pomelo-search",
+      "title": "柚子 · 查数据",
+      "file": "pomelo/pomelo-search.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+      "colorMode": "roles",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
+      "sha256": "0cbb17d8b9a481d23f334983ee3c1d571305f7624e3dfbe156ab521df3d903ad"
+    },
+    {
+      "id": "pomelo-note",
+      "title": "柚子 · 记下了",
+      "file": "pomelo/pomelo-note.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+      "colorMode": "roles",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
+      "sha256": "d333835169a898d359a2bcfe452730f199745679014e7702d5cc7d2a31849667"
+    },
+    {
+      "id": "pomelo-send",
+      "title": "柚子 · 委派出去了",
+      "file": "pomelo/pomelo-send.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+      "colorMode": "roles",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
+      "sha256": "e489d1548995c38f6be329f9cd10be633b5ec3dd6af77dd2e443a68c08d52e83"
+    },
+    {
+      "id": "pomelo-point",
+      "title": "柚子 · 等你点卡片",
+      "file": "pomelo/pomelo-point.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+      "colorMode": "roles",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
+      "sha256": "6233b459faffa7f4ef0b4643fa5b579910b1768f9a06ce99e798b37a195b6a1d"
     }
   ]
 }

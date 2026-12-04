@@ -146,6 +146,7 @@ const boards = [
   board('Frame.dc.html', '外框的动静', '桌面和模块页上的：贴上、叠着的页、撕贴纸、贴纸簿、找东西的小票、翻小票。在外框原型里也都能玩。', cellsOf(['slap-in', 'page-stack', 'sticker-peel', 'book-open', 'receipt-print', 'receipt-flip'], 1420), { cols: 2 }),
   board('Eggs.dc.html', '小彩蛋', 'Phase 2 定稿里的五个：撕起简报的柚子贴纸有句悄悄话、连戳柚子 5 下会晕、打「柚子」柚子瓣转一圈、勾完待办撒小贴纸、20 秒不动睡着（鼠标一动吓一跳）。', cellsOf(['sticker-whisper', 'pomelo-dizzy', 'wheel-spin', 'done-cheer', 'pomelo-sleepy', 'pomelo-surprised'], 1460), { cols: 2 }),
   board('Worried.dc.html', '柚子 · 担心（第 9 张脸）', 'Pomelo 的心情「担心」：今日简报说有烦心事的那一小时，顶栏的柚子是这张。出错那张去掉红色「!」，比平常慢一点地呼吸、眼睛往下看。旁边是出错和平常，对比着看。', cellsOf(['pomelo-worried', 'pomelo-error', 'pomelo-idle'], 1500), { cols: 3 }),
+  board('Actions.dc.html', '大柚子的动作（Pomelo 2.0 P3）', '柚子页主对话旁边的大柚子，跟着柚子在做的事换：写、查数据、等你点卡片一直循环；记下了、委派出去了放一次，放完回到平常。最后一格是已有的「在想」，对比着看。', cellsOf(['pomelo-write', 'pomelo-search', 'pomelo-point', 'pomelo-note', 'pomelo-send', 'pomelo-think'], 1540), { cols: 3 }),
   board('Empty.dc.html', '空状态', '插图一笔笔画出来，再一样样弹一下，配一句话。点一张再画一遍。', emptyCells(), { cols: 4 }),
 ];
 

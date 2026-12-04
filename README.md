@@ -5,7 +5,7 @@
 | 方案 | 给谁用 | 状态 |
 | --- | --- | --- |
 | `schemes/vermilion/`（朱红） | 个人网站，以及站主的 PPT 与动图 | `1.5.0`，已上线；[Design System](https://claude.ai/artifact/B89E9carxtZjjkT4adbNer)（私有，现用账号） |
-| `schemes/pomelo/`（柚儿园） | Pomelo | `1.0.2`；[Design System](https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3)（私有，现用账号）；由 Pomelo 的会话做，计划在 Pomelo 的 `docs/roadmap.md` |
+| `schemes/pomelo/`（柚儿园） | Pomelo | `1.0.3`；[Design System](https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3)（私有，现用账号）；由 Pomelo 的会话做，计划在 Pomelo 的 `docs/roadmap.md` |
 | `schemes/peck/` | Peck（站主的本地 Coding Agent） | `1.0.0`；Design System「Peck」（私有）；由 Peck 的会话做，计划在 Peck 自己的仓库 |
 | `schemes/pith/` | Pith（站主的 macOS 研究工作台）的 App 界面：花园笔记 × 铅字 × 数字花园；WonderLab 作品另起 `pith-wonder-*` | `1.5.0`；[Design System](https://claude.ai/artifact/CPavXvD8wdYuEEXbVhYqAb)（私有，现用账号，云端还是 1.0.0）；由 Pith 的会话做 |
 

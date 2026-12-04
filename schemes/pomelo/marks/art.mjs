@@ -673,7 +673,58 @@ const FACE_PARTS = {
     { t: 'shape', d: sparkle(87, 38, 4.6), fill: 'yellow', sw: 0.6, amp: 0.3, seed: 132, id: 'st2' },
     { t: 'shape', d: sparkle(82, 17, 3.6), fill: 'yellow', sw: 0.6, amp: 0.3, seed: 133, id: 'st2' },
   ],
+  // ---- 大柚子的动作（Pomelo 2.0 P3：柚子页主对话旁边，跟着柚子在做的事换）：脸加一样道具，道具的组名就是动起来的那块 ----
+  // 写：低头盯着笔尖，一支铅笔斜着在右下角写，笔尖下一小段字迹
+  write: () => [
+    { t: 'line', d: P('M36 54 Q40 52 45 54 M56 54 Q61 52 65 54'), sw: 0.7, seed: 140 },
+    { t: 'dot', d: ellipse(42, 64, 3, 3.4), seed: 141, id: 'eyes' },
+    { t: 'dot', d: ellipse(62, 64, 3, 3.4), seed: 142, id: 'eyes' },
+    { t: 'line', d: P('M46 73 Q50 75.5 54 73'), sw: 0.9, seed: 143, id: 'mouth' },
+    { t: 'line', d: P('M54 98 Q57 94.5 60 98 Q63 101.5 66 98'), sw: 0.6, seed: 144, id: 'ink' },
+    { t: 'shape', d: rotate(rrect(71, 78.5, 25, 8, 1.6), 82, 82.5, -45), fill: 'cat', sw: 0.8, seed: 145, id: 'pen' },
+    { t: 'shape', d: rotate(P('M64 82.5 L71 78.5 L71 86.5 Z'), 82, 82.5, -45), fill: 'wood', sw: 0.7, amp: 0.4, seed: 146, id: 'pen' },
+    { t: 'shape', d: rotate(rrect(96, 78.5, 5, 8, 1.3), 82, 82.5, -45), fill: 'heart', sw: 0.7, amp: 0.4, seed: 147, id: 'pen' },
+  ],
+  // 查数据：举着放大镜凑近看，镜片里那只眼睛放大
+  search: () => [
+    { t: 'line', d: P('M34 53 Q39 51 44 53'), sw: 0.7, seed: 150 },
+    { t: 'dot', d: ellipse(39, 61, 3.1, 3.5), seed: 151, id: 'eyes' },
+    { t: 'line', d: ellipse(47, 74, 2.4, 2.2), sw: 0.85, seed: 152, id: 'mouth' },
+    { t: 'line', d: P('M71.5 67.5 L84 81'), sw: 1.8, seed: 153, id: 'lens' },
+    { t: 'shape', d: circle(63, 59, 10.5), fill: 'white', sw: 1.05, seed: 154, id: 'lens' },
+    { t: 'dot', d: ellipse(63, 59.5, 4.6, 5.2), seed: 155, id: 'lens' },
+  ],
+  // 记下了：眯眼笑，右上角拍上一张小便签，便签上一个勾
+  note: () => [
+    { t: 'line', d: P('M33.5 62 Q39 55 44.5 62 M55.5 62 Q61 55 66.5 62'), sw: 1, seed: 160, id: 'eyes' },
+    { t: 'line', d: P('M44 70 Q50 76.5 56 70'), sw: 0.95, seed: 161, id: 'mouth' },
+    { t: 'shape', d: rotate(rrect(74, 20, 22, 22, 2), 85, 31, 9), fill: 'catLight', sw: 0.85, seed: 162, id: 'note' },
+    { t: 'line', d: rotate(P('M79 31 L83.5 35.5 L91 26.5'), 85, 31, 9), sw: 1, seed: 163, id: 'note' },
+  ],
+  // 委派出去了：眨一下眼，一架纸飞机从身子右边飞上去，航迹的两段虚线在身子外面
+  send: () => [
+    { t: 'line', d: P('M34 61 Q39 65 44 61'), sw: 1, seed: 170, id: 'eyes' },
+    { t: 'dot', d: ellipse(61, 61, 3.3, 3.7), seed: 171, id: 'eyes' },
+    { t: 'line', d: P('M44 70 Q50 76 56 70'), sw: 0.95, seed: 172, id: 'mouth' },
+    { t: 'line', d: P('M95.5 60 Q98 55 97.5 50'), sw: 0.6, seed: 173, id: 'trail' },
+    { t: 'line', d: P('M96.5 44.5 Q96 40.5 94 37.5'), sw: 0.6, seed: 174, id: 'trail' },
+    { t: 'shape', d: P('M79 25 L99 5 L88 28 Z'), fill: 'white', sw: 0.8, amp: 0.4, seed: 175, id: 'plane' },
+    { t: 'shape', d: P('M88 28 L99 5 L92 33 Z'), fill: 'catLight', sw: 0.8, amp: 0.4, seed: 176, id: 'plane' },
+  ],
+  // 等你点卡片：眉毛抬起来、眼睛往右下看，身前举着一张小卡片（两行字、一个绿色的钮）
+  point: () => [
+    { t: 'line', d: P('M35 53 Q40 50 45 52 M56 52 Q61 50 66 53'), sw: 0.7, seed: 180 },
+    { t: 'dot', d: ellipse(43, 65, 3.1, 3.5), seed: 181, id: 'eyes' },
+    { t: 'dot', d: ellipse(63, 65, 3.1, 3.5), seed: 182, id: 'eyes' },
+    { t: 'line', d: P('M45 75 Q49 78 53 75'), sw: 0.9, seed: 183, id: 'mouth' },
+    { t: 'shape', d: rotate(rrect(67, 70, 31, 23, 3.5), 82.5, 81.5, -9), fill: 'white', sw: 0.85, seed: 184, id: 'card' },
+    { t: 'line', d: rotate(P('M72.5 77.5 L88 77.5 M72.5 83 L83 83'), 82.5, 81.5, -9), sw: 0.55, seed: 185, id: 'card' },
+    { t: 'shape', d: rotate(circle(91.5, 86.5, 3.4), 82.5, 81.5, -9), fill: 'leaf', sw: 0.6, amp: 0.3, seed: 186, id: 'card' },
+  ],
 };
+/** 大柚子的动作（P3 画的五个，待批）：和表情一样是一张脸，多一样道具。 */
+export const ACTIONS = ['write', 'search', 'note', 'send', 'point'];
+Object.assign(FACE_NAMES, { write: '写', search: '查数据', note: '记下了', send: '委派出去了', point: '等你点卡片' });
 
 /** 柚子：身子（茎、叶、身子、高光、腮红）加一张脸。墨色只用实心小点，不和错开的填色叠在一起。 */
 export function pomelo(face = 'normal') {
@@ -1010,6 +1061,11 @@ export function assets(ctx) {
     id: 'pomelo-worried', title: '柚子 · 担心', file: 'pomelo/pomelo-worried.svg', colorMode: 'roles',
     svg: ctx.svg(pomelo('worried'), { view: POMELO_VIEW, size: 100, k: 1.25, idp: 'pm-worried-', label: '柚子 · 担心' }),
     notes: '第 9 张脸（站主 2026-11-08 要的）：Pomelo 的心情「担心」（今日简报说有烦心事）。出错那张去掉红色「!」。',
+  });
+  for (const face of ACTIONS) out.push({
+    id: `pomelo-${face}`, title: `柚子 · ${FACE_NAMES[face]}`, file: `pomelo/pomelo-${face}.svg`, colorMode: 'roles',
+    svg: ctx.svg(pomelo(face), { view: POMELO_VIEW, size: 100, k: 1.25, idp: `pm-${face}-`, label: `柚子 · ${FACE_NAMES[face]}` }),
+    notes: '大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。',
   });
   out.push({
     id: 'pomelo-ghost', title: '柚子 · 撕起来以后的印子', file: 'pomelo/pomelo-ghost.svg', colorMode: 'roles',

@@ -2,6 +2,12 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-04 · Pomelo 1.0.3：大柚子的 5 个动作（Pomelo 的会话；非本体，仓库还是 1.0.4）
+
+- **大柚子的动作**（Pomelo 2.0 P3，柚子页主对话旁边那只，跟着柚子在做的事换）：写（铅笔、笔尖一下下划）、查数据（放大镜左看右看）、等你点卡片（身前举着一张小卡片晃）、记下了（小便签拍下来贴住）、委派出去了（纸飞机沿着身子右边的航迹飞上去）。几何在 `marks/art.mjs` 的 `FACE_PARTS`（`ACTIONS`），动画在 `motion/pomelo-<动作>`；三个循环的登记成新的表面 `pomelo-busy`（2.4 秒一圈），两个放一次的用 `pomelo-face`。站主 12-04 在 bench（`pomelo-explore` 的 `Motion-Actions`）看了批的：委派的航迹原来压在身子上、飞得不顺，等你点卡片原来是箭头，各改了一轮。
+- **跟着改**：`DESIGN.md` 柚子那节、`marks/README.md`、`motion/README.md`、Design System 的 `system.json`（Pomelo 一组加 5 张）和说明。云端没发（默认只在本地）。
+- **验证**：`node tooling/handmade/marks.mjs --check` 一致；`dw check` 那张板通过，按时间截的帧看过（委派、等你点卡片又单独逐帧看过）；`npm run all` 里 qa 1743 项全过，`check:canvases` 只剩 pith-explore 的 5 张板对不上（Pith 那边的，这一轮之前就有，没动）。tag `pomelo-v1.0.3`，同步进 Pomelo（2.0.0 P3）。同步清单 `sync.json` 一张张列文件，5 张新图要加行，第一次漏了、补上以后重打的 tag（没推过）。
+
 ## 2026-12-02 · 1.0.4：`~/Documents/GitHub` 改成 `~/Documents/Forge`（Pith 的会话；本体）
 
 - 站主把 `~/Documents/GitHub/` 改名成 `~/Documents/Forge/`（工程级的项目都在这里）。跟着改：`CLAUDE.md`、`ROADMAP.md`、`docs/adoption.md`、`docs/sessions.md`、`tooling/README.md` 和 `tooling/qa/` 两个脚本开头的用法、四套方案 `sync.json` 的 `root`、`schemes/peck/CLAUDE.md`、`schemes/pith/CLAUDE.md`。`history/` 下的旧记录不改。

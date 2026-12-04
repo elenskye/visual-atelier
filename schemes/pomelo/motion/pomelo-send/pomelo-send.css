@@ -1,0 +1,20 @@
+/* 柚子 · 委派出去了（大柚子的动作）：纸飞机从身子右下边沿着航迹一路飞上去（1 秒，转着方向），两段航迹在它飞过后一段段出来，
+   柚子眨着眼歪一下头。1.3 秒。白边（.wb）的第 9、10 条是航迹，第 11、12 条是纸飞机。
+   飞机两块、航迹各自以画面里同一个点为轴（transform-box: view-box），转起来不会错开。 */
+.pm-pomelo[data-face="send"] > svg { animation: pm-pomelo-tilt .8s ease-in-out both; }
+.pm-pomelo[data-face="send"] .plane, .pm-pomelo[data-face="send"] .wb > path:nth-child(n+11) { transform-box: view-box; transform-origin: 89px 19px; animation: pm-pomelo-fly 1s cubic-bezier(.45, 0, .25, 1) both; }
+.pm-pomelo[data-face="send"] .trail, .pm-pomelo[data-face="send"] .wb > path:nth-child(9) { animation: pm-pomelo-trail .35s ease-out .3s both; }
+.pm-pomelo[data-face="send"] .trail + .trail, .pm-pomelo[data-face="send"] .wb > path:nth-child(10) { animation: pm-pomelo-trail .35s ease-out .55s both; }
+@keyframes pm-pomelo-tilt { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-4deg); } 75% { transform: rotate(1.5deg); } }
+@keyframes pm-pomelo-fly {
+  0% { opacity: 0; transform: translate(11px, 46px) rotate(70deg) scale(.55); }
+  12% { opacity: 1; }
+  35% { transform: translate(13px, 30px) rotate(42deg) scale(.7); }
+  60% { transform: translate(8px, 13px) rotate(18deg) scale(.86); }
+  82% { transform: translate(1px, 2px) rotate(3deg) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pm-pomelo-trail { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pm-pomelo[data-face="send"] > svg, .pm-pomelo[data-face="send"] .pt, .pm-pomelo[data-face="send"] .wb > path { animation: none !important; }
+}

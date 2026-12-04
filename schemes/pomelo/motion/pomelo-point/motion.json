@@ -1,0 +1,41 @@
+{
+  "id": "pomelo-point",
+  "title": "柚子 · 等你点卡片",
+  "status": "approved",
+  "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+  "tier": "expressive",
+  "surface": "pomelo-busy",
+  "trigger": "回复下面有卡片等你点（换成 data-face=\"point\"）",
+  "durationMs": 2400,
+  "loop": true,
+  "reducedMotion": "不动：举着卡片的脸",
+  "use": "柚子页主对话旁边的大柚子（Pomelo 2.0 P3）",
+  "source": "Pomelo 2.0 P3 画的（canvases/pomelo-explore 的 Motion-Actions）",
+  "contract": "<span class=\"pm-pomelo\" data-face=\"point\">pomelo-point.svg</span>：脸一出现动画就开始，一直循环",
+  "requires": [
+    "motion/pomelo-idle/pomelo-idle.css"
+  ],
+  "files": {
+    "css": "pomelo-point.css",
+    "html": "pomelo-point.fragment.html"
+  },
+  "capture": {
+    "host": ".pomelo-demo",
+    "viewport": [
+      200,
+      190
+    ],
+    "scale": 2,
+    "padPx": 0,
+    "fps": 25,
+    "skipRest": true,
+    "endMs": 2400,
+    "holdStartMs": 40,
+    "holdEndMs": 40,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "loop": 0
+  }
+}

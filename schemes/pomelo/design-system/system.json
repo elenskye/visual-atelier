@@ -122,6 +122,31 @@
           "name": "pomelo-wow.svg"
         },
         {
+          "id": "pomelo-write",
+          "themed": "light",
+          "name": "pomelo-write.svg"
+        },
+        {
+          "id": "pomelo-search",
+          "themed": "light",
+          "name": "pomelo-search.svg"
+        },
+        {
+          "id": "pomelo-note",
+          "themed": "light",
+          "name": "pomelo-note.svg"
+        },
+        {
+          "id": "pomelo-send",
+          "themed": "light",
+          "name": "pomelo-send.svg"
+        },
+        {
+          "id": "pomelo-point",
+          "themed": "light",
+          "name": "pomelo-point.svg"
+        },
+        {
           "id": "ai-button",
           "themed": "light",
           "name": "ai-button.svg"

@@ -1,0 +1,41 @@
+{
+  "id": "pomelo-write",
+  "title": "柚子 · 写",
+  "status": "approved",
+  "approved": "站主 2026-12-04 在对话里批准（Pomelo 2.0 P3，canvases/pomelo-explore 的 Motion-Actions；委派、等你点卡片改过一轮）",
+  "tier": "expressive",
+  "surface": "pomelo-busy",
+  "trigger": "柚子在写回复（换成 data-face=\"write\"）",
+  "durationMs": 2400,
+  "loop": true,
+  "reducedMotion": "不动：拿着笔的脸",
+  "use": "柚子页主对话旁边的大柚子（Pomelo 2.0 P3）",
+  "source": "Pomelo 2.0 P3 画的（canvases/pomelo-explore 的 Motion-Actions）",
+  "contract": "<span class=\"pm-pomelo\" data-face=\"write\">pomelo-write.svg</span>：脸一出现动画就开始，一直循环",
+  "requires": [
+    "motion/pomelo-idle/pomelo-idle.css"
+  ],
+  "files": {
+    "css": "pomelo-write.css",
+    "html": "pomelo-write.fragment.html"
+  },
+  "capture": {
+    "host": ".pomelo-demo",
+    "viewport": [
+      200,
+      190
+    ],
+    "scale": 2,
+    "padPx": 0,
+    "fps": 25,
+    "skipRest": true,
+    "endMs": 2400,
+    "holdStartMs": 40,
+    "holdEndMs": 40,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "loop": 0
+  }
+}

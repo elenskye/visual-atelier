@@ -257,7 +257,7 @@
       "page": "motion"
     },
     "Motion-Empty.dc.html": {
-      "x": 0,
+      "x": 1400,
       "y": 4616,
       "w": 1280,
       "h": 732,
@@ -921,6 +921,16 @@
       "radius": 12,
       "is_interactive": true,
       "page": "fold"
+    },
+    "Motion-Actions.dc.html": {
+      "x": 0,
+      "y": 4616,
+      "w": 1280,
+      "h": 688,
+      "title": "大柚子的动作（Pomelo 2.0 P3）",
+      "is_interactive": true,
+      "radius": 12,
+      "page": "motion"
     }
   },
   "order": [
@@ -995,6 +1005,7 @@
     "Motion-Eggs.dc.html",
     "Motion-Worried.dc.html",
     "Motion-Empty.dc.html",
+    "Motion-Actions.dc.html",
     "Atlas-Main.dc.html",
     "Atlas-Module.dc.html",
     "Atlas-Desk.dc.html",
@@ -1282,7 +1293,7 @@
       "namespace": "pomelo",
       "artifact": "https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3",
       "version": null,
-      "copiedAt": "2026-11-24T08:18:34Z"
+      "copiedAt": "2026-12-04T04:36:47Z"
     }
   ]
 }
