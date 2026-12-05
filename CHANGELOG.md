@@ -2,6 +2,12 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-05 · Pith 1.6.3：图表的颜色（Pith 的会话；非本体，仓库还是 1.0.5）
+
+- **七个新角色**（Pith 2.0.0，研究报告里程序画的折线、柱、点和对照表）：`chart-1`…`chart-5` 系列、`chart-grid` 网格、`chart-axis` 坐标轴和刻度字，网页方言 `--color-chart-*`，两套配色明暗各一组。系列从各套自己的颜色压深或提亮：纸与海是海蓝、锈红、墨蓝、赭、酒红，雾与赭是赭石、靛蓝、海绿、玫红、紫；`chart-1` 是强调色那一族。网格和 `line` 同值，坐标轴和 `text-3` 同值。
+- **跟着改**：`DESIGN.md` 第 2 节一条、`tokens/README.md`、`contrast.json` 加 24 对、Design System 的 `tokens.config.json` 和 README。`bundle.css` 只多了第二套配色里的七个变量。云端没发（默认只在本地）。
+- **验证**：`npm run qa -- --scheme pith` 254 项全过（新加的系列和坐标轴四版在 page、surface 上最低 Lc 61.0）；三种色弱模拟（Machado 2009）下前三条系列两两 OKLab 距离 ≥ 10.7，五条里最近的一对 6.0（雾与赭暗色的第三、五条）；四版画了折线和柱看过。`node tooling/pith/build.mjs --check` 一致；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题；`npm run build:motion -- --scheme pith`；`npm run qa:determinism -- --scheme pith` 115 个文件逐字节一致。tag `pith-v1.6.3`，同步进 Pith（站主说了）。
+
 ## 2026-12-05 · Pith 1.6.2：头像改成一笔画（Pith 的会话；非本体，仓库还是 1.0.5）
 
 - **十八枚头像全部重画**（站主 12-05 看了 1.6.x 的意见）：留原来的粗环；印里改成一笔画（一条 `.st` 线，粗 2.8，`pathLength=1` 悬停能重写；叶、刺、花瓣是从主笔上长出来的分支，起点落在主笔上，叶是闭合的小环）加恰好一颗珊瑚点。主体在环里居中（包围盒中心偏差 ≤ 0.3）、离环内沿至少 2 格；编辑的茎和树冠接上了；读、审、莲的叶和瓣不再叠在一起。id、title 不变，`plant` 按新画法改。几何在 `tooling/pith/glyphs.mjs`（`av()`、`sprig()`），`build.mjs` 写出 SVG，记成 approved（站主说不用等他批）。没有新类名，`bundle.css` 没动。tag `pith-v1.6.2`，同步进 Pith。

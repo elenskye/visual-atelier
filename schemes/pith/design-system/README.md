@@ -13,6 +13,7 @@ Pith 的 Design System：站主的 macOS 研究工作台。花园笔记（奶油
 - 字：`color-text` 正文，`color-text-2` 次正文，`color-text-3` 说明，`color-text-4` 最淡的字（日期、计数）。
 - 强调：`color-accent`（叶脉、枝桠、发送、选中），字用 `color-accent-text`（链接、编号），底上的字 `color-on-accent`。第二色 `color-second`（类型标签、页边注出处、角色头像）。
 - **珊瑚** `color-coral` 只点缀：图标里的芽和种子、+1、悬停最后抵达的点、当前那条的节点。不写字（亮底上 Lc 约 44）。
+- 图表：`color-chart-1`…`color-chart-5` 系列（按顺序取），`color-chart-grid` 网格，`color-chart-axis` 坐标轴和刻度字（`DESIGN.md` 第 2 节）。
 
 ## 组件
 

@@ -1,5 +1,5 @@
 {
-  "$note": "Pith 的颜色：两套配色（纸与海是默认，雾与赭），各有明暗。App 里在 设置 › 外观、⌘K 换；画布和 App 默认纸与海（站主 2026-11-23）。值来自 Pith Explore EX8–EX11。珊瑚只当点缀（亮底上 Lc 约 44），不写字。改了跑 npm run qa -- --scheme pith 过 APCA。 最淡的字（text-4）比 EX 里的 faint 深浅各挪了一点点（11-24），好在选中行的淡底上也过 60。",
+  "$note": "Pith 的颜色：两套配色（纸与海是默认，雾与赭），各有明暗。App 里在 设置 › 外观、⌘K 换；画布和 App 默认纸与海（站主 2026-11-23）。值来自 Pith Explore EX8–EX11。珊瑚只当点缀（亮底上 Lc 约 44），不写字。改了跑 npm run qa -- --scheme pith 过 APCA。 最淡的字（text-4）比 EX 里的 faint 深浅各挪了一点点（11-24），好在选中行的淡底上也过 60。 图表的七个（1.6.3）：系列 1–5、网格、坐标轴，研究报告里程序画的折线、柱、点和对照表用；系列 1 是强调色那一族，各套按自己的强调色、第二色、珊瑚、金、墨配，四版里系列和坐标轴在 page、surface 上 Lc ≥ 60，三种色弱模拟下前三条两两分得开。",
   "pageRole": "page",
   "textRole": "text",
   "defaultPalette": "paper-sea",
@@ -84,6 +84,41 @@
       "group": "点缀",
       "use": "少数小徽章的底（混进页面底用）"
     },
+    "chart-1": {
+      "label": "图表 1",
+      "group": "图表",
+      "use": "图表第一条系列：线、柱、点（强调色那一族）"
+    },
+    "chart-2": {
+      "label": "图表 2",
+      "group": "图表",
+      "use": "图表第二条系列"
+    },
+    "chart-3": {
+      "label": "图表 3",
+      "group": "图表",
+      "use": "图表第三条系列"
+    },
+    "chart-4": {
+      "label": "图表 4",
+      "group": "图表",
+      "use": "图表第四条系列"
+    },
+    "chart-5": {
+      "label": "图表 5",
+      "group": "图表",
+      "use": "图表第五条系列"
+    },
+    "chart-grid": {
+      "label": "图表网格",
+      "group": "图表",
+      "use": "网格线、对照表的分隔（装饰，不查对比）"
+    },
+    "chart-axis": {
+      "label": "图表坐标轴",
+      "group": "图表",
+      "use": "坐标轴、刻度和刻度上的字"
+    },
     "app-ink": {
       "label": "App 图标底",
       "group": "App 图标",
@@ -121,6 +156,13 @@
         "second": "#960462",
         "coral": "#f4806b",
         "gold": "#ffd09c",
+        "chart-1": "#06899d",
+        "chart-2": "#aa3606",
+        "chart-3": "#4256a6",
+        "chart-4": "#a77612",
+        "chart-5": "#770a4d",
+        "chart-grid": "#e3e3e0",
+        "chart-axis": "#6b6865",
         "app-ink": "#2b2a27",
         "app-paper": "#fcfbf7",
         "app-coral": "#ff8a72"
@@ -142,6 +184,13 @@
         "second": "#ef9fcc",
         "coral": "#ff9b86",
         "gold": "#7a5c33",
+        "chart-1": "#84eef9",
+        "chart-2": "#fea06e",
+        "chart-3": "#acb8fe",
+        "chart-4": "#fdd583",
+        "chart-5": "#f0afc2",
+        "chart-grid": "#36342f",
+        "chart-axis": "#c4c0b8",
         "app-ink": "#2b2a27",
         "app-paper": "#fcfbf7",
         "app-coral": "#ff8a72"
@@ -167,6 +216,13 @@
         "second": "#34558c",
         "coral": "#de6a55",
         "gold": "#f0d3a4",
+        "chart-1": "#ab5819",
+        "chart-2": "#264a8e",
+        "chart-3": "#1a8279",
+        "chart-4": "#7f1e30",
+        "chart-5": "#8455be",
+        "chart-grid": "#dde1e6",
+        "chart-axis": "#58606b",
         "app-ink": "#22272e",
         "app-paper": "#f7f8fa",
         "app-coral": "#f08a74"
@@ -188,6 +244,13 @@
         "second": "#a3bce8",
         "coral": "#f59a85",
         "gold": "#6a5230",
+        "chart-1": "#f7be83",
+        "chart-2": "#88bcf6",
+        "chart-3": "#99f7da",
+        "chart-4": "#fb9bb9",
+        "chart-5": "#f1cbfe",
+        "chart-grid": "#2d3239",
+        "chart-axis": "#b6bdc7",
         "app-ink": "#22272e",
         "app-paper": "#f7f8fa",
         "app-coral": "#f08a74"

@@ -1,5 +1,5 @@
 {
-  "$note": "要通过的 APCA 对比度（Lc 绝对值），两套配色、明暗都查：正文 ≥ 75，次要的字和交互色 ≥ 60（根目录 CLAUDE.md「核心约定」9）。珊瑚、金、线只当装饰，不进配对。",
+  "$note": "要通过的 APCA 对比度（Lc 绝对值），两套配色、明暗都查：正文 ≥ 75，次要的字和交互色 ≥ 60（根目录 CLAUDE.md「核心约定」9）。珊瑚、金、线、图表网格只当装饰，不进配对。",
   "pairs": [
     {
       "fg": "text",
@@ -84,6 +84,78 @@
       "bg": "accent",
       "min": 60,
       "use": "强调上的字 / accent"
+    },
+    {
+      "fg": "chart-1",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 1 / page"
+    },
+    {
+      "fg": "chart-1",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 1 / surface"
+    },
+    {
+      "fg": "chart-2",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 2 / page"
+    },
+    {
+      "fg": "chart-2",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 2 / surface"
+    },
+    {
+      "fg": "chart-3",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 3 / page"
+    },
+    {
+      "fg": "chart-3",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 3 / surface"
+    },
+    {
+      "fg": "chart-4",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 4 / page"
+    },
+    {
+      "fg": "chart-4",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 4 / surface"
+    },
+    {
+      "fg": "chart-5",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 5 / page"
+    },
+    {
+      "fg": "chart-5",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 5 / surface"
+    },
+    {
+      "fg": "chart-axis",
+      "bg": "page",
+      "min": 60,
+      "use": "图表坐标轴 / page"
+    },
+    {
+      "fg": "chart-axis",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表坐标轴 / surface"
     }
   ]
 }
