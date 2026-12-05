@@ -184,6 +184,84 @@
           "name": "pith-agent-done.svg"
         }
       ]
+    },
+    {
+      "name": "Avatars",
+      "tile": "m",
+      "assets": [
+        {
+          "id": "avatar-picky",
+          "name": "pith-avatar-picky.svg"
+        },
+        {
+          "id": "avatar-companion",
+          "name": "pith-avatar-companion.svg"
+        },
+        {
+          "id": "avatar-reviewer",
+          "name": "pith-avatar-reviewer.svg"
+        },
+        {
+          "id": "avatar-editor",
+          "name": "pith-avatar-editor.svg"
+        },
+        {
+          "id": "avatar-coding",
+          "name": "pith-avatar-coding.svg"
+        },
+        {
+          "id": "avatar-look",
+          "name": "pith-avatar-look.svg"
+        },
+        {
+          "id": "avatar-seek",
+          "name": "pith-avatar-seek.svg"
+        },
+        {
+          "id": "avatar-read",
+          "name": "pith-avatar-read.svg"
+        },
+        {
+          "id": "avatar-check",
+          "name": "pith-avatar-check.svg"
+        },
+        {
+          "id": "avatar-work",
+          "name": "pith-avatar-work.svg"
+        },
+        {
+          "id": "avatar-acorn",
+          "name": "pith-avatar-acorn.svg"
+        },
+        {
+          "id": "avatar-ginkgo",
+          "name": "pith-avatar-ginkgo.svg"
+        },
+        {
+          "id": "avatar-lotus",
+          "name": "pith-avatar-lotus.svg"
+        },
+        {
+          "id": "avatar-bamboo",
+          "name": "pith-avatar-bamboo.svg"
+        },
+        {
+          "id": "avatar-pinecone",
+          "name": "pith-avatar-pinecone.svg"
+        },
+        {
+          "id": "avatar-clover",
+          "name": "pith-avatar-clover.svg"
+        },
+        {
+          "id": "avatar-moss",
+          "name": "pith-avatar-moss.svg"
+        },
+        {
+          "id": "avatar-sunflower",
+          "name": "pith-avatar-sunflower.svg"
+        }
+      ]
     }
   ]
 }

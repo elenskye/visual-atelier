@@ -2,6 +2,12 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-05 · Pith 1.6.0：植物印章头像（Pith 的会话；非本体，仓库还是 1.0.5）
+
+- **`avatars/` 十八枚头像**（Pith 2.0.0 第 12 期，待批）：一枚实心的圆印，印里一株植物代表它做什么，植物从印的下沿长起来，一处珊瑚色，用第二色。内置角色 `picky` 蕨芽、`companion` 子叶、`reviewer` 悬钩子和蔷薇果、`editor` 造型树、`coding` 根系；子代理 `look` 罂粟蒴果、`seek` 蒲公英、`read` 蕨叶、`check` 蓟、`work` 整枝的果树；自建角色挑的 `acorn` `ginkgo` `lotus` `bamboo` `pinecone` `clover` `moss` `sunflower`。几何在 `tooling/pith/glyphs.mjs`（`AVATARS`、`avatar()`），`build.mjs` 写出 SVG，清单里是 proposed。站主定了画法、说不用等过目就发。
+- **跟着改**：`DESIGN.md` 第 6 节、`marks/README.md`；Design System 加 Avatars 一组、Icons 预览加一行、`bundle.css` 加 `.pith-avatar`（32px、第二色）；`sync.json` 加十八行。云端没发（默认只在本地）。
+- **验证**：`node tooling/pith/build.mjs --check` 一致（56 个资产），连跑两次逐字节一样；`npm run qa -- --scheme pith` 206 项全过；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题。十八枚在 20、32、48px、两套配色明暗下截图看过（clover、moss、picky 改过一轮），单独打开的 SVG 也看过。tag `pith-v1.6.0`，同步进 Pith 由 Pith 的会话做。
+
 ## 2026-12-04 · 1.0.5：校正仓库公开状态
 
 - GitHub 仓库公开。根规则和画布说明已按公开范围写明作品、文章的收录条件，第三方运行时的说明改为记录实际来源。云端画布仍按各自的共享设置访问。

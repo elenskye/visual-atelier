@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, appIcon, leafMark } from './glyphs.mjs';
+import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, appIcon, leafMark } from './glyphs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const MARKS = path.join(ROOT, 'schemes/pith/marks');
@@ -91,6 +91,14 @@ const PENDING = { image: { approved: '站主 2026-11-30 在 Pith 1.3.0 第 6 期
 TYPES.forEach(([id, t]) => add(`type-${id}`, `记录 · ${t}`, `types/${id}.svg`, svgFile(TYPE[id], `pith-type pith-type--${id}`), { use: `知识库卡片的类型标签（16px，第二色）：${t}`, ...PENDING[id] }));
 STAGES.forEach(([id, t], k) => add(`stage-${id}`, `生长阶段 · ${t}`, `stages/${id}.svg`, svgFile(STAGE[k], `pith-stage pith-stage--${id}`), { use: '交付卡、知识库卡片上的生长阶段（强调色）；界面不写阶段的名字' }));
 for (const a of AGENTS) add(`agent-${a.id}`, `Agent · ${a.name}`, `agents/${a.id}.svg`, svgFile(a.g, `pith-agent pith-agent--${a.id}`), { use: `${a.when}。状态行：「${a.line}」。动画在 motion/agents/（${a.dur}）` });
+
+// 头像（1.6.0，Pith 2.0.0 第 12 期）：植物印章，站主定了画法、没过目每一枚，待批
+const AVATAR_USE = { picky: '内置角色 Picky（默认）', companion: '内置角色「伴读」', reviewer: '内置角色「审稿人」', editor: '内置角色「编辑」', coding: '内置角色「编码」', look: '子代理「查」：查知识库、文献库', seek: '子代理「搜」：联网搜索', read: '子代理「读」：读全文', check: '子代理「审」：审工作', work: '子代理「工」：在文件里干活' };
+for (const a of AVATARS) add(`avatar-${a.id}`, `头像 · ${a.title}`, `avatars/${a.id}.svg`, svgFile(a.g, `pith-avatar pith-avatar--${a.id}`), {
+  status: 'proposed', approved: undefined,
+  use: `${AVATAR_USE[a.id] ?? '自建的角色挑的头像'}；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）`,
+  notes: `植物印章：${a.plant}`,
+});
 
 const manifest = { scheme: 'pith', $note: 'Pith 的资产，全部由 node tooling/pith/build.mjs 从 tooling/pith/glyphs.mjs 生成，别手改（改几何改 glyphs.mjs 再跑）。SVG 单独打开靠属性上色，内联时保留 .t .so .st .co 类名给动效用。status 见 docs/workflow.md；approved 的不改几何，要改开新的。', assets: assets.map((a) => JSON.parse(JSON.stringify(a))) };
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');

@@ -170,6 +170,78 @@
           "src": "marks/agents/done.svg"
         },
         {
+          "to": "marks/avatars/picky.svg",
+          "src": "marks/avatars/picky.svg"
+        },
+        {
+          "to": "marks/avatars/companion.svg",
+          "src": "marks/avatars/companion.svg"
+        },
+        {
+          "to": "marks/avatars/reviewer.svg",
+          "src": "marks/avatars/reviewer.svg"
+        },
+        {
+          "to": "marks/avatars/editor.svg",
+          "src": "marks/avatars/editor.svg"
+        },
+        {
+          "to": "marks/avatars/coding.svg",
+          "src": "marks/avatars/coding.svg"
+        },
+        {
+          "to": "marks/avatars/look.svg",
+          "src": "marks/avatars/look.svg"
+        },
+        {
+          "to": "marks/avatars/seek.svg",
+          "src": "marks/avatars/seek.svg"
+        },
+        {
+          "to": "marks/avatars/read.svg",
+          "src": "marks/avatars/read.svg"
+        },
+        {
+          "to": "marks/avatars/check.svg",
+          "src": "marks/avatars/check.svg"
+        },
+        {
+          "to": "marks/avatars/work.svg",
+          "src": "marks/avatars/work.svg"
+        },
+        {
+          "to": "marks/avatars/acorn.svg",
+          "src": "marks/avatars/acorn.svg"
+        },
+        {
+          "to": "marks/avatars/ginkgo.svg",
+          "src": "marks/avatars/ginkgo.svg"
+        },
+        {
+          "to": "marks/avatars/lotus.svg",
+          "src": "marks/avatars/lotus.svg"
+        },
+        {
+          "to": "marks/avatars/bamboo.svg",
+          "src": "marks/avatars/bamboo.svg"
+        },
+        {
+          "to": "marks/avatars/pinecone.svg",
+          "src": "marks/avatars/pinecone.svg"
+        },
+        {
+          "to": "marks/avatars/clover.svg",
+          "src": "marks/avatars/clover.svg"
+        },
+        {
+          "to": "marks/avatars/moss.svg",
+          "src": "marks/avatars/moss.svg"
+        },
+        {
+          "to": "marks/avatars/sunflower.svg",
+          "src": "marks/avatars/sunflower.svg"
+        },
+        {
           "to": "marks/garden/leaf.svg",
           "src": "marks/garden/leaf.svg"
         },

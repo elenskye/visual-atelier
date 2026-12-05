@@ -207,3 +207,116 @@ export const AGENTS = [
 
 /** 一个 Agent 图标的 <svg>。cls 加在 pith-glyph pith-agent pith-agent--<id> 后面（例如 once、is-frame）。 */
 export const agentIcon = (id, cls = '') => svg48(AGENTS.find((a) => a.id === id).g, `pith-agent pith-agent--${id}${cls ? ' ' + cls : ''}`);
+
+// ---------- 头像：植物印章（1.6.0，Pith 2.0.0 第 12 期，待批） ----------
+// 一枚圆印（实心的环），印里一株植物，代表这个角色或子代理做什么。角色用第二色（.pith-avatar），珊瑚色还是一处。
+// 植物从印的下沿长起来（茎压进环里）；20px 也要分得开，先看剪影。
+const SEAL = ring(24, 24, 22.6, 19.2);
+const seal = (inner) => `<g class="t">${SEAL}${inner}</g>`;
+/** 实心、两头一样粗的线（铅字的笔画）：.so 的多边形，沿折线两侧各 w/2，接头不处理（线段短、角度小，看不出来）。 */
+const bar = (pts, w) => {
+  const L = [], R = [];
+  pts.forEach((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty), nx = -ty / tl, ny = tx / tl;
+    L.push([p[0] + nx * w / 2, p[1] + ny * w / 2]); R.push([p[0] - nx * w / 2, p[1] - ny * w / 2]);
+  });
+  return `<path class="so" d="M${[...L, ...R.reverse()].map((q) => P(...q)).join('L')}Z"/>`;
+};
+/** 二次曲线上取点（茎）。 */
+const qpts = (a, c, b, n = 16) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; });
+const qat = (a, c, b, t) => qpts(a, c, b, 1000)[Math.round(t * 1000)];
+
+// Picky：Logo 的蕨芽收进印里，挑剔、追出处
+const PZ = crozier([24.4, 18.6], Math.PI, Math.PI * 4.25, 9.2, 2.1, 5.8, 1.8, 140, { hold: Math.PI * 2, rh: 7.6 });
+const PICKY = seal(`${rect(12.3, 18.4, 5.8, 25.4, 0.4)}<path class="so" d="${PZ.d}"/>${ball(PZ.end[0], PZ.end[1], 2.3)}`);
+
+// 伴读：两片子叶摊开像一本翻开的书，中间一颗芽
+const COMPANION = seal(`${bar([[24, 43.5], [24, 30]], 3)}${leaf([24, 31], [7.6, 22.6], 6.4, { bulge: 0.55 })}${leaf([24, 31], [40.4, 22.6], 6.4, { bulge: 0.55 })}${ball(24, 22.4, 3.2)}`);
+
+// 审稿人：带刺的悬钩子枝（唱反调），顶上一颗珊瑚色的蔷薇果
+const RV = [[15, 43.6], [17, 26], [29.4, 13.6]];
+const thorn = (t, s) => { const p = qat(...RV, t), q = qat(...RV, t + 0.02), tx = q[0] - p[0], ty = q[1] - p[1], tl = Math.hypot(tx, ty), u = [tx / tl, ty / tl], n = [-u[1] * s, u[0] * s];
+  return `<path class="so" d="M${P(p[0] - u[0] * 2.4, p[1] - u[1] * 2.4)}L${P(p[0] + n[0] * 5.2 + u[0] * 2.2, p[1] + n[1] * 5.2 + u[1] * 2.2)}L${P(p[0] + u[0] * 2.6, p[1] + u[1] * 2.6)}Z"/>`; };
+const REVIEWER = seal(`${bar(qpts(...RV), 3.2)}${thorn(0.22, 1)}${thorn(0.44, -1)}${thorn(0.64, 1)}${thorn(0.82, -1)}<path class="so" d="M27.6 14.6L26.6 9.4L30.2 12.4L34.6 9.6L32.6 14.4Z"/>${ball(32, 17.4, 4.6)}`);
+
+// 编辑：修剪过的造型树（守着文风），两层剪平的树冠，顶上一颗芽
+const pad = (cx, cy, w, h) => `<path class="so" d="M${P(cx - w / 2, cy + h / 2)}C${P(cx - w / 2 - h * 0.7, cy + h / 2)} ${P(cx - w / 2 - h * 0.5, cy - h / 2)} ${P(cx - w / 2 + h * 0.4, cy - h / 2)}L${P(cx + w / 2 - h * 0.4, cy - h / 2)}C${P(cx + w / 2 + h * 0.5, cy - h / 2)} ${P(cx + w / 2 + h * 0.7, cy + h / 2)} ${P(cx + w / 2, cy + h / 2)}Z"/>`;
+const EDITOR = seal(`${bar(qpts([25, 43.6], [21, 34], [25, 23], 12), 3.2)}${bar(qpts([23.4, 33], [28, 31], [31, 28], 8), 2.6)}${pad(17.6, 27.4, 11, 6.4)}${pad(29.6, 25.2, 9, 5.6)}${pad(24, 15.4, 13, 7)}${ball(24, 8.6, 2.6)}`);
+
+// 编码：一株苗下面的根系（在项目文件夹里搭东西）：地面一条线，下面根分叉，种子在交界
+const CODING = seal(`${st('M7 21.4L41 21.4', 2.2)}${bar([[24, 21.4], [24, 41.6]], 3.2)}${bar(qpts([24, 27], [17, 29], [13.4, 36.6], 8), 2.8)}${bar(qpts([24, 31.4], [31, 32.6], [34.6, 38.4], 8), 2.8)}${bar(qpts([16.4, 30.4], [12, 30.4], [10.4, 27.8], 6), 2.2)}${leaf([24, 18.4], [14.2, 9.6], 4.2, { rib: false })}${leaf([24, 18.4], [33.8, 9.6], 4.2, { rib: false })}${ball(24, 19.6, 3.2)}`);
+
+// 查：罂粟的蒴果（像一面放大镜，查知识库、文献库），果里一颗种子
+const LOOK = seal(`<g transform="translate(0 2)">${bar(qpts([13.2, 42], [17, 34], [21.4, 28], 10), 3.2)}<path class="so" fill-rule="evenodd" d="M27 9.4C33.4 9.4 37.2 13.6 37.2 19.4C37.2 25.4 33 29.4 27 29.4C21 29.4 16.8 25.4 16.8 19.4C16.8 13.6 20.6 9.4 27 9.4ZM27 13.4C23.4 13.4 21 16 21 19.4C21 23 23.4 25.4 27 25.4C30.6 25.4 33 23 33 19.4C33 16 30.6 13.4 27 13.4Z"/><path class="so" d="M20.6 9.6L33.4 9.6L34.6 5.8L31.6 7.6L29.4 5.2L27 7.4L24.6 5.2L22.4 7.6L19.4 5.8Z"/>${ball(27, 19.4, 2.7)}</g>`);
+
+// 搜：蒲公英，种子从球上飞出去（联网搜索）
+const DH = [22, 21];
+const dspokes = [-200, -160, -120, -80, -40, 0, 40, 80, 120, 160].map((a) => { const r = (a * Math.PI) / 180; return [DH[0] + Math.cos(r) * 9.6, DH[1] + Math.sin(r) * 9.6, a]; });
+const SEEK = seal(`${bar(qpts([20.6, 43.6], [22.6, 34], [22, 23], 10), 2.6)}${dspokes.filter(([, , a]) => a !== -40).map(([x, y]) => st(`M${P(...DH)}L${P(x, y)}`, 1.6)).join('')}${dspokes.filter(([, , a]) => a !== -40).map(([x, y]) => `<circle class="so" cx="${n1(x)}" cy="${n1(y)}" r="2.2"/>`).join('')}${ball(DH[0], DH[1], 3.4, 'so')}${st('M31.4 12.4L32.2 8.4M34.4 13.2L35.8 10', 1.6)}${ball(33, 15, 2.3)}`);
+
+// 读：完全展开的蕨叶（读全文），羽片一对对排上去，顶上一颗芽
+const RR = [[24, 43.6], [22.6, 26], [24.4, 8.4]];
+const pinna = (t, s, len, w) => { const p = qat(...RR, t); return leaf(p, [p[0] + s * len, p[1] - len * 0.42], w, { rib: false }); };
+const READ = seal(`${bar(qpts(...RR), 2.6)}${[[0.2, 13, 3.2], [0.36, 11.6, 3], [0.52, 9.6, 2.7], [0.68, 7.2, 2.3], [0.82, 4.8, 1.9]].map(([t, l, w], i) => pinna(t, i % 2 ? 1 : -1, l, w) + pinna(t + 0.07, i % 2 ? -1 : 1, l, w)).join('')}${ball(24.4, 7.4, 2.4)}`);
+
+// 审：蓟（审工作），带刺的总苞，顶上一簇珊瑚色的花
+const CHECK = seal(`${bar([[24, 43.6], [24, 28]], 3)}<path class="so" d="M24 39L13.2 34.4L16.6 33.6L13.6 30.6L18 31.8L17.6 28.4L24 34Z"/><path class="so" d="M24 36.4L34.8 31.8L31.4 31L34.4 28L30 29.2L30.4 25.8L24 31.4Z"/><path class="so" d="M17.2 22.4C17.2 27 20.2 30 24 30C27.8 30 30.8 27 30.8 22.4L33.2 21.4L30.4 20.4L31.4 18.4L18.2 18.4L17.6 20.4L14.8 21.4Z"/><path class="co" d="M17.6 17.6L14.6 9.4L19 14L19.4 7.4L22.2 13.4L24 5.8L25.8 13.4L28.6 7.4L29 14L33.4 9.4L30.4 17.6Z"/>`);
+
+// 工：靠墙整枝的果树（在文件里干活）：主干两层横枝，枝头往上，顶上一颗芽
+const espalier = (y, x, up) => bar([[24, y], [x + (x < 24 ? 1.6 : -1.6), y], [x, y - 1.6], [x, y - up]], 2.8);
+const WORK = seal(`${bar([[24, 43.6], [24, 13]], 3.4)}${espalier(35, 11.2, 9)}${espalier(35, 36.8, 9)}${espalier(24.4, 15.4, 8)}${espalier(24.4, 32.6, 8)}${leaf([11.2, 26.4], [8.8, 21.4], 2.2, { rib: false })}${leaf([36.8, 26.4], [39.2, 21.4], 2.2, { rib: false })}${leaf([15.4, 16.8], [13.6, 12.4], 2, { rib: false })}${leaf([32.6, 16.8], [34.4, 12.4], 2, { rib: false })}${ball(24, 10.2, 2.9)}`);
+
+// ---- 给自建的角色挑的八枚 ----
+const ACORN = seal(`<g transform="translate(0 1.4)">${st('M24 12.6L25.8 9.2', 2.2)}<path class="so" fill-rule="evenodd" d="M12.6 22.4C12.6 15.6 17.6 12 24 12C30.4 12 35.4 15.6 35.4 22.4C35.4 23.4 34.6 24 33.6 24L14.4 24C13.4 24 12.6 23.4 12.6 22.4ZM16.4 19.2L31.6 19.2L31.6 20.6L16.4 20.6Z"/><path class="so" d="M15.4 25.6L32.6 25.6C32.6 32 29.4 37.4 24 40.4C18.6 37.4 15.4 32 15.4 25.6Z"/>${ball(26.6, 8, 2.4)}</g>`);
+
+const GK = [24, 30.4];
+const gkp = (a, r) => { const t = (a * Math.PI) / 180; return [GK[0] + Math.cos(t) * r, GK[1] + Math.sin(t) * r]; };
+const GINKGO = seal(`${bar(qpts([24, 43.6], [23, 37], [24, 30.4], 6), 2.6)}<path class="so" fill-rule="evenodd" d="M${P(...GK)}L${P(...gkp(-160, 16.4))}C${P(...gkp(-140, 19))} ${P(...gkp(-108, 19.2))} ${P(...gkp(-94, 17))}L${P(...gkp(-90, 11.6))}L${P(...gkp(-86, 17))}C${P(...gkp(-72, 19.2))} ${P(...gkp(-40, 19))} ${P(...gkp(-20, 16.4))}ZM${P(...gkp(-128, 4.4))}L${P(...gkp(-129, 14.8))}L${P(...gkp(-127, 14.8))}ZM${P(...gkp(-52, 4.4))}L${P(...gkp(-51, 14.8))}L${P(...gkp(-53, 14.8))}Z"/>${bar(qpts([23.6, 38.4], [28.6, 37.6], [31.6, 34.8], 6), 1.6)}${ball(33, 33.6, 2.6)}`);
+
+const LOTUS = seal(`${st('M8.6 37.4C13 35.4 17 35.4 21 37.4M27 37.4C31 35.4 35 35.4 39.4 37.4', 2.2)}${leaf([23, 34.4], [10.4, 21], 4.6, { rib: false })}${leaf([25, 34.4], [37.6, 21], 4.6, { rib: false })}${leaf([23.2, 34.4], [16.4, 13.4], 4.4)}${leaf([24.8, 34.4], [31.6, 13.4], 4.4)}${ball(24, 24.6, 4)}`);
+
+const culm = (x, w, y0, y1, nodes) => { const ys = [y0, ...nodes.flatMap((y) => [y - 0.7, y + 0.7]), y1]; let d = ''; for (let i = 0; i < ys.length; i += 2) d += `M${x} ${n1(ys[i])}L${n1(x + w)} ${n1(ys[i])}L${n1(x + w)} ${n1(ys[i + 1])}L${x} ${n1(ys[i + 1])}Z`; return `<path class="so" d="${d}"/>`; };
+const BAMBOO = seal(`${culm(15.6, 5.4, 8.4, 43.6, [18.6, 29.2])}${culm(25.8, 4.6, 16, 43.6, [25, 34.4])}${leaf([30.4, 24.6], [40, 18.6], 2.8, { rib: false })}${leaf([30.4, 24.6], [37.8, 29.6], 2.6, { rib: false })}${leaf([21, 18.2], [13, 11], 2.4, { rib: false })}${ball(28.1, 11.6, 2.6)}`);
+
+// 松果：一层层的鳞片（左右交错的尖），挂在一截枝上
+const cone = (() => { const rows = 7, y0 = 13, y1 = 41, cx = 24; const half = (t) => 9.4 * Math.sin(Math.PI * Math.pow(t, 0.8)) + 0.4; const Lp = [], Rp = [];
+  for (let i = 0; i <= rows * 2; i++) { const t = i / (rows * 2), y = y0 + (y1 - y0) * t, k = i % 2 ? 1 : 0.72; Lp.push([cx - half(t) * k, y]); Rp.push([cx + half(t) * (i % 2 ? 0.72 : 1), y + (y1 - y0) / (rows * 4)]); }
+  const slits = Array.from({ length: 5 }, (_, i) => { const y = 18 + i * 4.4, w = half((y - y0) / (y1 - y0)) * 0.62; return `M${P(cx - w, y - 1.4)}L${P(cx, y + 0.6)}L${P(cx + w, y - 1.4)}L${P(cx + w, y - 0.4)}L${P(cx, y + 1.7)}L${P(cx - w, y - 0.4)}Z`; }).join('');
+  return `<path class="so" fill-rule="evenodd" d="M${P(cx, y0)}L${Lp.map((q) => P(...q)).join('L')}L${P(cx, y1 + 1.4)}L${Rp.reverse().map((q) => P(...q)).join('L')}Z${slits}"/>`; })();
+const PINECONE = seal(`${st('M8 11C15 9.8 20 10.4 24 13.4C27.4 10.8 30.4 10.2 33.4 10.6', 2.2)}${cone}${ball(34.4, 11.4, 2.4)}`);
+
+const clv = (a) => { const r = (a * Math.PI) / 180, u = [Math.cos(r), Math.sin(r)], nv = [-u[1], u[0]], C = [24, 21];
+  const at = (k, m) => [C[0] + u[0] * k + nv[0] * m, C[1] + u[1] * k + nv[1] * m];
+  return `<circle class="so" cx="${n1(at(8.2, 3.2)[0])}" cy="${n1(at(8.2, 3.2)[1])}" r="4.6"/><circle class="so" cx="${n1(at(8.2, -3.2)[0])}" cy="${n1(at(8.2, -3.2)[1])}" r="4.6"/><path class="so" d="M${P(...C)}L${P(...at(9.4, 7.4))}L${P(...at(9.4, -7.4))}Z"/>`; };
+const CLOVER = seal(`${bar(qpts([24, 21], [22.4, 33], [27.2, 43.6], 12), 2.6)}${clv(-90)}${clv(30)}${clv(150)}${ball(24, 21, 2.7)}`);
+
+const MOSS = seal(`<path class="so" transform="translate(0 2.4)" d="M6.6 33.6C8.4 30.6 11.4 30 13.4 31.4C14.6 28.6 18.4 27.6 20.6 29.8C22.2 27.2 26.4 27 28 29.6C30 27.6 33.8 28.4 34.8 31.2C36.8 29.8 40 30.6 41.4 33.6A19.9 19.9 0 0 1 6.6 33.6Z"/>${st('M15.4 30C15 24.6 15.6 19.6 14.2 15.6M23.8 28.6C23.8 22 24.6 15 23.8 10.4M32.4 30C32.6 25.6 32 22 33.4 18.4', 1.8)}<ellipse class="so" cx="13.8" cy="14" rx="2" ry="2.9" transform="rotate(-18 13.8 14)"/><ellipse class="so" cx="33.8" cy="16.8" rx="2" ry="2.9" transform="rotate(18 33.8 16.8)"/>${ball(23.8, 8.6, 2.6)}`);
+
+const SF = [24, 18.6];
+const sfPetals = Array.from({ length: 14 }, (_, k) => { const a = (k * 360) / 14; return leaf(rot([SF[0], SF[1] - 6.2], SF, a), rot([SF[0], SF[1] - 12.6], SF, a), 1.9, { rib: false, bulge: 0.5 }); }).join('');
+const SUNFLOWER = seal(`${bar(qpts([24, 43.6], [25.4, 34], [24, 26], 10), 2.8)}${leaf([24.6, 36.4], [35.6, 30.4], 3.4, { rib: false })}${sfPetals}<circle class="so" cx="${SF[0]}" cy="${SF[1]}" r="6.4"/>${ball(SF[0], SF[1], 2.6)}`);
+
+/** 头像：十八枚植物印章。前五个是内置角色，接着五个是子代理，最后八个给自建的角色挑。title 是短名，plant 说印里是什么。 */
+export const AVATARS = [
+  { id: 'picky', title: 'Picky', plant: '蕨芽：Logo 的那一卷，挑剔、追出处', g: PICKY },
+  { id: 'companion', title: '伴读', plant: '两片子叶摊开像翻开的书，中间一颗芽', g: COMPANION },
+  { id: 'reviewer', title: '审稿人', plant: '带刺的悬钩子枝，顶上一颗蔷薇果：唱反调', g: REVIEWER },
+  { id: 'editor', title: '编辑', plant: '剪平的造型树：守着文风', g: EDITOR },
+  { id: 'coding', title: '编码', plant: '地面下的根系：在项目里搭东西', g: CODING },
+  { id: 'look', title: '查', plant: '罂粟的蒴果，像一面放大镜：查知识库和文献库', g: LOOK },
+  { id: 'seek', title: '搜', plant: '蒲公英，一颗种子飞出去：联网搜索', g: SEEK },
+  { id: 'read', title: '读', plant: '完全展开的蕨叶：读全文', g: READ },
+  { id: 'check', title: '审', plant: '蓟：带刺的总苞，顶上一簇花', g: CHECK },
+  { id: 'work', title: '工', plant: '靠墙整枝的果树：在文件里干活', g: WORK },
+  { id: 'acorn', title: '橡果', plant: '橡果', g: ACORN },
+  { id: 'ginkgo', title: '银杏', plant: '银杏叶和一颗白果', g: GINKGO },
+  { id: 'lotus', title: '莲', plant: '水面上的莲，中间是莲蓬', g: LOTUS },
+  { id: 'bamboo', title: '竹', plant: '两竿竹', g: BAMBOO },
+  { id: 'pinecone', title: '松果', plant: '挂在枝上的松果', g: PINECONE },
+  { id: 'clover', title: '三叶草', plant: '三叶草', g: CLOVER },
+  { id: 'moss', title: '苔', plant: '一垫苔藓和孢蒴', g: MOSS },
+  { id: 'sunflower', title: '向日葵', plant: '向日葵', g: SUNFLOWER },
+];
+/** 一枚头像的 <svg>。cls 加在 pith-glyph pith-avatar pith-avatar--<id> 后面。 */
+export const avatar = (id, cls = '') => svg48(AVATARS.find((a) => a.id === id).g, `pith-avatar pith-avatar--${id}${cls ? ' ' + cls : ''}`);
