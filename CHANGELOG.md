@@ -2,6 +2,10 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-05 · Pith 1.6.1：头像记成已批（Pith 的会话；非本体，仓库还是 1.0.5）
+
+- 站主在 Pith 2.0.0 第 12 期定了画法、说不用等他批：十八枚头像从 proposed 改成 approved（`tooling/pith/build.mjs`），同步工具只收已批的。几何没动。tag `pith-v1.6.1`，同步进 Pith。
+
 ## 2026-12-05 · Pith 1.6.0：植物印章头像（Pith 的会话；非本体，仓库还是 1.0.5）
 
 - **`avatars/` 十八枚头像**（Pith 2.0.0 第 12 期，待批）：一枚实心的圆印，印里一株植物代表它做什么，植物从印的下沿长起来，一处珊瑚色，用第二色。内置角色 `picky` 蕨芽、`companion` 子叶、`reviewer` 悬钩子和蔷薇果、`editor` 造型树、`coding` 根系；子代理 `look` 罂粟蒴果、`seek` 蒲公英、`read` 蕨叶、`check` 蓟、`work` 整枝的果树；自建角色挑的 `acorn` `ginkgo` `lotus` `bamboo` `pinecone` `clover` `moss` `sunflower`。几何在 `tooling/pith/glyphs.mjs`（`AVATARS`、`avatar()`），`build.mjs` 写出 SVG，清单里是 proposed。站主定了画法、说不用等过目就发。
