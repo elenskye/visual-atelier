@@ -641,16 +641,16 @@
       "file": "avatars/picky.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色 Picky（默认）；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：蕨芽：Logo 的那一卷，挑剔、追出处",
+      "notes": "植物印章（1.6.2 一笔画）：蕨芽：茎往上长、顶上卷一圈半（Logo 那一卷），卷尾一颗果：挑剔、追出处",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "616074ee58707251e47e306f49f23d800368fa3186787ff3427ba81c2e4d04f7"
+      "sha256": "c97fc48672f954d5ae0e12d034367e6404e09930e153bb4f2f3f405e40aa202d"
     },
     {
       "id": "avatar-companion",
@@ -658,16 +658,16 @@
       "file": "avatars/companion.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「伴读」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：两片子叶摊开像翻开的书，中间一颗芽",
+      "notes": "植物印章（1.6.2 一笔画）：两片子叶从茎顶摊开，像翻开的书，中间一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "501d492d1a82ec0421b725595fc802137e64a180d8fa56893f24c3803ab76ecf"
+      "sha256": "7448790f4050f067ccd3a4542ea8e0c74d3725f72044ab1ba419719cb4c608dc"
     },
     {
       "id": "avatar-reviewer",
@@ -675,16 +675,16 @@
       "file": "avatars/reviewer.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「审稿人」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：带刺的悬钩子枝，顶上一颗蔷薇果：唱反调",
+      "notes": "植物印章（1.6.2 一笔画）：一根悬钩子枝，两边交替长刺，枝头一颗蔷薇果：唱反调",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "1c4a766e2fbdc2320a3d04764ae8c810a678326bc6bffc376ca65cb30661bcd2"
+      "sha256": "e8a9e7f0d53c4cde509ff248db5e349eae3439ff197711bada268851745a9e64"
     },
     {
       "id": "avatar-editor",
@@ -692,16 +692,16 @@
       "file": "avatars/editor.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「编辑」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：剪平的造型树：守着文风",
+      "notes": "植物印章（1.6.2 一笔画）：造型树：树干穿上两层剪平的树冠，顶上一颗芽：守着文风",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "5a98243ec273950d79bb04ad96bc805275ccf974bb7e00a0be243dacaeb822ed"
+      "sha256": "36cace1cf1cfb41d4c87170d0fcf567806546f0dcd43c7e04d7ab4afbf31fe7e"
     },
     {
       "id": "avatar-coding",
@@ -709,16 +709,16 @@
       "file": "avatars/coding.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「编码」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：地面下的根系：在项目里搭东西",
+      "notes": "植物印章（1.6.2 一笔画）：地面一道线，上面一株苗，下面的根分叉：在项目里搭东西",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "01b23f078fc509db7e624f7df7188346e91927ebdba148890925e05f7d4ef61b"
+      "sha256": "74b205135e80fff1f94f083ef57ec776a868b17db7ab2d5894ff60930f31cbb6"
     },
     {
       "id": "avatar-look",
@@ -726,16 +726,16 @@
       "file": "avatars/look.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「查」：查知识库、文献库；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：罂粟的蒴果，像一面放大镜：查知识库和文献库",
+      "notes": "植物印章（1.6.2 一笔画）：罂粟的蒴果像一面放大镜，顶上一圈柱头，果里一颗种子：查知识库和文献库",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "a2ba60927cd6f78d2a49f7229d0a070c158d32cdd52f51adb1dc1fa1dc870235"
+      "sha256": "70598283746792a9accfa95815130ab521db414e6517aa309e12f381d0495709"
     },
     {
       "id": "avatar-seek",
@@ -743,16 +743,16 @@
       "file": "avatars/seek.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「搜」：联网搜索；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：蒲公英，一颗种子飞出去：联网搜索",
+      "notes": "植物印章（1.6.2 一笔画）：蒲公英的绒球，一颗种子从缺口飞出去：联网搜索",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "45188b82927bec43e378b2729225ecfac209a03c11f16d2403dbbd398bc069f0"
+      "sha256": "3c77d569566ce57f3ce0e8a52cdd5d86f82fe2b9f5e51ee4e65bff8ba7df2273"
     },
     {
       "id": "avatar-read",
@@ -760,16 +760,16 @@
       "file": "avatars/read.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「读」：读全文；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：完全展开的蕨叶：读全文",
+      "notes": "植物印章（1.6.2 一笔画）：完全展开的蕨叶，羽片一对对往上收短，顶上一颗芽：读全文",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "907a44e0ef2685765a6f1722290be828d077fbbe6051d8a0ec1c57b02461a0d5"
+      "sha256": "6a6dbc2d9dc33bba571432e0dbd795039a4195b64f859c83b3b851f8362acc18"
     },
     {
       "id": "avatar-check",
@@ -777,16 +777,16 @@
       "file": "avatars/check.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「审」：审工作；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：蓟：带刺的总苞，顶上一簇花",
+      "notes": "植物印章（1.6.2 一笔画）：蓟：茎上一对叶、鼓起来的总苞，顶上一簇刺毛，花心一颗：审工作",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "4851f93eacb8f71412cd9a9e8b4c9d16f6a3256461178385b4498b06d5fc44cb"
+      "sha256": "ed24d725f5abc3bfe6d92add455da8313b9dc1cafcd865a35790dc73b68011e7"
     },
     {
       "id": "avatar-work",
@@ -794,16 +794,16 @@
       "file": "avatars/work.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「工」：在文件里干活；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：靠墙整枝的果树：在文件里干活",
+      "notes": "植物印章（1.6.2 一笔画）：靠墙整枝的果树：主干两层横枝，枝头往上，顶上一颗芽：在文件里干活",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "76dae7a2fa7a6f8ba0609e4f7dfdc15c614df985db0d385d5d7b2d343aee7949"
+      "sha256": "9bdb710e02568f57324df00f3128332f2009d934f543c86b40b571da06721e42"
     },
     {
       "id": "avatar-acorn",
@@ -811,16 +811,16 @@
       "file": "avatars/acorn.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：橡果",
+      "notes": "植物印章（1.6.2 一笔画）：橡果：壳斗、果和一截果柄，柄头一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "f4950078853aa385074c1a24a3635a3d11f0b1f9192fdfa51b7249969f8a7d97"
+      "sha256": "534b7eec3642065e5bfd73b6c5b8539f7dc943949b681d6afaaeca46019b44bc"
     },
     {
       "id": "avatar-ginkgo",
@@ -828,16 +828,16 @@
       "file": "avatars/ginkgo.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：银杏叶和一颗白果",
+      "notes": "植物印章（1.6.2 一笔画）：一片带缺口的银杏叶，叶柄上挂一颗白果",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "cc0793e6b9b19d096bf0f9bb2e0e39d533b4b1e166c000c1299b1577d8a980f7"
+      "sha256": "0ed2d7b2474fd481e28d0231ba0b24e8e9ecd361ac729f9af6052f1bac8e61f0"
     },
     {
       "id": "avatar-lotus",
@@ -845,16 +845,16 @@
       "file": "avatars/lotus.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：水面上的莲，中间是莲蓬",
+      "notes": "植物印章（1.6.2 一笔画）：水面上的莲：一笔勾出三瓣的花形，花里一颗莲蓬",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "000042b6845b8211e186f4e6cfc8f1e0721b0838965c42bc65214ec3a6453463"
+      "sha256": "74db73e9ab420999e83c278a3ae07f46105bc666c98aa394d9a0817dee55ee59"
     },
     {
       "id": "avatar-bamboo",
@@ -862,16 +862,16 @@
       "file": "avatars/bamboo.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：两竿竹",
+      "notes": "植物印章（1.6.2 一笔画）：一竿竹，两个竹节，一根小枝两片竹叶，竿头一颗笋芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "549ab78df1cf854d85fc30c08e5c13b517fc260641838b87c831bfb500a730a7"
+      "sha256": "07d90a67f8cd310b5b166ec7a79ccbbec6248b16c589d3c1a2b4fa450bf519d5"
     },
     {
       "id": "avatar-pinecone",
@@ -879,16 +879,16 @@
       "file": "avatars/pinecone.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：挂在枝上的松果",
+      "notes": "植物印章（1.6.2 一笔画）：挂在枝上的松果，两道鳞片，枝头一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "75217720073f6b22077c6530927b6de6645290768371e95474ab88a6e794a5ab"
+      "sha256": "bdc913318af726ef944a7ebe2b5c6ded9bd4eb8782bdcb54e6a8d4b268fb3f73"
     },
     {
       "id": "avatar-clover",
@@ -896,16 +896,16 @@
       "file": "avatars/clover.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：三叶草",
+      "notes": "植物印章（1.6.2 一笔画）：三片心形的小叶，叶心一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "5859351b469985a449ab841ce359e7f12db866c9c57d1cdd78e64f4e27aa9368"
+      "sha256": "861baf2858ce45ba0aa35c397e07dd4afca0b2eb0c101ab994ac02259b67f4f4"
     },
     {
       "id": "avatar-moss",
@@ -913,16 +913,16 @@
       "file": "avatars/moss.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：一垫苔藓和孢蒴",
+      "notes": "植物印章（1.6.2 一笔画）：一垫苔藓，三根孢蒴柄，中间那根顶上一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "b7a3f66c5f114527f12720d1317a647498ce02429423da4e6eef7ce92c017b47"
+      "sha256": "8373816bf7be8929621b61de75439a2141fdc64a96547a8d6b857722bffa0e3c"
     },
     {
       "id": "avatar-sunflower",
@@ -930,16 +930,16 @@
       "file": "avatars/sunflower.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-05 在 Pith 2.0.0 第 12 期定了画法（植物印章），说不用等他批就同步",
+      "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章：向日葵",
+      "notes": "植物印章（1.6.2 一笔画）：向日葵：花盘一圈舌瓣，茎上一片叶，花心一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "4df690047653939b058945ef72e99c0478b32bd427f30a3767b7351746c0f66e"
+      "sha256": "f56fea667e56b93d35b007d40aef7567231a0d04069a6c3456f6ce36ed16ea64"
     }
   ]
 }
