@@ -661,6 +661,10 @@
           "name": "circle-question-mark.svg"
         },
         {
+          "id": "icon-circle-question-mark-v2",
+          "name": "circle-question-mark-v2.svg"
+        },
+        {
           "id": "icon-triangle-alert",
           "name": "triangle-alert.svg"
         },
@@ -817,6 +821,10 @@
           "name": "message-circle-question.svg"
         },
         {
+          "id": "icon-message-circle-question-v2",
+          "name": "message-circle-question-v2.svg"
+        },
+        {
           "id": "icon-globe",
           "name": "globe.svg"
         },
@@ -859,6 +867,10 @@
         {
           "id": "icon-calendar-days",
           "name": "calendar-days.svg"
+        },
+        {
+          "id": "icon-calendar-days-v2",
+          "name": "calendar-days-v2.svg"
         },
         {
           "id": "icon-calendar-heart",
@@ -919,6 +931,10 @@
         {
           "id": "icon-hard-drive",
           "name": "hard-drive.svg"
+        },
+        {
+          "id": "icon-hard-drive-v2",
+          "name": "hard-drive-v2.svg"
         },
         {
           "id": "icon-database-backup",

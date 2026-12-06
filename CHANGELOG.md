@@ -2,6 +2,12 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-06 · Pomelo 1.0.4：四个界面小图标的小点看得见了（Pomelo 的会话；非本体，仓库还是 1.0.5）
+
+- **第 5 批界面小图标**（`schemes/pomelo/marks/icons.mjs`，一共 186 个）：磁盘、日历、是什么、问我四个批过的图标，小点半径 0.9，`handFill` 只剩两个取样点、没有面积，在 Pomelo 里一直看不见。按「批过的不改几何，要改开新名字」画了新版本 `hard-drive-v2`、`calendar-days-v2`、`circle-question-mark-v2`、`message-circle-question-v2`：线和圆照旧（新的 `seed` 字段让种子照旧名字算，线逐字节一样），磁盘的两盏灯和日历的五个点放到 1.1，两个问号的点放到 1.35、往下挪 0.3 / 0.5 给弯留空。旧的四个留着不改，清单的说明里记了被谁取代。站主 2026-12-06 说不用等批，`manifest.json` 直接记成 approved。
+- **跟着改**：`art.mjs` 的图标说明带上 `note`；`DESIGN.md` 界面小图标那段、`marks/README.md`；Design System 的 `system.json`（Icons 加 4 个）和说明；`sync.json` 加 4 行。云端没发（默认只在本地）。
+- **验证**：`node tooling/handmade/marks.mjs --check` 一致；新旧在 13、14、16、24 号、明暗下并排截图看过（旧的点完全没有，新的都看得见，问号的点和弯不粘）；`VA_BROWSER_CHANNEL=chrome npm run all` 里 qa 1835 项全过（Pomelo 资产 543/543），`check:canvases` 只剩 pith-explore 那 5 张板对不上（之前就有，没动）；`npm run qa:determinism -- --scheme pomelo` 727 个文件里 4 个动效（dizzy、idle、wink、worried）的 GIF 和总览两次导出不一样（系统 Chrome 渲染的，这一轮没碰动效），图标都一致。tag `pomelo-v1.0.4`，同步进 Pomelo（App 2.0.0），`icons.tsx` 和图标库改用新的由这一轮一起改，提交由 Pomelo 那边的会话做。
+
 ## 2026-12-05 · Pith 1.6.3：图表的颜色（Pith 的会话；非本体，仓库还是 1.0.5）
 
 - **七个新角色**（Pith 2.0.0，研究报告里程序画的折线、柱、点和对照表）：`chart-1`…`chart-5` 系列、`chart-grid` 网格、`chart-axis` 坐标轴和刻度字，网页方言 `--color-chart-*`，两套配色明暗各一组。系列从各套自己的颜色压深或提亮：纸与海是海蓝、锈红、墨蓝、赭、酒红，雾与赭是赭石、靛蓝、海绿、玫红、紫；`chart-1` 是强调色那一族。网格和 `line` 同值，坐标轴和 `text-3` 同值。

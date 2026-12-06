@@ -9,7 +9,9 @@
 //   name   中文名
 //   for    它替换的 Lucide 图标（Pomelo 里现在用的名字）；没有的是外框自己的。第 4 批的 Dustpan 是 Pomelo 起的名字，Lucide 没有
 //   batch  第几批验收：1 是到处都有的（方向、增删改、文件、状态），2 是指东西的（模块、标签、自建模块能选的），3 是见字如面的格式条和左栏，
-//          4 是 DevJanitor「清理」「环境」两页的类别徽章
+//          4 是 DevJanitor「清理」「环境」两页的类别徽章，5 是小点看得见的新版本（<旧名字>-v2）
+//   seed   算抖动用的名字（不写就是自己的名字）；新版本照旧的名字算，线和旧的一模一样
+//   note   清单里多写的一句（谁取代谁）
 // 小点（dots）的半径至少 0.95：handFill 每三个取样点留一个，0.9 及更小只剩两个点、没有面积，看不见；0.95–1.3 是三个点（圆头的小三角，越小越扁），1.35 起是四个点。
 import { P, circle, rrect, rotate, move, cmdsToD, handStroke, handFill, f } from '../../../tooling/handmade/line.mjs';
 
@@ -266,6 +268,17 @@ export const UI_ICONS = {
   bot: { name: '小机器人', for: ['Bot'], batch: 4, d: 'M12 8 L12 5.4 M5 13.5 L3.2 13.5 M19 13.5 L20.8 13.5 M10 16.2 C11.3 17 12.7 17 14 16.2', rect: [[5, 8, 14, 11, 3]], dots: [[12, 4.2, 1.25], [9.3, 12.6, 1.15], [14.7, 12.6, 1.15]] },
   database: { name: '数据库', for: ['Database'], batch: 4, d: `${DB_TOP} M4.5 6.5 L4.5 17.5 C4.5 19.2 8 20.2 12 20.2 C16 20.2 19.5 19.2 19.5 17.5 L19.5 6.5 M4.5 12 C4.5 13.7 8 14.7 12 14.7 C16 14.7 19.5 13.7 19.5 12` },
 };
+// ---- batch 5：小点看得见的新版本（Pomelo 2.0.0；站主 2026-12-06 直接批，没在 bench 过目） ----
+// 这四个旧的小点半径 0.9，handFill 只剩两个取样点、没有面积，13–16 号下看不见（磁盘的两盏灯、日历的五天、两个问号的点）。
+// 旧的是 approved，几何不改、留着；新版本叫 <旧名字>-v2：线和圆全照旧（seed 用旧名字算，抖动一模一样），只把小点放到 1.1
+// （和锁、标签、钱包的点一样大，三个取样点）；问号的点单独一个，1.1 在 13–16 号还是太淡，放到 1.35（四个取样点，和列表的点一样），
+// 往下挪 0.3 / 0.5 给问号的弯留出空。
+const REDOT = { 'circle-question-mark': { r: 1.35, dy: 0.3 }, 'message-circle-question': { r: 1.35, dy: 0.5 }, 'calendar-days': { r: 1.1 }, 'hard-drive': { r: 1.1 } };
+for (const [old, { r, dy = 0 }] of Object.entries(REDOT)) {
+  const was = UI_ICONS[old];
+  UI_ICONS[`${old}-v2`] = { ...was, batch: 5, seed: old, dots: was.dots.map(([x, y]) => [x, Number(f(y + dy)), r]), note: `取代 ${old}（小点半径 ${was.dots[0][2]} → ${r}${dy ? `，往下挪 ${dy}` : ''}）` };
+  was.note = `小点太小、看不见，已由 ${old}-v2 取代`;
+}
 export const UI_ICON_ORDER = Object.keys(UI_ICONS);
 
 /** 名字算出来的种子：同一个图标永远是同一条线。 */
@@ -274,7 +287,7 @@ const seedOf = (id) => 300 + [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0))
 /** 一个界面小图标的 SVG 文件（24 格，线跟着 currentColor）。ic 是 tokens/handmade.json 的 uiIcon。和 paint.mjs 的 glyphSvg 同一种画法。 */
 export function uiIconSvg(id, ic) {
   const { d = '', o = [], rect = [], dots = [], name } = UI_ICONS[id];
-  const seed = seedOf(id);
+  const seed = seedOf(UI_ICONS[id].seed ?? id);
   const sw = { amp: ic.amp, wave: ic.wave, sp: ic.sp, keep: ic.keep };
   let path = d ? handStroke(P(d), { ...sw, seed }) : '';
   o.forEach(([cx, cy, r], i) => { path += handStroke(circle(cx, cy, r), { ...sw, seed: seed + 1 + i, over: ic.over }); });

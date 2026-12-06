@@ -398,6 +398,10 @@
           "src": "marks/icons/calendar-days.svg"
         },
         {
+          "to": "marks/icons/calendar-days-v2.svg",
+          "src": "marks/icons/calendar-days-v2.svg"
+        },
+        {
           "to": "marks/icons/calendar-heart.svg",
           "src": "marks/icons/calendar-heart.svg"
         },
@@ -452,6 +456,10 @@
         {
           "to": "marks/icons/circle-question-mark.svg",
           "src": "marks/icons/circle-question-mark.svg"
+        },
+        {
+          "to": "marks/icons/circle-question-mark-v2.svg",
+          "src": "marks/icons/circle-question-mark-v2.svg"
         },
         {
           "to": "marks/icons/circle.svg",
@@ -650,6 +658,10 @@
           "src": "marks/icons/hard-drive.svg"
         },
         {
+          "to": "marks/icons/hard-drive-v2.svg",
+          "src": "marks/icons/hard-drive-v2.svg"
+        },
+        {
           "to": "marks/icons/hash.svg",
           "src": "marks/icons/hash.svg"
         },
@@ -772,6 +784,10 @@
         {
           "to": "marks/icons/message-circle-question.svg",
           "src": "marks/icons/message-circle-question.svg"
+        },
+        {
+          "to": "marks/icons/message-circle-question-v2.svg",
+          "src": "marks/icons/message-circle-question-v2.svg"
         },
         {
           "to": "marks/icons/message-circle.svg",

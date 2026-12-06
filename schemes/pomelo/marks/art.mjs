@@ -1124,7 +1124,7 @@ export function assets(ctx) {
     out.push({
       id: `icon-${id}`, title: `图标 · ${icon.name}`, file: `icons/${id}.svg`, colorMode: 'currentColor', colorRole: 'ink',
       svg: uiIconSvg(id, ctx.tokens.handmade.uiIcon),
-      notes: icon.for.length ? `界面小图标，第 ${icon.batch} 批；替换 Lucide 的 ${icon.for.join('、')}` : `界面小图标，第 ${icon.batch} 批；外框自己的`,
+      notes: (icon.for.length ? `界面小图标，第 ${icon.batch} 批；替换 Lucide 的 ${icon.for.join('、')}` : `界面小图标，第 ${icon.batch} 批；外框自己的`) + (icon.note ? `；${icon.note}` : ''),
     });
   }
   for (const key of EMPTY_ORDER) {

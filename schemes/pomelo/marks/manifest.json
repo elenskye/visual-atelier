@@ -2077,7 +2077,7 @@
         "rules": "DESIGN.md §4、§6",
         "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
       },
-      "notes": "界面小图标，第 1 批；替换 Lucide 的 CircleQuestionMark",
+      "notes": "界面小图标，第 1 批；替换 Lucide 的 CircleQuestionMark；小点太小、看不见，已由 circle-question-mark-v2 取代",
       "sha256": "293dc25109bd2f8930edf9ddd9297bae082dc9cf686542150e51b13abf1f2df9"
     },
     {
@@ -2779,7 +2779,7 @@
         "rules": "DESIGN.md §4、§6",
         "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
       },
-      "notes": "界面小图标，第 1 批；替换 Lucide 的 MessageCircleQuestion",
+      "notes": "界面小图标，第 1 批；替换 Lucide 的 MessageCircleQuestion；小点太小、看不见，已由 message-circle-question-v2 取代",
       "sha256": "a8abdaed66daf87f0abf2886f3a534c5d111b21066bf5265fc1030a5aa054296"
     },
     {
@@ -2977,7 +2977,7 @@
         "rules": "DESIGN.md §4、§6",
         "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
       },
-      "notes": "界面小图标，第 2 批；替换 Lucide 的 CalendarDays",
+      "notes": "界面小图标，第 2 批；替换 Lucide 的 CalendarDays；小点太小、看不见，已由 calendar-days-v2 取代",
       "sha256": "897fd31678ca4637aaf94cd9787a21813bdc44c3a98603a72cbaecf58def66d4"
     },
     {
@@ -3247,7 +3247,7 @@
         "rules": "DESIGN.md §4、§6",
         "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
       },
-      "notes": "界面小图标，第 2 批；替换 Lucide 的 HardDrive",
+      "notes": "界面小图标，第 2 批；替换 Lucide 的 HardDrive；小点太小、看不见，已由 hard-drive-v2 取代",
       "sha256": "c30c9cb088fde813c5488b5be71e6d73cfb56b32a8f94c22034a6f6e08ca84df"
     },
     {
@@ -4828,6 +4828,78 @@
       },
       "notes": "大柚子的动作（Pomelo 2.0 P3）：柚子页主对话旁边，跟着柚子在做的事换。动画在 motion/pomelo-<动作>。",
       "sha256": "6233b459faffa7f4ef0b4643fa5b579910b1768f9a06ce99e798b37a195b6a1d"
+    },
+    {
+      "id": "icon-circle-question-mark-v2",
+      "title": "图标 · 是什么",
+      "file": "icons/circle-question-mark-v2.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-06 直接批（小点看得见的新版本，Pomelo 2.0.0 用；没在 bench 过目）",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 5 批；替换 Lucide 的 CircleQuestionMark；取代 circle-question-mark（小点半径 0.9 → 1.35，往下挪 0.3）",
+      "sha256": "6af648a68c8c5ce6095ec84d975b1b9ac19f5f00fbe5c866839dc70bbffd5623"
+    },
+    {
+      "id": "icon-message-circle-question-v2",
+      "title": "图标 · 问我",
+      "file": "icons/message-circle-question-v2.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-06 直接批（小点看得见的新版本，Pomelo 2.0.0 用；没在 bench 过目）",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 5 批；替换 Lucide 的 MessageCircleQuestion；取代 message-circle-question（小点半径 0.9 → 1.35，往下挪 0.5）",
+      "sha256": "a44245fcf0a1758017a335104914b94482bc5607fafeb7cdccd47fd8b1ae6150"
+    },
+    {
+      "id": "icon-calendar-days-v2",
+      "title": "图标 · 日历",
+      "file": "icons/calendar-days-v2.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-06 直接批（小点看得见的新版本，Pomelo 2.0.0 用；没在 bench 过目）",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 5 批；替换 Lucide 的 CalendarDays；取代 calendar-days（小点半径 0.9 → 1.1）",
+      "sha256": "887f0f57c564f97c612338815eafae941fced966c8120748a7ac06fc6613e13c"
+    },
+    {
+      "id": "icon-hard-drive-v2",
+      "title": "图标 · 磁盘",
+      "file": "icons/hard-drive-v2.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-06 直接批（小点看得见的新版本，Pomelo 2.0.0 用；没在 bench 过目）",
+      "colorMode": "currentColor",
+      "colorRole": "ink",
+      "source": {
+        "generator": "tooling/handmade/marks.mjs",
+        "art": "marks/art.mjs",
+        "rules": "DESIGN.md §4、§6",
+        "note": "由 tooling/handmade/marks.mjs 按 marks/art.mjs 生成，不要手改"
+      },
+      "notes": "界面小图标，第 5 批；替换 Lucide 的 HardDrive；取代 hard-drive（小点半径 0.9 → 1.1）",
+      "sha256": "6a99e9d96c1b5827328432bcb1d1a855d04b8079e7c43ae62a3c403cb4c62c0e"
     }
   ]
 }

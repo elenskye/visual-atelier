@@ -7,7 +7,7 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **仓库 `1.0.5`**：已按公开仓库更新文档。版本记录见 `CHANGELOG.md`。到 v1.0 的计划（Phase 0–6）都做完了，经过在 `history/`。
 - **方案**（每个方案一行，各会话只改自己那一行）：
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。Design System「Vermilion 朱红」（https://claude.ai/artifact/B89E9carxtZjjkT4adbNer ）和画布 Vermilion Explore 在现用账号。
-  - **Pomelo** `1.0.3`（12-04 加了大柚子的 5 个动作，Pomelo 2.0 P3 用；1.0.2 是 11-27 的 14 个界面小图标）：Design System「Pomelo 柚儿园」（https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3 ）云端还是 1.0.1（之后的都没上传，默认不发）；12-04 同步进 Pomelo（App 2.0.0 P3 在做）。方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
+  - **Pomelo** `1.0.4`（12-06 磁盘、日历、是什么、问我四个界面小图标的新版本 `-v2`，小点看得见了，站主直接批；1.0.3 是 12-04 大柚子的 5 个动作）：Design System「Pomelo 柚儿园」（https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3 ）云端还是 1.0.1（之后的都没上传，默认不发）；12-06 同步进 Pomelo（App 2.0.0 在做）。方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
   - **Peck** `1.0.0`（11-24 由 0.1.0 定为 1.0.0，内容没变）：Design System「Peck」在现用账号，由 Peck 的会话做（`schemes/peck/CLAUDE.md`）。
   - **Pith** `1.6.3`（12-05 加了图表的七个颜色，已同步进 Pith 2.0.0；待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、1.4.0 的两层选框 `Pick`）：两套配色、56 个资产、八个动效零件、20 个组件；Design System「Pith」（https://claude.ai/artifact/CPavXvD8wdYuEEXbVhYqAb ，云端还是 1.0.0）和 Pith Explore（https://claude.ai/artifact/HcCFtnXuGg9fQnp5qSVoH7 ，只有 R1）在现用账号。视觉基线和开发说明在 `schemes/pith/DESIGN.md`，每一版改了什么在 `scheme.json` 的 `$note`。由 Pith 的会话做；WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
 - **几个会话一起做**：本仓库、Pomelo、Peck、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。
