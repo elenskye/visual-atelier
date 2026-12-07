@@ -2,7 +2,7 @@
   "name": "peck",
   "title": "Peck",
   "status": "approved",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "motion": {
     "default": "calm",
     "expressive": "registered-surfaces-only"

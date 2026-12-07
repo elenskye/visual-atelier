@@ -7,5 +7,5 @@
 - 改任何视觉基线前，先完整阅读 `DESIGN.md`。
 - `approved` 的资产不改几何与参数，要改开新版本。
 - 本方案的 token 与规则不得借用其他方案。
-- Design System 只从本目录生成：改 token、规则、组件或资产后，改 `design-system/` 与相关源文件，重建并按 `tooling/README.md` 发布；不在 Design System 页面上直接改。`DESIGN.md` 的规则变了，`design-system/README.md` 与对应组件说明要一起改。
-- `DESIGN.md` 没写到的决定（网站接入的细节、谁在什么时候定的）查 `history/`，定过的不重复询问站主。
+- Design System 只从本目录生成：改 token、规则、组件或资产后，改 `design-system/` 与相关源文件，重建（`npm run build:ds`）；不直接改生成的页面。`DESIGN.md` 的规则变了，`design-system/README.md` 与对应组件说明要一起改。
+- `DESIGN.md` 没写到的决定（网站接入的细节、不再询问的决定）查 `history/README.md`，定过的不重复询问站主。

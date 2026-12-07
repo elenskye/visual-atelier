@@ -53,7 +53,7 @@
 
 ### 笔势与纸片（图形语言）
 
-> 2026-10-26 Round 3 写入，站主 2026-10-30 批准（大图墨感同日定为「提按」）。数值见 `tokens/graphic.json`，资产在 `marks/graphic/`，由 `tooling/graphic/` 生成；探索经过见 `history/exploration-brief.md` 的探索日志。
+> 2026-10-26 Round 3 写入，站主 2026-10-30 批准（大图墨感同日定为「提按」）。数值见 `tokens/graphic.json`，资产在 `marks/graphic/`，由 `tooling/graphic/` 生成。
 
 一句话：**两头收尖的笔，叠在柔软的纸上。** 灵动、自在、以线条为主；不老气、不僵硬、不单调。
 
