@@ -48,9 +48,9 @@ const CSS = `
 .a-icons{position:absolute;left:50%;top:0;height:68px;transform:translateX(-50%);display:flex;align-items:center;gap:16px}
 .a-ic{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);transition:color .25s,background .25s}
 .a-ic svg{width:23px;height:23px}
-.a-ic:hover{color:var(--ink);background:var(--tint)}
-.a-ic.is-on{color:var(--ink)}
-.a-ic .tip{position:absolute;top:44px;left:50%;padding:3px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font:500 12px/1.4 var(--sans);white-space:nowrap;opacity:0;transform:translate(-50%,-4px);pointer-events:none;transition:opacity .2s,transform .25s var(--out)}
+.a-ic:hover{color:var(--color-text);background:var(--tint)}
+.a-ic.is-on{color:var(--color-text)}
+.a-ic .tip{position:absolute;top:44px;left:50%;padding:3px 8px;border-radius:6px;background:var(--color-text);color:var(--bg);font:500 12px/1.4 var(--sans);white-space:nowrap;opacity:0;transform:translate(-50%,-4px);pointer-events:none;transition:opacity .2s,transform .25s var(--out)}
 .a-ic:hover .tip{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
 .a-ic .lf,.a-ic .bk,.a-ic .kn,.a-ic .pod{transform-box:fill-box;transition:transform .5s var(--spring)}
 .a-ic .lf{transform-origin:100% 100%}.a-ic .lf2{transform-origin:0 100%}.a-ic .ik3 .lf{transform-origin:0 100%}
@@ -90,8 +90,8 @@ const CSS = `
 .a-ktabs{display:flex;align-items:baseline;gap:28px;margin-top:22px;border-bottom:1px solid var(--line)}
 .a-ktabs button{position:relative;padding-bottom:12px;font:17px/1 var(--serif);color:var(--faint);transition:color .25s}
 .a-ktabs button span{margin-left:6px;font:12px/1 var(--sans);color:var(--faint)}
-.a-ktabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .4s var(--out)}
-.a-ktabs button:hover,.a-ktabs button.is-on{color:var(--ink)}
+.a-ktabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--color-text);transform:scaleX(0);transition:transform .4s var(--out)}
+.a-ktabs button:hover,.a-ktabs button.is-on{color:var(--color-text)}
 .a-ktabs button.is-on::after{transform:none}
 .a-wallbox{margin-top:22px}
 .a-drawer{top:68px}
@@ -102,7 +102,7 @@ const CSS = `
 .a-lib .a-count{font-size:15px}
 .a-ltabs{display:flex;align-items:baseline;gap:26px;margin-top:22px;border-bottom:1px solid var(--line);font:16px/1 var(--serif);color:var(--faint)}
 .a-ltabs span{padding-bottom:12px}
-.a-ltabs .on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.a-ltabs .on{color:var(--color-text);box-shadow:inset 0 -2px 0 var(--color-text)}
 .a-ltabs .imp{margin-left:auto;font:700 13px/1 var(--sans);color:var(--sea-t)}
 .a-table{border-top:0;margin-top:6px}
 .a-th,.a-tr{grid-template-columns:minmax(0,1fr) 200px 56px 84px 96px}
@@ -113,7 +113,7 @@ const CSS = `
 .a-panel{position:absolute;right:0;top:68px;bottom:0;width:460px;z-index:18;padding:30px 34px;background:var(--white);box-shadow:var(--sh-lg);transform:translateX(105%);visibility:hidden;transition:transform .5s var(--out),visibility 0s .5s;overflow-y:auto;scrollbar-width:none}
 .is-panel .a-panel{transform:none;visibility:visible;transition:transform .5s var(--out)}
 .a-panel .x{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:10px;color:var(--faint);font-size:20px}
-.a-panel .x:hover{background:var(--tint);color:var(--ink)}
+.a-panel .x:hover{background:var(--tint);color:var(--color-text)}
 .a-panel .top{display:grid;grid-template-columns:62px 1fr;column-gap:16px;align-items:end}
 .a-panel .cv{height:88px;border-radius:2px 5px 5px 2px;box-shadow:inset 4px 0 0 #00000022,var(--sh-sm)}
 .a-panel .k{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--crim)}
@@ -124,7 +124,7 @@ const CSS = `
 .a-fields{margin-top:22px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .a-f{display:grid;grid-template-columns:76px 1fr;column-gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .a-f dt{color:var(--faint);font-size:13px}
-.a-f dd{min-height:22px;padding:2px 0;border-radius:6px;color:var(--ink);transition:background .25s,box-shadow .25s,padding .25s}
+.a-f dd{min-height:22px;padding:2px 0;border-radius:6px;color:var(--color-text);transition:background .25s,box-shadow .25s,padding .25s}
 .is-edit .a-f dd{padding:2px 8px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2)}
 .is-edit .a-f dd.ed::after{content:"";display:inline-block;width:1.5px;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--sea);animation:x4-blink 1s steps(1) infinite}
 .a-f .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -140,7 +140,7 @@ const CSS = `
 .a-kick .stg{width:17px;height:17px}
 .a-ic:hover .ik2 .lf1{transform:none}
 /* ---- 设置 › 外观 ---- */
-.br-st.is-on{color:var(--ink);font-weight:600}
+.br-st.is-on{color:var(--color-text);font-weight:600}
 .br-svg .tw.on{stroke-width:1.6;opacity:.9}
 .a-look{max-width:760px}
 .a-look .k{font:700 12.5px/1 var(--sans);letter-spacing:.07em;color:var(--crim)}
@@ -150,7 +150,7 @@ const CSS = `
 .pal-card{display:flex;flex-direction:column;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden;text-align:left;transition:box-shadow .35s var(--out),transform .35s var(--out)}
 .pal-card:hover{transform:translateY(-2px)}
 .pal-card.is-on{box-shadow:0 0 0 2px var(--sea),0 14px 34px -20px #0005}
-.pv{position:relative;display:block;height:150px;padding:14px 16px;background:var(--bg);color:var(--ink)}
+.pv{position:relative;display:block;height:150px;padding:14px 16px;background:var(--bg);color:var(--color-text)}
 .pv .lv{position:absolute;left:14px;right:14px;top:12px;width:calc(100% - 28px);height:auto;overflow:visible}
 .pv .lv path{fill:none;stroke:var(--sea);stroke-linecap:round}.pv .lv .m{stroke-width:1.4;opacity:.8}.pv .lv .o{stroke-width:1;opacity:.3;fill:var(--sea);fill-opacity:.05}.pv .lv .v{stroke-width:.9;opacity:.45}
 .pv b{position:absolute;left:16px;top:72px;font:500 18px/1.2 var(--serif)}
@@ -158,14 +158,14 @@ const CSS = `
 .pv .in em{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sea);color:var(--on-sea);font-style:normal;font-size:11px}
 .pv .bt{position:absolute;right:16px;top:70px;padding:3px 9px;border-radius:3rem;background:var(--sea);color:var(--on-sea);font:700 11px/1.3 var(--sans);font-style:normal}
 .pal-card .nm{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px;border-top:1px solid var(--line)}
-.pal-card .nm b{font:600 18px/1.2 var(--serif);color:var(--ink)}
+.pal-card .nm b{font:600 18px/1.2 var(--serif);color:var(--color-text)}
 .pal-card .nm span{font-size:12.5px;color:var(--faint)}
 .pal-card .ck{position:absolute;right:16px;top:16px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);transition:all .3s}
 .pal-card.is-on .ck{background:var(--sea);box-shadow:inset 0 0 0 4px var(--card)}
 .a-look h3{margin-top:30px;font:700 11.5px/1 var(--sans);letter-spacing:.12em;color:var(--faint)}
 .seg{display:inline-flex;margin-top:12px;padding:3px;border-radius:3rem;background:var(--tint)}
 .seg button{height:32px;padding:0 16px;border-radius:3rem;font:400 13.5px/1 var(--sans);color:var(--ink2);transition:background .25s,color .25s,box-shadow .25s}
-.seg button.is-on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002;font-weight:700}
+.seg button.is-on{background:var(--card);color:var(--color-text);box-shadow:0 1px 3px #0002;font-weight:700}
 .a-look .note{margin-top:22px;font-size:13.5px;color:var(--muted)}
 .a-ripple{position:absolute;z-index:60;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--sea);pointer-events:none;animation:a-rip 1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes a-rip{from{transform:scale(.3);opacity:1}to{transform:scale(40);opacity:0}}
@@ -248,7 +248,7 @@ ${setNav()}
 
 /* ---- 这块板自己的：方案零件之外的位置、尺寸（动效、悬停、配色都在 SCHEME_CSS 里） ---- */
 const R1_CSS = `
-.a-card .ok{display:flex;align-items:center;gap:8px}.a-card .ok .pith-agent{width:24px;height:24px;flex:none;color:var(--ink)}
+.a-card .ok{display:flex;align-items:center;gap:8px}.a-card .ok .pith-agent{width:24px;height:24px;flex:none;color:var(--color-text)}
 .a-ic:hover,.a-sig button:hover{background:none}
 .a-ic .ico{width:24px;height:24px}
 .a-brand .mark{width:30px;height:30px}
@@ -266,7 +266,7 @@ const R1_CSS = `
 .a-status .pith-agent{width:17px;height:17px;color:var(--muted)}
 .a-status span:not(.is-run) .pith-agent,.a-status span:not(.is-run) .pith-agent *{animation-play-state:paused!important}
 .a-status .is-done .pith-agent{color:var(--faint)}
-.a-status .is-run .tx{background:linear-gradient(90deg,var(--muted) 0 38%,var(--ink) 50%,var(--muted) 62% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pith-ag-shim 1.8s linear infinite}
+.a-status .is-run .tx{background:linear-gradient(90deg,var(--muted) 0 38%,var(--color-text) 50%,var(--muted) 62% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pith-ag-shim 1.8s linear infinite}
 .a-think{display:inline-flex;align-items:center;gap:9px;font:400 16.5px/1 var(--serif)}
 .a-think .pith-agent{width:22px;height:22px;color:var(--sea)}
 /* 换配色：湖面波纹和颜色过渡在方案的 palette-lake 零件里；这里只把水面扭曲放在对话区（不扭顶栏和波纹） */

@@ -3,7 +3,7 @@
 import { esc, dcBoard } from '../../_lib/board.mjs';
 import { FONTS } from './base.mjs';
 import { SCHEME_CSS, ALIAS_CSS } from './scheme.mjs';
-import { LOGO, ICON, TYPE, STAGE, AGENTS, svg48, icon, logoMark, agentIcon, appIcon as appIconSpan } from './marks.mjs';
+import { LOGO, ICON, TYPE, STAGE, AGENTS, AVATARS, svg48, icon, logoMark, agentIcon, avatarIcon, pluginIcon, symbolIcon, appIcon as appIconSpan } from './marks.mjs';
 const appIcon = () => appIconSpan('').replace(/^<span class="">/, '').replace(/<\/span>$/, '');
 import * as C from './content.mjs';
 
@@ -16,7 +16,7 @@ const PROPS = (w, h, extra = {}) => ({
 const VALS = `const i = ['纸与海', '雾与赭'].indexOf(this.props.palette); const base = { palId: ['paper-sea', 'mist-ochre'][i < 0 ? 0 : i], theme: this.props.theme === 'dark' ? 'dark' : 'light' };`;
 const BASE = (root, w, h) => `
 html,body{margin:0}
-${root}{--serif:var(--font-serif);--sans:var(--font-sans);--out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.36,.64,1);box-sizing:border-box;width:${w}px;height:${h}px;padding:40px 48px;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+${root}{--serif:var(--font-serif);--sans:var(--font-sans);--out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.36,.64,1);box-sizing:border-box;width:${w}px;height:${h}px;padding:40px 48px;background:var(--bg);color:var(--color-text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 ${root} *{box-sizing:border-box}${root} :where(h1,h2,h3,p,figure,figcaption,q){margin:0}
 ${root} :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 ${root} .kick{font:700 11.5px/1 var(--sans);letter-spacing:.14em;color:var(--sea-t)}
@@ -68,24 +68,24 @@ export function logoBoard() {
 .lb .main{display:grid;grid-template-columns:760px 1fr;gap:28px;margin-top:24px}
 .lb .stage{position:relative;height:470px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .lb .stage .g48{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px;stroke:var(--sea);opacity:.3}
-.lb .stage .pith-brand{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px;color:var(--ink)}
+.lb .stage .pith-brand{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px;color:var(--color-text)}
 .lb .stage .mark{width:360px;height:360px}
 .lb .stage .hint{position:absolute;left:20px;bottom:16px;font-size:12px;color:var(--faint)}
 .lb .side{display:flex;flex-direction:column;gap:18px}
 .lb .ph{display:grid;grid-template-columns:64px 110px 1fr;row-gap:9px;padding:18px 20px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13.5px;line-height:1.4}
 .lb .ph b{font:600 16px/1.3 var(--serif)}.lb .ph code{font-size:12px;line-height:1.7}.lb .ph span{color:var(--ink2)}
 .lb .locks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lb .lock{display:flex;align-items:center;justify-content:center;gap:12px;height:96px;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line);cursor:pointer}
-.lb .lock.dk{background:#1d1c1a;color:#efede8;--ink:#efede8;--coral:#ff9b86}
+.lb .lock{display:flex;align-items:center;justify-content:center;gap:12px;height:96px;border-radius:14px;background:var(--bg);color:var(--color-text);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.lb .lock.dk{background:#1d1c1a;color:#efede8;--color-text:#efede8;--coral:#ff9b86}
 .lb .lock .mark{width:44px;height:44px}.lb .lock .wm{font:500 38px/1 var(--serif)}
 .lb .apps{flex:1;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .lb .apps svg{display:block;filter:drop-shadow(0 6px 10px #0003)}
 .lb .apps .a1 svg{width:96px;height:96px}
 .lb .apps>span:not(.sz){display:flex;flex-direction:column;align-items:center;gap:5px}
 .lb .apps span[style] svg{width:var(--s);height:var(--s)}
-.lb .apps .sz{margin-left:auto;display:flex;flex-direction:row;align-items:flex-end;gap:16px;color:var(--ink)}.lb .apps .sz span{display:flex;flex-direction:column;align-items:center;gap:5px}.lb .apps .sz .mark{width:var(--s);height:var(--s)}
+.lb .apps .sz{margin-left:auto;display:flex;flex-direction:row;align-items:flex-end;gap:16px;color:var(--color-text)}.lb .apps .sz span{display:flex;flex-direction:column;align-items:center;gap:5px}.lb .apps .sz .mark{width:var(--s);height:var(--s)}
 .lb .strip{margin-top:22px}
-.lb .frames .fx{width:112px;height:112px}.lb .frames .mark{width:84px;height:84px;color:var(--ink)}
+.lb .frames .fx{width:112px;height:112px}.lb .frames .mark{width:84px;height:84px;color:var(--color-text)}
 ${FRAMES_CSS}
 ${MARKS_CSS_LITE}
 `;
@@ -109,19 +109,19 @@ export function topbarBoard() {
     ['set', '设置', '叶子一片片转出来，停住', '一圈叶边转边一片片长出来（转得匀，每片都在同一个位置冒出来），转慢、停住，轻轻「咔」一下，环心的珊瑚色最后出现。', '1.3 秒', [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1, 1.35]],
   ];
   const css = `
-.tb .bar{position:relative;display:flex;align-items:center;height:68px;margin-top:22px;padding:0 24px;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 14px 34px -24px #0006}
+.tb .bar{position:relative;display:flex;align-items:center;height:68px;margin-top:22px;padding:0 24px;border-radius:14px;background:var(--bg);color:var(--color-text);box-shadow:0 0 0 1px var(--line2),0 14px 34px -24px #0006}
 .tb .bar .brand{display:flex;align-items:center;gap:10px}.tb .bar .brand .mark{width:30px;height:30px}.tb .bar .brand .wm{font:500 23px/1 var(--serif)}
 .tb .bar nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px}
 .tb .bar nav span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--muted);cursor:pointer;transition:color .25s}
-.tb .bar nav span:hover{color:var(--ink)}.tb .bar nav .ico{width:24px;height:24px}
+.tb .bar nav span:hover{color:var(--color-text)}.tb .bar nav .ico{width:24px;height:24px}
 .tb .bar .say{margin-left:auto;font-size:12.5px;color:var(--faint)}
 .tb .rows{display:flex;flex-direction:column;gap:16px;margin-top:20px}
 .tb .row{display:grid;grid-template-columns:176px 236px 1fr;gap:20px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.tb .big{display:grid;place-items:center;width:176px;height:176px;border-radius:14px;background:var(--bg);color:var(--ink)}
+.tb .big{display:grid;place-items:center;width:176px;height:176px;border-radius:14px;background:var(--bg);color:var(--color-text)}
 .tb .big .ico{width:120px;height:120px}
 .tb .txt b{display:block;font:600 22px/1.2 var(--serif)}.tb .txt em{display:block;margin-top:6px;font:italic 400 16px/1.3 var(--serif);color:var(--sea-t)}
 .tb .txt p{margin-top:10px;font-size:13px;line-height:1.65;color:var(--ink2)}.tb .txt code{display:block;margin-top:8px}
-.tb .frames{gap:7px}.tb .frames .fx{width:66px;height:66px;color:var(--ink)}.tb .frames .ico{width:48px;height:48px}
+.tb .frames{gap:7px}.tb .frames .fx{width:66px;height:66px;color:var(--color-text)}.tb .frames .ico{width:48px;height:48px}
 ${FRAMES_CSS}
 ${MARKS_CSS_LITE}
 `;
@@ -133,9 +133,13 @@ ${MARKS_CSS_LITE}
 }
 
 // ---------- 整套图标 ----------
-const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab'], ['answer', '存下的回答']];
+const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab'], ['answer', '存下的回答'], ['image', '图片']];
+// 名字照 tooling/pith/build.mjs 的 PLUGINS、SYMBOLS；头像的名字是 AVATARS 的 title，前五个内置角色、接着五个子代理、最后八个给自建的角色挑
+const PLUGINS = [['basic', '基础'], ['kb', '知识库'], ['library', '文献库'], ['web', '联网'], ['project', '项目'], ['pdf', 'PDF'], ['files', '文件'], ['word', 'Word'], ['excel', '表格'], ['research', '调查']];
+const SYMBOLS = [['lens', '放大镜'], ['scale', '天平'], ['pen', '笔'], ['chart', '图表'], ['bookmark', '书签'], ['bulb', '灯泡'], ['talk', '对话'], ['list', '清单'], ['clock', '时钟'], ['map', '地图'], ['ruler', '尺'], ['scissors', '剪刀'], ['mail', '信封'], ['compass', '指南针'], ['tube', '试管'], ['flag', '旗']];
+const AVATAR_GROUPS = [['内置角色', AVATARS.slice(0, 5)], ['子代理', AVATARS.slice(5, 10)], ['自建角色挑的', AVATARS.slice(10)]];
 export function iconsBoard() {
-  const W = 1280, H = 960;
+  const W = 1280, H = 1340;
   const TOP = [['kb', '知识库', '叶序：一根茎上三片互生的叶，一片比一片小，顶上一颗芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，像齿轮，环心是髓']];
   const strip = (th) => `<div class="u" data-palette="{{palId}}" data-theme="${th}"><div class="u-top"><span class="u-b pith-brand">${logoMark('ib-' + th)}<b>Pith</b></span><span class="u-i">${['kb', 'lib', 'set'].map((n, i) => `<span class="pith-ink${i === 0 ? ' on' : ''}">${icon(n)}</span>`).join('')}</span></div>
 <div class="u-body"><p class="u-new pith-row">${svg48(ICON.new, 'ico')}<b>新对话</b></p><div class="u-comp"><span>问 Pith……</span><i>/ @ #</i><em class="pith-sweep">${svg48(ICON.send, 'ico')}</em></div>
@@ -145,20 +149,24 @@ export function iconsBoard() {
 .ib figure{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .ib .cell{position:relative;width:112px;height:112px;margin:0 auto}
 .ib .cell .g48{position:absolute;inset:0;width:112px;height:112px;stroke:var(--sea);opacity:.3}
-.ib .cell .ico{position:absolute;inset:0;width:112px;height:112px;color:var(--ink)}
+.ib .cell .ico{position:absolute;inset:0;width:112px;height:112px;color:var(--color-text)}
 .ib figcaption b{display:block;font:600 16px/1.2 var(--serif)}
 .ib figcaption span{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--muted)}
 .ib .row2{display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:24px}
-.ib .ui{display:flex;gap:22px;margin-top:12px}.ib .ui span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.ib .ui .ico{width:56px;height:56px;color:var(--ink)}
-.ib .types{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.ib .types span{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:11.5px;color:var(--muted)}.ib .types .ico{width:46px;height:46px;color:var(--ink)}
+.ib .ui{display:flex;gap:18px;margin-top:12px}.ib .ui span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.ib .ui .ico{width:56px;height:56px;color:var(--color-text)}
+.ib .types{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:12px}.ib .types span{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:11.5px;color:var(--muted)}.ib .types .ico{width:46px;height:46px;color:var(--color-text)}
+.ib .set{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-top:12px}.ib .set span{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 9px;border-radius:10px;text-align:center;font-size:11.5px;color:var(--muted)}.ib .set .ico{width:46px;height:46px;color:var(--color-text)}
+.ib .set.sym .ico{width:40px;height:40px}
+.ib .avs{display:grid;grid-template-columns:5fr 5fr 8fr;gap:28px;margin-top:12px}.ib .avs h4{margin:0;font:400 11.5px/1 var(--sans);color:var(--faint)}.ib .avs .set{margin-top:8px}.ib .avs .pith-avatar{width:44px;height:44px}
+.ib .sec{margin-top:26px}
 .ib .stages{display:flex;gap:28px;margin-top:12px}.ib .stages span{display:flex;align-items:center;gap:10px;font:18px/1 var(--serif);white-space:nowrap}.ib .stages .ico{width:38px;height:38px;color:var(--sea)}
 .ib .stages .g0{font-weight:300}.ib .stages .g1{font-weight:430}.ib .stages .g2{font-weight:640}
 .ib .strips{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
-.u{border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 16px 40px -24px #0006}
+.u{border-radius:14px;overflow:hidden;background:var(--bg);color:var(--color-text);box-shadow:0 0 0 1px var(--line2),0 16px 40px -24px #0006}
 .u-top{position:relative;display:flex;align-items:center;height:52px;padding:0 18px;border-bottom:1px solid var(--line)}
 .u-b{display:flex;align-items:center;gap:8px}.u-b .mark{width:24px;height:24px;overflow:visible}.u-b b{font:500 19px/1 var(--serif)}
 .u-i{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px}
-.u-i span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--muted)}.u-i span.on{color:var(--ink)}.u-i .ico{width:22px;height:22px}
+.u-i span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--muted)}.u-i span.on{color:var(--color-text)}.u-i .ico{width:22px;height:22px}
 .u-body{display:grid;grid-template-columns:130px 1fr;gap:12px 18px;padding:16px 18px 18px}
 .u-new{grid-row:1/3;display:flex;align-items:center;gap:7px;align-self:start;--dot-x:-8px;font:700 13.5px/1 var(--sans);color:var(--sea-t)}.u-new .ico{width:17px;height:17px}
 .u-comp{display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 14px;border:1px solid var(--line2);border-radius:7px;background:var(--card);font:15px/1 var(--serif);color:var(--faint)}
@@ -172,9 +180,12 @@ export function iconsBoard() {
   const body = `<p class="kick">R1 · 图标</p><h1>铅字 × 数字花园</h1>
 <p class="lede">图形语言定为铅字：实心、一粗一细，每个图标一处珊瑚色（芽、种子、注码），是它「活」的那一点。顶栏三个借植物的特征：知识库是叶序，文献库是夹着一片叶的书，设置是轮生的叶。最下面两条能把鼠标放上去看悬停（顶栏三个各自长出来，见「顶栏」那张）。</p>
 <div class="top">${TOP.map(([n, t, d]) => `<figure><div class="cell">${grid48}${svg48(ICON[n], 'ico')}</div><figcaption><b>${t}</b><span>${esc(d)}</span></figcaption></figure>`).join('')}</div>
-<div class="row2"><div><h3>界面里的</h3><div class="ui">${[['new', '新对话'], ['search', '搜索 ⌘K'], ['send', '发送']].map(([n, t]) => `<span>${svg48(ICON[n], 'ico')}${t}</span>`).join('')}</div>
+<div class="row2"><div><h3>界面里的</h3><div class="ui">${[['new', '新对话'], ['search', '搜索 ⌘K'], ['send', '发送'], ['inbox', '暂存箱']].map(([n, t]) => `<span>${svg48(ICON[n], 'ico')}${t}</span>`).join('')}</div>
 <h3 style="margin-top:22px">生长阶段 <span>只在这里写名字</span></h3><div class="stages">${[0, 1, 2].map((k) => `<span class="g${k}">${svg48(STAGE[k], 'ico')}${['发芽', '生长', '常青'][k]}</span>`).join('')}</div></div>
-<div><h3>知识库里的十种记录</h3><div class="types">${TYPES.map(([k, t]) => `<span>${svg48(TYPE[k], 'ico')}${t}</span>`).join('')}</div></div></div>
+<div><h3>知识库里的十一种记录</h3><div class="types">${TYPES.map(([k, t]) => `<span>${svg48(TYPE[k], 'ico')}${t}</span>`).join('')}</div></div></div>
+<div class="sec"><h3>插件 <span>放上鼠标</span></h3><div class="set" style="--n:10">${PLUGINS.map(([k, t]) => `<span class="pith-ink">${pluginIcon(k)}${t}</span>`).join('')}</div></div>
+<div class="sec"><h3>通用图标 <span>放上鼠标</span></h3><div class="set sym" style="--n:16">${SYMBOLS.map(([k, t]) => `<span class="pith-ink">${symbolIcon(k)}${t}</span>`).join('')}</div></div>
+<div class="sec"><h3>头像</h3><div class="avs">${AVATAR_GROUPS.map(([g, list]) => `<div><h4>${g}</h4><div class="set" style="--n:${list.length}">${list.map((a) => `<span class="pith-ink">${avatarIcon(a.id)}${esc(a.title)}</span>`).join('')}</div></div>`).join('')}</div></div>
 <h3 style="margin-top:26px">用起来 <span>顶栏、对话历史的「新对话」、输入框、知识库卡片；亮、暗各一条</span></h3><div class="strips">${strip('light')}${strip('dark')}</div>`;
   return { html: page({ title: 'Pith · 图标：铅字 × 数字花园', root: 'ib', w: W, h: H, css, body }), w: W, h: H };
 }
@@ -193,7 +204,7 @@ export function agentsBoard() {
 .ab .seqline .shim,.ab .seqline .tx{font:400 17px/1 var(--serif)}
 .ab .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
 .ab .cell{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.ab .cell .bigi{width:72px;height:72px;color:var(--ink)}
+.ab .cell .bigi{width:72px;height:72px;color:var(--color-text)}
 .ab .cell b{font:600 17px/1.2 var(--serif)}
 .ab .cell .w{font-size:12px;line-height:1.5;color:var(--muted)}
 .ab .cell .ln{display:flex;align-items:center;gap:7px;margin-top:2px;padding-top:9px;border-top:1px dashed var(--line2);font:14px/1.3 var(--serif)}
@@ -201,10 +212,10 @@ export function agentsBoard() {
 .ab .cell .d{font-size:11px;color:var(--faint)}
 .ab .cell.new{box-shadow:0 0 0 2px var(--coral)}
 .ab .sv{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center;margin-top:16px;padding:16px 20px;border-radius:14px;background:var(--card);box-shadow:0 0 0 2px var(--coral)}
-.ab .svh{display:flex;align-items:center;gap:16px}.ab .svh .svbig{width:96px;height:96px;flex:none;color:var(--ink)}
+.ab .svh{display:flex;align-items:center;gap:16px}.ab .svh .svbig{width:96px;height:96px;flex:none;color:var(--color-text)}
 .ab .svh b{font:600 19px/1.2 var(--serif)}.ab .svh b i{margin-left:6px;padding:1px 8px;border-radius:3rem;background:color-mix(in srgb,var(--coral) 24%,transparent);font:700 11px/1.5 var(--sans);font-style:normal;color:var(--ink2);vertical-align:3px}
 .ab .svh p{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--muted)}
-.ab .frames{gap:6px}.ab .frames .fx{width:64px;height:64px;color:var(--ink)}.ab .frames .pith-agent{width:52px;height:52px}
+.ab .frames{gap:6px}.ab .frames .fx{width:64px;height:64px;color:var(--color-text)}.ab .frames .pith-agent{width:52px;height:52px}
 ${FRAMES_CSS}
 `;
   const body = `<p class="kick">R1 · Pith 在想</p><h1>Agent 行为的动态图标</h1>

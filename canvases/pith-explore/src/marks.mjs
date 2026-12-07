@@ -3,7 +3,7 @@
 import { rootImport } from '../../_lib/root.mjs';
 
 const G = await rootImport('tooling/pith/glyphs.mjs');
-export const { LOGO, ICON, TYPE, STAGE, AGENTS, svg48, homeLeaf } = G;
+export const { LOGO, ICON, TYPE, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, svg48, homeLeaf } = G;
 export const icon = (n, cls = 'ico') => G.svg48(G.ICON[n], `${cls} pith-icon pith-icon--${n}`);
 export const typeIcon = (t, cls = 'tyi') => G.svg48(G.TYPE[t], `${cls} pith-type`);
 export const stageIcon = (k, cls = 'stg') => G.svg48(G.STAGE[k], `${cls} pith-stage pith-stage--${['seed', 'sprout', 'evergreen'][k]}`);
@@ -12,3 +12,7 @@ export const logoMark = (uid, cls = 'mark') => G.svg48(G.logoGrow(uid), `${cls} 
 export const wordmark = () => '<span class="wm pith-wordmark">Pith</span>';
 export const appIcon = (cls = 'appi') => `<span class="${cls}">${G.appIcon(G.LOGO)}</span>`;
 export const agentIcon = (id, cls = '') => G.agentIcon(id, cls);
+// 头像、插件、通用图标：类名照 tooling/pith/build.mjs（hover.css 认这些类）。
+export const avatarIcon = (id, cls = '') => G.avatar(id, cls);
+export const pluginIcon = (id, cls = 'ico') => G.svg48(G.PLUGIN[id], `${cls} pith-plugin pith-plugin--${id}`);
+export const symbolIcon = (id, cls = 'ico') => G.svg48(G.SKILL[id], `${cls} pith-symbol pith-symbol--${id}`);

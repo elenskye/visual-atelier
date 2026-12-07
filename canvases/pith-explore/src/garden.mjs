@@ -116,7 +116,7 @@ export const GARDEN_CSS = `
 @keyframes v-pop{to{transform:scale(1)}}
 .v1-bud{position:absolute;display:flex;flex-direction:column;gap:3px;max-width:200px;pointer-events:auto;opacity:0;animation:v1-in .7s var(--out) forwards;animation-delay:var(--d)}
 @keyframes v1-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.v1-bud b{font:15.5px/1.3 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
+.v1-bud b{font:15.5px/1.3 var(--serif);color:var(--color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
 .v1-bud span{font-size:12px;color:var(--faint);white-space:nowrap}
 .v1-bud.at-l{align-items:flex-end}
 .v1-bud:hover b{color:var(--sea-t)}
@@ -131,7 +131,7 @@ ${[0, 1, 2, 3, 4].map((n) => `.v1:has(.b${n}:hover) .bv${n}{stroke:var(--sea-t);
 .br-svg circle{fill:var(--bg);stroke:var(--sea);stroke-width:1.3;transform-box:fill-box;transform-origin:center;transform:scale(0)}
 .br-svg circle.on{fill:var(--coral);stroke:var(--coral)}
 .br-g{position:absolute;left:88px;font:700 11px/14px var(--sans);letter-spacing:.12em;color:var(--faint)}
-.br-h{left:86px;font:400 24px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.br-h{left:86px;font:400 24px/1 var(--serif);letter-spacing:0;color:var(--color-text)}
 .a-br{position:absolute;left:0;top:68px;bottom:0;width:330px;z-index:19;visibility:hidden;transition:visibility 0s .45s}
 .a-br .br-svg{width:330px;height:732px}
 .br-scrim{position:absolute;left:0;right:0;top:68px;bottom:0;z-index:18;cursor:default}
@@ -149,7 +149,7 @@ ${[0, 1, 2, 3, 4].map((n) => `.v1:has(.b${n}:hover) .bv${n}{stroke:var(--sea-t);
 .br-it b{font:15.5px/21px var(--serif);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
 .br-it span{font-size:12px;color:var(--faint)}
 .br-it:hover b,.br-new:hover{color:var(--sea-t)}
-.br-it.is-on b{color:var(--ink)}
+.br-it.is-on b{color:var(--color-text)}
 /* 设置的枝桠：常驻，每次进设置长一遍 */
 .a-set{grid-template-columns:300px 1fr}
 .a-sbr{position:relative;height:100%}
@@ -162,6 +162,6 @@ ${[0, 1, 2, 3, 4].map((n) => `.v1:has(.b${n}:hover) .bv${n}{stroke:var(--sea-t);
 @keyframes v-in2{from{opacity:0;transform:translateX(-10px)}}
 .a-sbr .br-g{margin-top:20px}
 .br-st{position:absolute;left:100px;margin-top:20px;font:16px/22px var(--serif);color:var(--muted);white-space:nowrap;transition:color .2s}
-.br-st:hover{color:var(--ink)}
-.br-st.is-on{color:var(--ink);font-weight:600}
+.br-st:hover{color:var(--color-text)}
+.br-st.is-on{color:var(--color-text);font-weight:600}
 `;
