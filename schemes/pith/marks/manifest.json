@@ -1014,16 +1014,16 @@
       "file": "plugins/web.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "approved": "站主 2026-12-07 从三个方向的候选图里挑的（1.9.0 重画，替掉 1.7.0 的那枚）",
       "colorMode": "currentColor",
-      "use": "设置 › 插件：自带的「联网」（搜索、抓网页）；20px 起用，悬停照上墨（.pith-ink）",
-      "notes": "实心的地球（经纬是细缝），一圈斜的细线轨道，轨道上一颗珊瑚色的卫星",
+      "use": "设置 › 插件：自带的「联网」（搜索、抓网页）；20px 起用，悬停有自己的编排（球被拨得转正，珊瑚点最后抵达、漾开一圈）",
+      "notes": "实心的球，一道经线、一道赤道是细缝，右上一颗珊瑚色的点",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "a3ddb437a3eb2f35db8f32ad719f8ce4cafd72a4608b756406615b08fe598693"
+      "sha256": "a2bd2085a894a57dbe14e7ab630803305d32d2d99de2e63c6c2e4a153664c2d7"
     },
     {
       "id": "plugin-project",
@@ -1116,16 +1116,16 @@
       "file": "plugins/research.svg",
       "kind": "svg",
       "status": "approved",
-      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "approved": "站主 2026-12-07 从三个方向的候选图里挑的（1.9.0 重画，替掉 1.7.0 的那枚）",
       "colorMode": "currentColor",
-      "use": "设置 › 插件：自带的「调查」（深度调研）；20px 起用，悬停照上墨（.pith-ink）",
-      "notes": "地面一道土，上面一对小叶，下面一根直根扎到底，根尖一颗珊瑚色",
+      "use": "设置 › 插件：自带的「调查」（深度调研）；20px 起用，悬停有自己的编排（问先跳一下，三路细线一前一后写出去，报告页最后压上纸）",
+      "notes": "左边一颗珊瑚色的问，分三路细线出去，都落进右边一页实心的报告（页上三道字缝）",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "23402e199b7c14cb7a6cc6b1611e384b63a445ef16aa7a3e02be32e91ab234f1"
+      "sha256": "50816e96070869b361cff843c8b366111efaf52ec12e8358cb2fe2e35af6e506"
     },
     {
       "id": "symbol-lens",
@@ -1398,102 +1398,6 @@
         "rules": "schemes/pith/DESIGN.md §4"
       },
       "sha256": "1b836c2fcd40af6cbba2a235cfdae039e16c1a9144db10fa246097829ca95014"
-    },
-    {
-      "id": "draft-plugin-research-fan",
-      "title": "草稿 · 插件 · 调查 · 分头",
-      "file": "drafts/plugin-research-fan.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：珊瑚色的问先跳一下，三路细线从它身上一前一后写出去（各 0.3 秒，隔 0.06 秒），报告页在线到时压上纸（0.6 秒）",
-      "notes": "左边一颗珊瑚色的问，分三路细线出去，三路都落进右边一页实心的报告（页上三道字缝）",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "0c23fa6e237e72977779f9378214f3bd484db022d88fafdbb459c52ed2ed95de"
-    },
-    {
-      "id": "draft-plugin-research-sound",
-      "title": "草稿 · 插件 · 调查 · 测深",
-      "file": "drafts/plugin-research-sound.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：细线从上往下放（0.34 秒），经过一层那一层压一下（隔 0.08 秒），铅锤最后落到底、往下一沉再弹回（0.6 秒）",
-      "notes": "三层往下凹的实心地层（厚、薄、厚），中间留一道缺口；一根细线从上面垂下去，穿过三层，线头一颗珊瑚色的铅锤",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "655302a14996cc4ecb99c566fcc06b66a9d027cede461de409119fc3b8cfd260"
-    },
-    {
-      "id": "draft-plugin-research-dossier",
-      "title": "草稿 · 插件 · 调查 · 卷宗",
-      "file": "drafts/plugin-research-dossier.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：报告压一下，三张签从书页里一张接一张往右抽出来（隔 0.08 秒），珊瑚色那张最后、多出一点再回来（0.56 秒）",
-      "notes": "一本实心的报告，书脊一道细缝，右边伸出三张索引签（找到的东西），最下面那张是珊瑚色",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "198ad8adb4ffcb1cb700eb0aa6643b89ac38b234919cc6f3f52f56ea9fed8608"
-    },
-    {
-      "id": "draft-plugin-web-globe",
-      "title": "草稿 · 插件 · 联网 · 一个球",
-      "file": "drafts/plugin-web-globe.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：球从斜着 14° 转正、带一点回弹（0.42 秒，像地球仪被拨了一下）；珊瑚点最后抵达，漾开一圈细线（0.6 秒）",
-      "notes": "实心的球，一道经线、一道赤道是细缝；右上一颗珊瑚色的点",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "445d30c63a15a41dcf5c6e5d371cde227a637108ed1fdc986e852918bc252eff"
-    },
-    {
-      "id": "draft-plugin-web-link",
-      "title": "草稿 · 插件 · 联网 · 接上",
-      "file": "drafts/plugin-web-link.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：两只半环从两边往中间靠拢 3 格（0.32 秒，回弹），珊瑚点最后落进中间、鼓一下（0.52 秒）",
-      "notes": "两只实心的半环斜着相对（链环拆开的两半），中间一颗珊瑚色把它们接上",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "c05c045fcf9fb8836a064161c2e0663ab64d022003794005ecd5d1e9750b0aee"
-    },
-    {
-      "id": "draft-plugin-web-wave",
-      "title": "草稿 · 插件 · 联网 · 电波",
-      "file": "drafts/plugin-web-wave.svg",
-      "kind": "svg",
-      "status": "draft",
-      "colorMode": "currentColor",
-      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：珊瑚色的源先跳一下，近的弧、远的弧一圈接一圈从源上往外漾出来（各 0.34 秒，隔 0.1 秒，回弹）",
-      "notes": "底下一颗珊瑚色的源，两道实心的弧往上散出去（一近一远）",
-      "source": {
-        "generator": "tooling/pith/build.mjs",
-        "geometry": "tooling/pith/glyphs.mjs",
-        "rules": "schemes/pith/DESIGN.md §4"
-      },
-      "sha256": "894d82622c1c5cb8d561a26e73753576a2087de69ca8b27006443dd2a7c75342"
     }
   ]
 }
