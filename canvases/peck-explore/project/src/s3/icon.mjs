@@ -155,7 +155,7 @@ function iconBoard() {
           <div class="mb" style="margin-top:10px">${bar('l')}${bar('d')}</div><div style="margin-top:10px">${zoom}</div></div>
         <div class="mod box"><p class="ml"><span class="l">A3</span><span class="r">现在的图标 · 设置里能换</span></p>${a3}</div></div></div></div>`;
   const html = board({ title: '图标定稿', css: `${PROTO}\n${BASE}\n${CSS}\n${themeCss()}`, body, props: themeProps(def), logic: rootLogic('pk ic3 doc dots', def), h: 1000 });
-  return { file: 'S3-Icon.dc.html', h: 1000, title: '图标定稿 · App 图标各尺寸、菜单栏四个状态', html };
+  return { file: 'Scheme-Icon.dc.html', h: 1000, title: '图标定稿 · App 图标各尺寸、菜单栏四个状态', html };
 }
 
 export function boards() {

@@ -1,6 +1,6 @@
 # Pomelo Explore · 外框（B3）
 
-Pomelo Explore「R1：外框（B3）」那一页：带动效的可点原型，首页桌面、模块页的纸和缝线、开着的页叠在右边、柚子瓣、贴纸簿、找东西。样子和动静对齐 Phase 2 定稿（`canvases/pomelo-explore/p2-final/`，站主 2026-11-05 验收），柚子瓣和贴纸簿也照它（站主 2026-11-08）。本地画布，站主在 bench 里看和批（每张板的「批准 / 退回」），结果记在 `db.json` 的 `review/<画板>`，`node bench/bin/dw.js review pomelo-explore` 读。
+Pomelo Explore「R1：外框（B3）」那一页：带动效的可点原型，首页桌面、模块页的纸和缝线、开着的页叠在右边、柚子瓣、贴纸簿、找东西。样子和动静对齐 Phase 2 定稿（`canvases/pomelo-explore/p2-final/`），柚子瓣和贴纸簿也照它。本地画布，站主在 bench 里看和批（每张板的「批准 / 退回」），结果记在 `db.json` 的 `review/<画板>`，`node bench/bin/dw.js review pomelo-explore` 读。
 
 五张板是同一个原型，只是起始画面不同；点画板就能玩，Tweaks 里换配色、明暗、减弱动态效果。动效都是 `schemes/pomelo/motion/` 的零件（经挂上的 Design System 的 `bundle.css`），这里不另写；`app.js` 只在该动的时候加零件的类名。
 
@@ -14,7 +14,7 @@ Pomelo Explore「R1：外框（B3）」那一页：带动效的可点原型，�
 
 柚子会动（`motion/pomelo-*`）：平时慢慢呼吸、看来看去；问候写完眨眼，开柚子瓣、贴纸簿是「哇」，进一页开心，问它时在想，20 秒不动睡着、鼠标一动吓一跳。每张脸的 SVG 原样放进板里（动画要动到眼睛和嘴，`<use>` 引用的动不到），所以每张板约 0.9 MB。
 
-**外框怎么对应 Pomelo**（站主 2026-11-08 定）：
+**外框怎么对应 Pomelo**：
 
 - 开着的页就是页签：当前这页摊在桌上，别的叠在右边、露出纸边和贴纸，点一下换到最前；顶栏右边「桌上开着」一排小贴纸也能点，鼠标移上去有 × 关掉。首页是桌面，不算页签；不在桌面时左上「回桌面」。‹ › 是走过的页。
 - 不要索引签：置顶的模块在桌面下排「常用」和柚子瓣里。
@@ -37,5 +37,3 @@ node canvases/pomelo-explore/frame/gen.mjs
 **看**：`node bench/bin/dw.js serve`，打开 http://127.0.0.1:4321/#/pomelo-explore?page=frame
 
 **自检**：`node bench/bin/dw.js check pomelo-explore`，截图在 `canvases/pomelo-explore/.shots/check/`。只查起始画面；点开以后的样子用浏览器走一遍。
-
-**云端**：没有，以本地为准。

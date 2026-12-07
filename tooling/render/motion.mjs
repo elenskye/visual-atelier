@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { parseArgs, schemesToBuild, outRoot, schemeDir, readJson, readText, loadTokens, pageColor, motionParts, writeFile, copyFile, log, isMain } from '../lib/common.mjs';
 import { launchBrowser, nextFrames } from '../lib/browser.mjs';
 import { buildWebCss } from '../tokens/build.mjs';
-import { harnessHtml, captureFrames, frameTimes } from '../lib/motion-harness.mjs';
+import { harnessHtml, captureFrames, frameTimes, freezeTimeline } from '../lib/motion-harness.mjs';
 import { encodeGif, mergeIdentical, contactSheet } from '../lib/gif.mjs';
 import { dsRuntime, expand } from '../design-system/build.mjs';
 
@@ -91,11 +91,13 @@ export async function renderPart(browser, scheme, id, { out = null, write = true
     const [vw, vh] = c.viewport ?? [240, 160];
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: c.scale, colorScheme: theme });
     const page = await ctx.newPage();
+    // 两次导出逐字节一样：时间停住、每帧用新的元素（见 lib/motion-harness.mjs 的 freezeTimeline、captureFrames 的 fresh）
+    await freezeTimeline(page);
     await page.setContent(await partPage(scheme, id, theme));
     await settle(page, base.namespace);
     const times = c.endMs ? frameTimes(c.endMs, c.fps).filter((t) => t < c.endMs) : null;
     const { rest, frames } = await captureFrames(page, {
-      host: c.host, trigger: { type: 'class', host: c.host, playClass: c.playClass, target: c.playTarget, all: c.playAll }, steps: c.steps ?? null, padPx: c.padPx, fps: c.fps, times,
+      host: c.host, trigger: { type: 'class', host: c.host, playClass: c.playClass, target: c.playTarget, all: c.playAll }, steps: c.steps ?? null, padPx: c.padPx, fps: c.fps, times, fresh: true,
     });
     await ctx.close();
     const step = Math.round(1000 / c.fps);

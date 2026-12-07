@@ -222,5 +222,5 @@ export function boards() {
 </div>`;
   const logic = `renderVals() { return { root: 'mb ' + ((this.props.theme ?? '${process.env.FLIP ? '浅色' : '深色'}') === '深色' ? 'dk' : 'lt') }; }`;
   const html = board({ title: '动效性格 · 四种 × 三个场景', css: CSS, body, props: themeProp(process.env.FLIP ? '浅色' : '深色'), logic });
-  return [{ file: 'S1-Motion.dc.html', x: 1360, y: 920, title: '动效性格 · M1–M4 × 三个场景', html }];
+  return [{ file: 'X2-Motion.dc.html', x: 1360, y: 920, title: '动效性格 · M1–M4 × 三个场景', html }];
 }

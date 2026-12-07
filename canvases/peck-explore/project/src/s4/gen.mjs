@@ -2,7 +2,7 @@
 //   1. 方案文件 ../../scheme/（第 3 步的 + 站主的三个回答 + design-system/ 源）
 //   2. 构建 Design System 到 <画布>/.ds/（project/ 发到云端，upload/ 是要上传的资产）
 //   3. 挂到这块画布：../../ds/peck/ + canvas.json 的 designSystems
-//   4. 画板 ../../S4-*.dc.html，这一页登记进 canvas.json（别的页不动）
+//   4. 画板 ../../DS-*.dc.html，这一页登记进 canvas.json（别的页不动）
 // 在这个目录跑：VA_ROOT=<visual-atelier 的 tooling 的临时副本，schemes/peck 指到这里的 scheme/> node gen.mjs（本地检查再加 PECK_LOCAL=1）
 // 字体和 A3 的原文件从画布的 blobs/ 取（build.mjs 的 FONT_SRC、A3_SRC）。
 import path from 'node:path';

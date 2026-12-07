@@ -290,5 +290,5 @@ export function boards() {
   }`;
   const css = `${KIT}\n${themeCss('pk')}\n${CSS}\n${S4.kf}\n${S5.kf}\n.s4 .blocks i.lat{animation-duration:${T};animation-iteration-count:infinite;animation-timing-function:steps(1)}\n.s5 .blocks i.lof{animation-duration:${T};animation-iteration-count:infinite;animation-timing-function:steps(1)}`;
   const html = board({ title: '动效融合 · 点阵为主', css, body, props: themeProp(def), logic });
-  return [{ file: 'S1b-Motion.dc.html', x: 1360, y: 920, title: '动效融合 · M4 为主，M3、M1 点缀', html }];
+  return [{ file: 'X3-Motion.dc.html', x: 1360, y: 920, title: '动效融合 · M4 为主，M3、M1 点缀', html }];
 }

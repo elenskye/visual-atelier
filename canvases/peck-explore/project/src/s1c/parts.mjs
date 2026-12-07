@@ -72,5 +72,5 @@ export function boards() {
     return { lt: 'lt c' + k, lcName: names[k] };
   }`;
   const html = board({ title: '零件 · 像素角', css: CSS, body: body(), props: { ...PROPS.lc }, logic });
-  return [{ file: 'S1c-Parts.dc.html', x: 1360, y: 920, title: '零件 · 像素角（左深右浅）', html }];
+  return [{ file: 'X4-Parts.dc.html', x: 1360, y: 920, title: '零件 · 像素角（左深右浅）', html }];
 }

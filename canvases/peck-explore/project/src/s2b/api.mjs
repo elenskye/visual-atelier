@@ -95,5 +95,5 @@ export function boards() {
     return v;
   }`;
   const html = board({ title: '迁移测试 · API 模式', css: `${CSS}\n${EXTRA}`, body: body(), props: PROPS.theme(def), logic });
-  return [{ file: 'S2b-Api.dc.html', title: '迁移测试 2 · API 模式（点 MORE 看填 Key）', html }];
+  return [{ file: 'Frame-Api.dc.html', title: '迁移测试 2 · API 模式（点 MORE 看填 Key）', html }];
 }

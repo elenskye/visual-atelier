@@ -4,12 +4,10 @@
 
 | 方案 | 给谁用 | 状态 |
 | --- | --- | --- |
-| `schemes/vermilion/`（朱红） | 个人网站，以及站主的 PPT 与动图 | `1.5.0`，已上线；[Design System](https://claude.ai/artifact/B89E9carxtZjjkT4adbNer)（私有，现用账号） |
-| `schemes/pomelo/`（柚儿园） | Pomelo | `1.0.4`；[Design System](https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3)（私有，现用账号）；由 Pomelo 的会话做，计划在 Pomelo 的 `docs/roadmap.md` |
-| `schemes/peck/` | Peck（站主的本地 Coding Agent） | `1.0.0`；Design System「Peck」（私有）；由 Peck 的会话做，计划在 Peck 自己的仓库 |
-| `schemes/pith/` | Pith（站主的 macOS 研究工作台）的 App 界面：花园笔记 × 铅字 × 数字花园；WonderLab 作品另起 `pith-wonder-*` | `1.7.0`；[Design System](https://claude.ai/artifact/CPavXvD8wdYuEEXbVhYqAb)（私有，现用账号，云端还是 1.0.0）；由 Pith 的会话做 |
-
-2026-11-06 之前分成两个仓库：visual-assets（方案和工具）和 visual-workbench（画布和引擎）。旧文档、历史记录、消费方和云端里写着这两个名字的，说的都是这里。
+| `schemes/vermilion/`（朱红） | 个人网站，以及站主的 PPT 与动图 | `1.5.0`，已上线 |
+| `schemes/pomelo/`（柚儿园） | Pomelo | `1.0.4`；由 Pomelo 的会话做，计划在 Pomelo 的 `docs/roadmap.md` |
+| `schemes/peck/` | Peck（站主的本地 Coding Agent） | `1.0.0`；由 Peck 的会话做，计划在 Peck 自己的仓库 |
+| `schemes/pith/` | Pith（站主的 macOS 研究工作台）的 App 界面：花园笔记 × 铅字 × 数字花园；WonderLab 作品另起 `pith-wonder-*` | `1.8.0`；由 Pith 的会话做 |
 
 ## 开始
 
@@ -17,7 +15,7 @@
 - 想知道做到哪了、下一步做什么：读 `ROADMAP.md`。
 - 想了解规则：读 `CLAUDE.md`；做视觉探索先读 `skills/design-craft/SKILL.md`。
 - 想了解整体设计：读 `docs/architecture.md`。
-- 看画布、拉回发回：读 `bench/README.md` 和 `docs/cloud.md`。
+- 看画布：读 `bench/README.md`。画布发云端只在站主要求时做（`docs/cloud.md`）。
 - 新建一套方案：`node bench/bin/dw.js scheme new <方案名> --title <显示名>`（`docs/architecture.md`「新方案怎么起」）。
 
 ## 第一次用

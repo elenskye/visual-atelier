@@ -4,7 +4,7 @@
 // 只处理有 design-system/ 目录的方案。数值来自 tokens/，说明与组件来自 design-system/，上传记录来自 design-system/published.json。
 // 用法：npm run build:ds；要按另一个账号的那份生成 index：npm run build:ds -- --scheme <方案> --account <账号名>
 import path from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { ROOT, parseArgs, schemesToBuild, schemeDir, outRoot, readJson, readText, loadTokens, paletteIds, motionParts, sha256, walk, writeFile, copyFile, log, isMain } from '../lib/common.mjs';
 import { bundleClassic, selfTest } from './bundle.mjs';
 import { tokensCss } from './tokens-css.mjs';
@@ -223,6 +223,8 @@ export async function runDesignSystem(args = parseArgs()) {
     const published = pickRecord(existsSync(publishedPath) ? readJson(publishedPath) : null, args.account, scheme);
 
     const rt = await dsRuntime(scheme, { selfCheck: true });
+    // 每次从空的开始：源里删掉的组件、资产和上次的 index 不留在构建里（bench 读的就是这一份）
+    for (const d of [project, path.join(out, 'upload')]) rmSync(d, { recursive: true, force: true });
     writeFile(path.join(project, 'tokens.json'), JSON.stringify(rt.tokensJson, null, 2) + '\n');
     // 第一份 tokens.css 由我们写（Design System 页只在有人在页面上保存时才生成它，之前读的人拿不到）。
     // 第一行照格式要求写「<名字> — generated from tokens.json」，页面以后保存时会接手这份文件。

@@ -31,5 +31,3 @@ node canvases/pomelo-explore/motion/gen.mjs
 **看**：`node bench/bin/dw.js serve`，打开 http://127.0.0.1:4321/#/pomelo-explore?page=motion 。一个零件拖时间轴、一帧帧看、导 GIF：http://127.0.0.1:4321/#/motion/pomelo 。
 
 **自检**：`node bench/bin/dw.js check pomelo-explore`，截图在 `canvases/pomelo-explore/.shots/check/`（打开那一刻，动画还没放）。
-
-**云端**：没有，以本地为准。

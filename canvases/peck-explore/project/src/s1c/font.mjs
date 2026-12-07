@@ -114,5 +114,5 @@ export function boards() {
     return { root: 'pk fb dots ' + (dark ? 'dk' : 'lt') + ' ' + lc };
   }`;
   const html = board({ title: '界面字体', css: CSS, body: body(), props: { ...PROPS.theme(def), ...PROPS.lc }, logic });
-  return [{ file: 'S1c-Font.dc.html', x: 2720, y: 0, title: '界面字体 · F1–F3', html }];
+  return [{ file: 'X4-Font.dc.html', x: 2720, y: 0, title: '界面字体 · F1–F3', html }];
 }

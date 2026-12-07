@@ -63,9 +63,9 @@ export function report({ built, published, cmp, shell }) {
   const dfl = Object.entries(byRow).map(([row, st]) => `<li><span>${row}</span><span>${INTENDED[row] || [...st].join('、') + ' 有差别'}</span></li>`).join('');
   const DONE = [
     ['Design System', `云端「Peck」：说明（README 九节）、颜色 ${s.colors} 个（深浅两套，第一主题深色）、字体样式 ${s.styles} 个、其余 token ${s.other} 个（间距、宽、字号、行高、尺寸、像素角、发光）、组件 ${s.comps} 个带预览、封面、图标 ${s.icons} 个、资产 ${s.assets} 个（App 图标 ${s.assets - 6}、菜单栏 6）、两个字体文件。`, url || '（发上去以后写链接）'],
-    ['挂上画布', '照 Design 画布的做法：project/ds/peck/ 放 tokens.json、tokens.css、bundle.css、bundle.js 和两个字体文件，canvas.json 记了一条。这一页的四张板都只引它，没有自己的控件样式。', 'ds/peck/ · S4-Kit · S4-Main · S4-Icon'],
-    ['对一遍', `控件全套和第 3 步的控件板一格一格截图对：深色 ${cmpLine('dark')}，浅色 ${cmpLine('light')}。主界面「在跑」「停下来问你」两个时刻也拿它搭了一屏。`, 'S4-Kit · S4-Main'],
-    ['三个回答', '深色亮一档、键盘焦点都按第 3 步的落了；图标的底板换回第 1 步的比例（占 7/8）；小尺寸的鸟照 J2 缩下来重画（你说第一版脸太臃肿），每个尺寸一格都是整像素。', 'S4-Icon · scheme/DESIGN.md §6'],
+    ['挂上画布', '照 Design 画布的做法：project/ds/peck/ 放 tokens.json、tokens.css、bundle.css、bundle.js 和两个字体文件，canvas.json 记了一条。这一页的四张板都只引它，没有自己的控件样式。', 'ds/peck/ · DS-Kit · DS-Main · DS-Icon'],
+    ['对一遍', `控件全套和第 3 步的控件板一格一格截图对：深色 ${cmpLine('dark')}，浅色 ${cmpLine('light')}。主界面「在跑」「停下来问你」两个时刻也拿它搭了一屏。`, 'DS-Kit · DS-Main'],
+    ['三个回答', '深色亮一档、键盘焦点都按第 3 步的落了；图标的底板换回第 1 步的比例（占 7/8）；小尺寸的鸟照 J2 缩下来重画（你说第一版脸太臃肿），每个尺寸一格都是整像素。', 'DS-Icon · scheme/DESIGN.md §6'],
   ];
   const IMPORT = [
     '第一主题是深色（Pomelo 的是浅色先）：build:ds 要能按 tokens.config.json 的 themes 排。',
@@ -80,7 +80,7 @@ export function report({ built, published, cmp, shell }) {
     ['键盘焦点', '组件样式里一开始漏写了焦点的点线，补上'],
   ];
   const QUESTIONS = [
-    ['Design System 认不认？', '云端打开「Peck」看说明、组件、封面；画布上 S4-Kit、S4-Main 是挂上以后搭的。认了方案状态改 approved，进收尾。'],
+    ['Design System 认不认？', '云端打开「Peck」看说明、组件、封面；画布上 DS-Kit、DS-Main 是挂上以后搭的。认了方案状态改 approved，进收尾。'],
   ];
   const body = `<div class="pk pk-dots doc s4r" data-theme="{{theme}}"><div class="ft"><h1>第 4 步 · 第一轮结果</h1><p>在云端建了 Peck 的 Design System，挂到这块画布上，拿它重搭了控件全套和一屏主界面，和第 3 步逐格对过。</p></div>
     <div class="r1"><div class="cc"><div class="pk-mod box">${m.modHead('DONE', '这一轮做的')}<ul class="dn">${DONE.map(([a, b, c]) => `<li><b>${a}</b><p>${b}<em>${c}</em></p></li>`).join('')}</ul></div>
@@ -89,7 +89,7 @@ export function report({ built, published, cmp, shell }) {
       <div class="cc"><div class="pk-mod pk-mod--wait box qs">${m.modHead('QUESTIONS', '要你定')}<ul>${QUESTIONS.map(([b, p], i) => `<li><span class="n">${i + 1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ul></div>
         <div class="pk-mod box">${m.modHead('IMPORT', '收尾时 visual-atelier 要补的')}<ul class="im">${IMPORT.map((t, i) => `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join('')}</ul></div>
         <div class="pk-mod box nx">${m.modHead('NEXT', '收尾')}<p>认了就收尾：画布、方案、Design System 一起导入 visual-atelier；你打 tag 以后同步进 Peck，Peck 的 Phase 2 完成。</p></div></div></div></div>`;
-  return { file: 'S4-Report.dc.html', w: 1280, h: 960, title: '第 4 步 · 第一轮结果 · 要你定 1 件事', html: shell({ title: '第 4 步 · 第一轮结果', css: CSS, body, w: 1280, h: 960 }) };
+  return { file: 'DS-Report.dc.html', w: 1280, h: 960, title: '结果 · 要你定 1 件事', html: shell({ title: '第 4 步 · 第一轮结果', css: CSS, body, w: 1280, h: 960 }) };
 }
 
 /** 这一页的便签。 */
@@ -99,11 +99,11 @@ export function notes(PAGE, { published, built }) {
     [`${PAGE}-title`]: { x: 0, y: -300, text: '第 4 步 · Design System · 第一轮：云端建好「Peck」，挂到画布上对一遍', kind: 'title1', maxW: 4480, page: PAGE },
     [`${PAGE}-took`]: {
       x: 4560, y: 0, w: 400, fill: 'teal', page: PAGE,
-      text: `第 3 步收尾了：深色亮一档、键盘焦点按第 3 步的落了；图标底板换回第 1 步的比例（S4-Icon）。\n\n这一页是 Design System：\n· 云端「Peck」${published?.url ? '：' + published.url : ''}——说明、${s.comps} 个组件带预览、封面、${s.colors} 个颜色深浅两套、${s.icons} 个图标\n· 挂到这块画布（project/ds/peck/），S4-Kit、S4-Main 只用它搭\n· S4-Kit 和第 3 步的控件板逐格对过，结果在 S4-Report`,
+      text: `第 3 步收尾了：深色亮一档、键盘焦点按第 3 步的落了；图标底板换回第 1 步的比例（DS-Icon）。\n\n这一页是 Design System：\n· 云端「Peck」${published?.url ? '：' + published.url : ''}——说明、${s.comps} 个组件带预览、封面、${s.colors} 个颜色深浅两套、${s.icons} 个图标\n· 挂到这块画布（project/ds/peck/），DS-Kit、DS-Main 只用它搭\n· DS-Kit 和第 3 步的控件板逐格对过，结果在 DS-Report`,
     },
     [`${PAGE}-pick`]: {
       x: 4560, y: 760, w: 400, fill: 'orange', page: PAGE,
-      text: '这一轮请你看\n\nDesign System 认不认：云端打开「Peck」看说明、组件、封面（右上角能切深浅）；画布上 S4-Main 能在 Tweaks 里切「在跑 / 停下来问你」。\n\n认了就收尾：画布、方案、Design System 一起导入 visual-atelier。',
+      text: '这一轮请你看\n\nDesign System 认不认：云端打开「Peck」看说明、组件、封面（右上角能切深浅）；画布上 DS-Main 能在 Tweaks 里切「在跑 / 停下来问你」。\n\n认了就收尾：画布、方案、Design System 一起导入 visual-atelier。',
     },
   };
 }

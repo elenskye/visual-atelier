@@ -19,4 +19,3 @@ Pomelo Explore「R2：柚子、贴纸、App 图标」那一页：柚子的 8 个
 - **Design System**：挂了 Pomelo 柚儿园（`project/ds/pomelo/`），Tweaks 里的配色、明暗按 `data-palette`、`data-theme` 切；App 图标那三张只有明暗（图标本身按蓝笔浅色定死）。
 - **看**：`node bench/bin/dw.js serve`，打开 http://127.0.0.1:4321/#/pomelo-explore?page=marks
 - **自检**：`node bench/bin/dw.js check pomelo-explore`，截图在 `canvases/pomelo-explore/.shots/check/`。
-- **云端**：没有，以本地为准。

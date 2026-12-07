@@ -10,11 +10,11 @@ const nPass = CHECK.filter((c) => c.pass).length;
 
 // 这一轮定下的（结果板 DONE）：[名字, 一句话, 看哪张板]
 const DONE = [
-  ['颜色', `${nRoles} 个角色深浅各一套，${CHECK.length} 对对比度 ${nPass} 对过 APCA。深色为过 APCA 改了 ${Object.keys(FROM).length} 处，新加 ${NEW.length} 个角色给悬停和红底按钮。`, 'S3-Color · S3-Contrast'],
-  ['字和尺寸', `字 ${TYPE.length} 个角色、控件尺寸 ${SIZE.length} 个、间距 ${Object.keys(SPACE).length} 档、像素角 ${STEPS.length} 种、发光 ${GLOW.length} 种（只在深色）。`, 'S3-Scale'],
-  ['控件', '14 种控件 × 6 个状态：补上悬停、键盘焦点、按下、不能用；左边一格真能指、能按、能用 Tab 走到。', 'S3-Controls'],
-  ['动效', `一格 ${TICK}ms，${MOTIONS.length} 个动作都是整格；calm、expressive 两档，减弱动态效果只留最后的样子。`, 'S3-Motion'],
-  ['图标', 'J2 照 Apple 的格子，每个尺寸整像素；.icns 10 张怎么出；A3 只出 Dock 用的；菜单栏模板图 4 个状态。', 'S3-Icon'],
+  ['颜色', `${nRoles} 个角色深浅各一套，${CHECK.length} 对对比度 ${nPass} 对过 APCA。深色为过 APCA 改了 ${Object.keys(FROM).length} 处，新加 ${NEW.length} 个角色给悬停和红底按钮。`, 'Scheme-Color · Scheme-Contrast'],
+  ['字和尺寸', `字 ${TYPE.length} 个角色、控件尺寸 ${SIZE.length} 个、间距 ${Object.keys(SPACE).length} 档、像素角 ${STEPS.length} 种、发光 ${GLOW.length} 种（只在深色）。`, 'Scheme-Scale'],
+  ['控件', '14 种控件 × 6 个状态：补上悬停、键盘焦点、按下、不能用；左边一格真能指、能按、能用 Tab 走到。', 'Scheme-Controls'],
+  ['动效', `一格 ${TICK}ms，${MOTIONS.length} 个动作都是整格；calm、expressive 两档，减弱动态效果只留最后的样子。`, 'Scheme-Motion'],
+  ['图标', 'J2 照 Apple 的格子，每个尺寸整像素；.icns 10 张怎么出；A3 只出 Dock 用的；菜单栏模板图 4 个状态。', 'Scheme-Icon'],
   ['方案文件', '照 visual-atelier 的格式写好了 scheme/：tokens 五个、fonts、marks、DESIGN.md。导入时整个复制成 schemes/peck/。', 'scheme/'],
 ];
 // 方案文件，以及在 visual-atelier 的工具上试跑的结果（临时副本，没写进仓库）
@@ -67,7 +67,7 @@ function reportBoard() {
         <div class="mod box s2b"><p class="ml"><span class="l">STEP 2</span><span class="r">收尾</span></p><p>${STEP2}</p></div>
         <div class="mod box nx"><p class="ml"><span class="l">NEXT</span><span class="r">第 4 步</span></p><p>认了就进第 4 步：在云端新建「Peck」Design System（说明、组件预览、封面），挂到这块画布上对一遍。</p></div></div></div></div>`;
   const html = board({ title: '第 3 步 · 第一轮结果', css: `${PROTO}\n${BASE}\n${CSS}\n${themeCss()}`, body, props: themeProps(def), logic: rootLogic('pk rp5 doc dots', def), h: 860 });
-  return { file: 'S3-Report.dc.html', h: 860, title: '第 3 步 · 第一轮结果 · 要你定的 3 件事', html };
+  return { file: 'Scheme-Report.dc.html', h: 860, title: '结果 · 要你定的 3 件事', html };
 }
 
 export function boards() {

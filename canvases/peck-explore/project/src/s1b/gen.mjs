@@ -1,4 +1,4 @@
-// 第 1 步 · 图形语言 · 第二轮的生成器：写 ../../S1b-*.dc.html，并把这一页登记进 canvas.json（别的页不动）。
+// 第 1 步 · 图形语言 · 第二轮的生成器：写 ../../X3-*.dc.html，并把这一页登记进 canvas.json（别的页不动）。
 // 在这个目录跑：node gen.mjs
 import path from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -144,7 +144,7 @@ function motionBoard() {
       replay: () => { clearTimeout(this.t); this.setState({ run: false }); this.t = setTimeout(() => this.setState({ run: true }), 60); } };
   }`;
   const html = board({ title: '动效 · 数值', css: `${SIDE}\n${BASE}\n${CSS}\n${STATES}\n${themeCss()}`, body, props: themeProps(def), logic, w: 1760, h: 940 });
-  return { file: 'S3-Motion.dc.html', w: 1760, h: 940, title: '动效 · 一格 50ms，15 个动作现场演', html };
+  return { file: 'Scheme-Motion.dc.html', w: 1760, h: 940, title: '动效 · 一格 50ms，15 个动作现场演', html };
 }
 
 export function boards() {

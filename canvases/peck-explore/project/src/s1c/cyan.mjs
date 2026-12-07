@@ -91,5 +91,5 @@ function body() {
 
 export function boards() {
   const html = board({ title: '浅色里的青', css: CSS, body: body(), props: {}, logic: 'renderVals() { return {}; }' });
-  return [{ file: 'S1c-Cyan.dc.html', x: 0, y: 920, title: '浅色里的青 · L1–L3', html }];
+  return [{ file: 'X4-Cyan.dc.html', x: 0, y: 920, title: '浅色里的青 · L1–L3', html }];
 }

@@ -68,7 +68,7 @@ function colorBoard() {
     <p class="lg"><em class="tg2 chg">CHG</em>为过 APCA 改的<em class="tg2 new">NEW</em>这一轮新加的</p></div>
     <div class="modes">${mode('dark', 'dk', 'DARK', '深色 · P3 深海，青色发光')}${mode('light', 'lt', 'LIGHT', '浅色 · L2 深青，没有发光')}</div></div>`;
   const html = board({ title: '色板 · 明暗定值', css: `${PROTO}\n${BASE}\n${COLOR_CSS}\n${themeCss()}`, body, props: themeProps(def), logic: rootLogic('pk cb3 doc dots', def), w: 1760, h: 1140 });
-  return { file: 'S3-Color.dc.html', w: 1760, h: 1140, title: '色板 · 34 个角色的明暗定值', html };
+  return { file: 'Scheme-Color.dc.html', w: 1760, h: 1140, title: '色板 · 34 个角色的明暗定值', html };
 }
 
 // ---------- 对比度 ----------
@@ -125,7 +125,7 @@ function contrastBoard() {
           <p class="nt3" style="margin-top:8px">说明字、提示字、红字、控件边亮了一档；正文和青色没动。</p></div></div></div></div>`;
   const css = `${PROTO}\n${BASE}\n${CON_CSS}\n${themeCss()}\n${themeCss({ dark: '.dk.old', light: '.lt.old' }, true)}`;
   const html = board({ title: '对比度 · APCA', css, body, props: themeProps(def), logic: rootLogic('pk ct3 doc dots', def), h: 900 });
-  return { file: 'S3-Contrast.dc.html', h: 900, title: `对比度 · ${CHECK.length} 对都过 APCA`, html };
+  return { file: 'Scheme-Contrast.dc.html', h: 900, title: `对比度 · ${CHECK.length} 对都过 APCA`, html };
 }
 
 export function boards() {

@@ -1,4 +1,4 @@
-// 第 1 步 · 图形语言 · 第一轮的生成器：写 ../../S1-*.dc.html，并把这一页登记进 canvas.json（别的页不动）。
+// 第 1 步 · 图形语言 · 第一轮的生成器：写 ../../X2-*.dc.html，并把这一页登记进 canvas.json（别的页不动）。
 // 在这个目录跑：node gen.mjs
 import path from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,9 +10,9 @@ const OUT = process.env.PECK_OUT ? path.resolve(process.env.PECK_OUT) : path.res
 const PAGE = 's1r1';
 
 const boards = [
-  { file: 'S1-A.dc.html', x: 0, y: 0, ...direction('A') },
-  { file: 'S1-B.dc.html', x: 1360, y: 0, ...direction('B') },
-  { file: 'S1-C.dc.html', x: 2720, y: 0, ...direction('C') },
+  { file: 'X2-A.dc.html', x: 0, y: 0, ...direction('A') },
+  { file: 'X2-B.dc.html', x: 1360, y: 0, ...direction('B') },
+  { file: 'X2-C.dc.html', x: 2720, y: 0, ...direction('C') },
 ];
 for (const extra of ['color', 'motion', 'icon']) {
   try {
@@ -33,7 +33,7 @@ const cv = JSON.parse(readFileSync(cpath, 'utf8'));
 cv.pages = cv.pages || [];
 if (!cv.pages.some((p) => p.id === PAGE)) cv.pages.push({ id: PAGE, name: '探索 2 · 图形语言第一轮：三个方向、配色、动效、图标' });
 if (!cv.pages.some((p) => p.id === 'v0')) cv.pages.unshift({ id: 'v0', name: '探索 1 · 初版（11-08，整版退回）' });
-for (const [k, b] of Object.entries(cv.boards)) if (!b.page && !k.startsWith('S1-')) b.page = 'v0';
+for (const [k, b] of Object.entries(cv.boards)) if (!b.page && !k.startsWith('X2-')) b.page = 'v0';
 if (cv.notes.title) cv.notes.title.text = 'Peck Explore · 初版（2026-11-08，已退回）';
 for (const [, n] of Object.entries(cv.notes)) if (!n.page) n.page = 'v0';
 for (const b of boards) {

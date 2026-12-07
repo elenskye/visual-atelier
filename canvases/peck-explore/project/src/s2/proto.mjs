@@ -1,7 +1,7 @@
 // 第 2 步 · 第一轮 · 能点的三栏小样：一张画板走完整条路——打开看项目列表 → 写一句话、选谁来干 → 发出 →
 // 规范写好、高危的事一张卡一次批 → 改文件 → 跑检查时停下来问你 → 做完（总结 + 验证）→ 撤销整个任务。
 // 第 1 步定的全用上：C × P3（浅色 L2 深青）、F2 字体、Doto 标签和按钮、像素角、动效 M4 为主（M3 在跑、M1 扫描）。
-// 同一份模板既做能点的小样（S2-Proto），也在流程一览（S2-Flow）里摆成 8 个静止的时刻。
+// 同一份模板既做能点的小样（S2-Proto），也在流程一览（Frame-Flow）里摆成 8 个静止的时刻。
 import { board, DOTS, SANS, px, twinkle, dotCheck, FLIP } from '../s1c/kit.mjs';
 
 const D = `font-family:${DOTS};font-weight:900`;

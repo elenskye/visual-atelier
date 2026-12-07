@@ -550,16 +550,16 @@ function build(spec) {
 }
 
 const BOARDS = [
-  { page: 'notes', file: 'Notes-Main.dc.html', title: '三栏：拖列表两边的边调宽，双指左右滑收栏', props: notesProps({}), start: true, body: () => notesApp({ doc: 'tokyo' }) },
-  { page: 'notes', file: 'Notes-Fold.dc.html', title: '往左滑一次：收起标签', props: notesProps({}), start: true, attrs: 'data-fold="1"', body: () => notesApp({ doc: 'tokyo' }) },
+  { page: 'notes', file: 'Notes-Main.dc.html', title: '三栏 · 拖列表两边的边调宽，双指左右滑收栏', props: notesProps({}), start: true, body: () => notesApp({ doc: 'tokyo' }) },
+  { page: 'notes', file: 'Notes-Fold.dc.html', title: '往左滑一次 · 收起标签', props: notesProps({}), start: true, attrs: 'data-fold="1"', body: () => notesApp({ doc: 'tokyo' }) },
   { page: 'notes', file: 'Notes-Select.dc.html', title: '深色 · 选中文字时才出格式条', props: notesProps({ dark: true, bar: 'select' }), start: true, body: () => notesApp({ doc: 'rust', sel: true }) },
   { page: 'notes', file: 'Notes-Menu.dc.html', title: '右键的格式', props: notesProps({}), start: true, attrs: 'data-ctx="open"', body: () => notesApp({ doc: 'tokyo' }).replace('<p>坐 ', '<p><span class="ctx-at"></span>坐 ') },
   { page: 'notes', file: 'Notes-Locked.dc.html', title: '加密的笔记', props: notesProps({}), start: true, body: () => notesApp({ doc: 'letter', side: 'lock', ids: ['letter', 'health'] }) },
-  { page: 'notes', file: 'Notes-Focus.dc.html', title: '专心写：占满整个窗口', props: notesProps({}), start: true, attrs: 'data-focus="on"', body: () => notesApp({ doc: 'tokyo' }) },
-  { page: 'notes', file: 'Notes-Settings.dc.html', title: '设置：字号、行距、正文宽度、格式条', props: notesProps({}), start: true, body: () => notesApp({ doc: 'tokyo', sub: 1 }) },
+  { page: 'notes', file: 'Notes-Focus.dc.html', title: '专心写 · 占满整个窗口', props: notesProps({}), start: true, attrs: 'data-focus="on"', body: () => notesApp({ doc: 'tokyo' }) },
+  { page: 'notes', file: 'Notes-Settings.dc.html', title: '设置 · 字号、行距、正文宽度、格式条', props: notesProps({}), start: true, body: () => notesApp({ doc: 'tokyo', sub: 1 }) },
   { page: 'x5', file: 'X5-Sticker.dc.html', title: '见字如面的贴纸 · A 漂流瓶、B 纸飞机、C 字里的笑脸', props: { ...baseProps, mark: notesProps({}).mark }, css: STICKER_CSS, body: () => stickerBoard() },
   { page: 'notes-pdf', file: 'Notes-Toolbar.dc.html', title: '格式条和新画的图标', h: 920, props: notesProps({}), css: TOOLBAR_CSS, body: () => toolbarBoard() },
-  { page: 'notes-pdf', file: 'Notes-Export.dc.html', title: '导出：每次弹设置', props: notesProps({}), start: true, attrs: 'data-dlg="export"', body: () => notesApp({ doc: 'tokyo' }) },
+  { page: 'notes-pdf', file: 'Notes-Export.dc.html', title: '导出 · 每次弹设置', props: notesProps({}), start: true, attrs: 'data-dlg="export"', body: () => notesApp({ doc: 'tokyo' }) },
   { page: 'notes-pdf', file: 'Notes-PDF-Pomelo.dc.html', title: 'PDF · 柚儿园', w: 1340, h: 1000, props: { ...baseProps, mark: notesProps({}).mark }, css: PDF_CSS, body: () => pdfBoard('pomelo') },
   { page: 'notes-pdf', file: 'Notes-PDF-Print.dc.html', title: 'PDF · 印刷（批了）', w: 1340, h: 1000, props: { ...baseProps, mark: notesProps({}).mark }, css: PDF_CSS, body: () => pdfBoard('print') },
 ];

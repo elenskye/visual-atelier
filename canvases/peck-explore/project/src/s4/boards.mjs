@@ -1,5 +1,5 @@
 // 第 4 步 · 第一轮的画板：只引挂到画布上的 Design System（ds/peck/tokens.css、components/bundle.css），没有自己的控件样式，
-// 画板里的 CSS 只管排版。S4-Kit 和第 3 步的控件板一格一格对（compare.mjs 出 compare.json），S4-Main 拿它搭一屏，S4-Icon 是图标，S4-Report 是结果。
+// 画板里的 CSS 只管排版。DS-Kit 和第 3 步的控件板一格一格对（compare.mjs 出 compare.json），DS-Main 拿它搭一屏，DS-Icon 是图标，DS-Report 是结果。
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,7 +62,7 @@ const DOC = `.doc{font-family:var(--font-body);color:var(--color-text)}
 .ft p{margin:0;font-size:13px;color:var(--color-text-2)}
 .idt{display:inline-flex;align-items:center;height:18px;padding:0 5px;font-family:var(--font-dots);font-weight:900;font-size:12px;letter-spacing:.06em;clip-path:var(--pk-notch);background:var(--color-raised);color:var(--color-text-2)}`;
 
-// ---------- S4-Kit：控件全套 14 种 × 6 个状态，和第 3 步的控件板同一个排法 ----------
+// ---------- DS-Kit：控件全套 14 种 × 6 个状态，和第 3 步的控件板同一个排法 ----------
 const ST = [['d', 'DEFAULT', '平时'], ['h', 'HOVER', '边亮成青线；青块、琥珀、红底亮一档'], ['f', 'FOCUS', '键盘走到：里面一圈 1 像素青点线'], ['p', 'PRESS', '往下沉 1 像素，发光收起'], ['o', 'ON', '选中、开着、已填'], ['x', 'OFF', '不能用：提示色字、内凹底、没有发光']];
 const K = { d: '', h: 'is-hover', f: 'is-focus', p: 'is-press', o: '', x: '' };
 const NA = null;
@@ -141,10 +141,10 @@ function kitBoard() {
   </div>`;
   const body = `<div class="pk pk-dots doc s4k" data-theme="{{theme}}"><div class="ft"><h1>挂上画布 · 控件全套</h1><p>这张只引挂到画布上的 Design System（ds/peck/ 的 tokens.css 和 bundle.css），没有自己的控件样式。和第 3 步的控件板逐格对过，结果在第一轮结果页。</p></div>
     <div class="mx">${head}${rows}</div>${bt}</div>`;
-  return { file: 'S4-Kit.dc.html', w: 1760, h: 1300, title: '挂上画布 · 控件全套（只用 Design System）', html: shell({ title: '挂上画布 · 控件全套', css: KIT_CSS, body, w: 1760, h: 1300 }) };
+  return { file: 'DS-Kit.dc.html', w: 1760, h: 1300, title: '挂上画布 · 控件全套（只用 Design System）', html: shell({ title: '挂上画布 · 控件全套', css: KIT_CSS, body, w: 1760, h: 1300 }) };
 }
 
-// ---------- S4-Main：拿 Design System 搭一屏（在跑 / 停下来问你） ----------
+// ---------- DS-Main：拿 Design System 搭一屏（在跑 / 停下来问你） ----------
 const MAIN_CSS = `
 .s4m{width:1280px;height:800px;padding:22px 30px 28px;display:flex;flex-direction:column;gap:16px}
 .top{display:flex;align-items:center;gap:14px;height:44px}
@@ -219,10 +219,10 @@ function mainBoard() {
   <div class="grid">${left}${center}${right}</div></div>`;
   const props = { moment: { editor: 'enum', options: ['在跑', '停下来问你'], default: '在跑', section: '看' } };
   const vals = `const wait = (this.props.moment ?? '在跑') === '停下来问你'; const v = { run: !wait, wait };`;
-  return { file: 'S4-Main.dc.html', w: 1280, h: 800, title: '拿 Design System 搭一屏 · 在跑 / 停下来问你（Tweaks 切）', html: shell({ title: '拿 Design System 搭一屏', css: MAIN_CSS, body, w: 1280, h: 800, props, vals }) };
+  return { file: 'DS-Main.dc.html', w: 1280, h: 800, title: '拿 Design System 搭一屏 · 在跑 / 停下来问你（Tweaks 切）', html: shell({ title: '拿 Design System 搭一屏', css: MAIN_CSS, body, w: 1280, h: 800, props, vals }) };
 }
 
-// ---------- S4-Icon：图标的底板用第 1 步的比例 ----------
+// ---------- DS-Icon：图标的底板用第 1 步的比例 ----------
 const ICON_CSS = `
 .s4i{width:1280px;height:1000px;padding:26px 32px 28px;display:flex;flex-direction:column;gap:14px}
 .ig{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;min-height:0}
@@ -293,7 +293,7 @@ function iconBoard() {
       <div class="icl"><div class="pk-mod pk-mod--run box">${m.modHead('SMALL', '小尺寸重画 · 1:1')}${small}<p class="nt5">第一版的小尺寸借的是第 1 步给菜单栏画的 16 格鸟：头占得太大、喙短、脖子粗。重画的照 J2 一格一格缩：冠羽往后掠、喙张开、脖子收成尖。</p>${kin}</div>
         <div class="pk-mod box">${m.modHead('A3', '现在的图标 · 设置里能换')}${a3}</div>
         <div class="pk-mod box">${m.modHead('MENU BAR', '换成 14 格的鸟 · 收尾')}<div style="display:flex;flex-direction:column;gap:8px">${bar('l')}${bar('d')}</div>${mcmp}<p class="nt5">和 16 像素 App 图标同一只鸟，一格 1pt，@1x、@2x 都是整像素；状态和鸟隔 3 格。</p></div></div></div></div>`;
-  return { file: 'S4-Icon.dc.html', w: 1280, h: 1000, title: '图标 · 底板用第 1 步的比例，小尺寸重画', html: shell({ title: '图标 · 底板用第 1 步的比例', css: ICON_CSS, body, w: 1280, h: 1000 }) };
+  return { file: 'DS-Icon.dc.html', w: 1280, h: 1000, title: '图标 · 底板用第 1 步的比例，小尺寸重画', html: shell({ title: '图标 · 底板用第 1 步的比例', css: ICON_CSS, body, w: 1280, h: 1000 }) };
 }
 
 export function boards({ built, published }) {

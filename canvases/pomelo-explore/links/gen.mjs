@@ -1,7 +1,7 @@
 // 联动和玩物有志（Pomelo v1.0 Phase 5）：11-15 在现用账号的云端画布「Pomelo · 联动和玩物有志」上给站主批（11-15 批了，云端停在那一轮），
 // 同一天并进 Pomelo Explore，写两页：
-//   x6  EX6：跨模块联动（文章里嵌笔记、[[ 的提示、笔记里的链接、书架、记到念念不忘、链接到这里的）  Links-*
-//   x7  EX7：玩物有志（表格、平台的下拉、面板和周目、三个贴纸方案，定了 B 掌机）                Games-*
+//   x6  EX6：跨模块联动（文章里嵌笔记、[[ 的提示、笔记里的链接、书架、记到念念不忘、链接到这里的）  X6-*
+//   x7  EX7：玩物有志（表格、平台的下拉、面板和周目、三个贴纸方案，定了 B 掌机）                X7-*
 // 外框照见字如面那几页（notes/notes.css）；手画的框、线、勾选都用挂上的 Design System「Pomelo 柚儿园」（project/ds/pomelo/）。
 // 站主批的时候改了几处（「链接到这里的」「读后感」「观后感」统一叫「柚子链接」，再加选中文字链到 Pomelo 里的写法），都在 Pomelo 里做，
 // 这两页留着批的样子。假数据：书名、游戏、笔记都是编的。用法：在仓库根目录 node canvases/pomelo-explore/links/gen.mjs
@@ -58,32 +58,32 @@ const A = (f) => () => Pg.articlesPage(f());
 const NOTE_FEED = (extra = '') => [Pg.composer(), Pg.NOTE_CARDS.zelda(), Pg.NOTE_CARDS.ghibli(), Pg.NOTE_CARDS.review(), Pg.NOTE_CARDS.night()].join('\n') + extra;
 const BOARDS = [
   // EX1 · 1 嵌进来的笔记
-  { page: 'x6', row: 0, file: 'Links-Embed.dc.html', title: '文章里嵌一条念念不忘（浅色）', body: A(() => ({ doc: Pg.docNight(), active: 'night', crumb: '读书 / 读后感' })) },
-  { page: 'x6', row: 0, file: 'Links-Embed-Dark.dc.html', title: '文章里嵌一条念念不忘（深色）', dark: true, body: A(() => ({ doc: Pg.docNight(), active: 'night', crumb: '读书 / 读后感' })) },
-  { page: 'x6', row: 0, file: 'Links-Embed-Caret.dc.html', title: '光标进到那张小卡：露出 ![[…]]', body: A(() => ({ doc: Pg.docNight({ mode: 'caret' }), active: 'night', crumb: '读书 / 读后感' })) },
+  { page: 'x6', row: 0, file: 'X6-Embed.dc.html', title: '文章里嵌一条念念不忘（浅色）', body: A(() => ({ doc: Pg.docNight(), active: 'night', crumb: '读书 / 读后感' })) },
+  { page: 'x6', row: 0, file: 'X6-Embed-Dark.dc.html', title: '文章里嵌一条念念不忘（深色）', dark: true, body: A(() => ({ doc: Pg.docNight(), active: 'night', crumb: '读书 / 读后感' })) },
+  { page: 'x6', row: 0, file: 'X6-Embed-Caret.dc.html', title: '光标进到那张小卡：露出 ![[…]]', body: A(() => ({ doc: Pg.docNight({ mode: 'caret' }), active: 'night', crumb: '读书 / 读后感' })) },
   // 2 打 [[
-  { page: 'x6', row: 1, file: 'Links-Suggest-Article.dc.html', title: '文章里打 [[：文章、笔记、书、影、游戏混在一起', body: A(() => ({ doc: Pg.docNight({ suggest: true }), active: 'night', crumb: '读书 / 读后感' })) },
-  { page: 'x6', row: 1, file: 'Links-Suggest-Note.dc.html', title: '念念不忘里打 [[（深色）', dark: true, body: () => Pg.notesPage({ feed: [Pg.composer({ text: '周末又玩了一会儿 <span class="mkd">[[</span>星<i class="caret"></i>', popup: Pg.SUGGEST_NOTE() }), Pg.NOTE_CARDS.zelda(false), Pg.NOTE_CARDS.ghibli(), Pg.NOTE_CARDS.review()].join('\n') }) },
+  { page: 'x6', row: 1, file: 'X6-Suggest-Article.dc.html', title: '文章里打 [[：文章、笔记、书、影、游戏混在一起', body: A(() => ({ doc: Pg.docNight({ suggest: true }), active: 'night', crumb: '读书 / 读后感' })) },
+  { page: 'x6', row: 1, file: 'X6-Suggest-Note.dc.html', title: '念念不忘里打 [[（深色）', dark: true, body: () => Pg.notesPage({ feed: [Pg.composer({ text: '周末又玩了一会儿 <span class="mkd">[[</span>星<i class="caret"></i>', popup: Pg.SUGGEST_NOTE() }), Pg.NOTE_CARDS.zelda(false), Pg.NOTE_CARDS.ghibli(), Pg.NOTE_CARDS.review()].join('\n') }) },
   // 3 卡片里的 [[标题]]
-  { page: 'x6', row: 2, file: 'Links-Chips.dc.html', title: '念念不忘卡片里的 [[标题]]，下面是「链接到这里的」（浅色）', body: () => Pg.notesPage({ feed: NOTE_FEED() }) },
-  { page: 'x6', row: 2, file: 'Links-Chips-Dark.dc.html', title: '念念不忘卡片里的 [[标题]]（深色）', dark: true, body: () => Pg.notesPage({ feed: NOTE_FEED() }) },
+  { page: 'x6', row: 2, file: 'X6-Chips.dc.html', title: '念念不忘卡片里的 [[标题]]，下面是「链接到这里的」（浅色）', body: () => Pg.notesPage({ feed: NOTE_FEED() }) },
+  { page: 'x6', row: 2, file: 'X6-Chips-Dark.dc.html', title: '念念不忘卡片里的 [[标题]]（深色）', dark: true, body: () => Pg.notesPage({ feed: NOTE_FEED() }) },
   // 4 书架
-  { page: 'x6', row: 3, file: 'Links-Shelf.dc.html', title: '写的时候右边开一栏念念不忘，拖一条进文章（浅色）', body: A(() => ({ doc: Pg.docOctober(), active: 'oct', crumb: '读书', fold: true, shelfOn: true, dragged: 2 })) },
-  { page: 'x6', row: 3, file: 'Links-Shelf-Dark.dc.html', title: '书架（深色）', dark: true, body: A(() => ({ doc: Pg.docOctober(), active: 'oct', crumb: '读书', fold: true, shelfOn: true, dragged: 2 })) },
+  { page: 'x6', row: 3, file: 'X6-Shelf.dc.html', title: '写的时候右边开一栏念念不忘，拖一条进文章（浅色）', body: A(() => ({ doc: Pg.docOctober(), active: 'oct', crumb: '读书', fold: true, shelfOn: true, dragged: 2 })) },
+  { page: 'x6', row: 3, file: 'X6-Shelf-Dark.dc.html', title: '书架（深色）', dark: true, body: A(() => ({ doc: Pg.docOctober(), active: 'oct', crumb: '读书', fold: true, shelfOn: true, dragged: 2 })) },
   // 5 记到念念不忘
-  { page: 'x6', row: 4, file: 'Links-Clip-Menu.dc.html', title: '选一段，右键「记到念念不忘」', body: A(() => ({ doc: Pg.docSlow({ menu: true }), active: 'slow', crumb: '随笔' })) },
-  { page: 'x6', row: 4, file: 'Links-Clip-Box.dc.html', title: '念念不忘的输入框弹出来，接着打标签（浅色）', body: A(() => ({ doc: Pg.docSlow({ clip: true }), active: 'slow', crumb: '随笔' })) },
-  { page: 'x6', row: 4, file: 'Links-Clip-Box-Dark.dc.html', title: '念念不忘的输入框（深色）', dark: true, body: A(() => ({ doc: Pg.docSlow({ clip: true }), active: 'slow', crumb: '随笔' })) },
+  { page: 'x6', row: 4, file: 'X6-Clip-Menu.dc.html', title: '选一段，右键「记到念念不忘」', body: A(() => ({ doc: Pg.docSlow({ menu: true }), active: 'slow', crumb: '随笔' })) },
+  { page: 'x6', row: 4, file: 'X6-Clip-Box.dc.html', title: '念念不忘的输入框弹出来，接着打标签（浅色）', body: A(() => ({ doc: Pg.docSlow({ clip: true }), active: 'slow', crumb: '随笔' })) },
+  { page: 'x6', row: 4, file: 'X6-Clip-Box-Dark.dc.html', title: '念念不忘的输入框（深色）', dark: true, body: A(() => ({ doc: Pg.docSlow({ clip: true }), active: 'slow', crumb: '随笔' })) },
   // 6 链接到这里的
-  { page: 'x6', row: 5, file: 'Links-Back-Article.dc.html', title: '文章最后的「链接到这里的」', body: A(() => ({ doc: Pg.docNightEnd(), active: 'night', crumb: '读书 / 读后感' })) },
-  { page: 'x6', row: 5, file: 'Links-Back-Book.dc.html', title: '摸鱼读读的面板：读后感（浅色）', h: 1060, body: () => Pg.collectionPage({ kind: 'books', sel: 0, panel: Pg.bookPanel(), opens: ['books', 'articles', 'notes'] }) },
-  { page: 'x6', row: 5, file: 'Links-Back-Film-Dark.dc.html', title: '好奇看看的面板：观后感（深色）', h: 1060, dark: true, body: () => Pg.collectionPage({ kind: 'films', sel: 0, panel: Pg.filmPanel(), opens: ['films', 'notes', 'articles'] }) },
+  { page: 'x6', row: 5, file: 'X6-Back-Article.dc.html', title: '文章最后的「链接到这里的」', body: A(() => ({ doc: Pg.docNightEnd(), active: 'night', crumb: '读书 / 读后感' })) },
+  { page: 'x6', row: 5, file: 'X6-Back-Book.dc.html', title: '摸鱼读读的面板 · 读后感（浅色）', h: 1060, body: () => Pg.collectionPage({ kind: 'books', sel: 0, panel: Pg.bookPanel(), opens: ['books', 'articles', 'notes'] }) },
+  { page: 'x6', row: 5, file: 'X6-Back-Film-Dark.dc.html', title: '好奇看看的面板 · 观后感（深色）', h: 1060, dark: true, body: () => Pg.collectionPage({ kind: 'films', sel: 0, panel: Pg.filmPanel(), opens: ['films', 'notes', 'articles'] }) },
   // EX2 · 玩物有志
-  { page: 'x7', row: 0, file: 'Games-Table.dc.html', title: '玩物有志：表格和筛选（浅色）', body: () => Pg.collectionPage({ kind: 'games', opens: ['games', 'books', 'films'] }) },
-  { page: 'x7', row: 0, file: 'Games-Dark.dc.html', title: '深色 · 平台的下拉（能管理平台）', dark: true, body: () => Pg.collectionPage({ kind: 'games', ddOpen: true, opens: ['games', 'books', 'films'] }) },
-  { page: 'x7', row: 1, file: 'Games-Panel.dc.html', title: '一个游戏的面板：周目和玩后感（浅色）', h: 1060, body: () => Pg.collectionPage({ kind: 'games', sel: 0, panel: Pg.gamePanel(), opens: ['games', 'books', 'films'] }) },
-  { page: 'x7', row: 1, file: 'Games-Panel-Dark.dc.html', title: '一个游戏的面板（深色）', h: 1060, dark: true, body: () => Pg.collectionPage({ kind: 'games', sel: 0, panel: Pg.gamePanel(), opens: ['games', 'books', 'films'] }) },
-  { page: 'x7', row: 2, file: 'Games-Sticker.dc.html', title: '玩物有志的贴纸 · A 卡带、B 掌机、C 手柄（挑一个）', body: stickerBoard },
+  { page: 'x7', row: 0, file: 'X7-Table.dc.html', title: '玩物有志 · 表格和筛选（浅色）', body: () => Pg.collectionPage({ kind: 'games', opens: ['games', 'books', 'films'] }) },
+  { page: 'x7', row: 0, file: 'X7-Dark.dc.html', title: '深色 · 平台的下拉（能管理平台）', dark: true, body: () => Pg.collectionPage({ kind: 'games', ddOpen: true, opens: ['games', 'books', 'films'] }) },
+  { page: 'x7', row: 1, file: 'X7-Panel.dc.html', title: '一个游戏的面板 · 周目和玩后感（浅色）', h: 1060, body: () => Pg.collectionPage({ kind: 'games', sel: 0, panel: Pg.gamePanel(), opens: ['games', 'books', 'films'] }) },
+  { page: 'x7', row: 1, file: 'X7-Panel-Dark.dc.html', title: '一个游戏的面板（深色）', h: 1060, dark: true, body: () => Pg.collectionPage({ kind: 'games', sel: 0, panel: Pg.gamePanel(), opens: ['games', 'books', 'films'] }) },
+  { page: 'x7', row: 2, file: 'X7-Sticker.dc.html', title: '玩物有志的贴纸 · A 卡带、B 掌机、C 手柄（挑一个）', body: stickerBoard },
 ];
 
 const ROW_Y = { x6: [0, 960, 1920, 2880, 3840, 4800], x7: [0, 960, 2140] };
@@ -93,7 +93,7 @@ for (const b of BOARDS) {
   resetBoard();
   const w = 1280, h = b.h ?? 800;
   const body = b.body();
-  const css = Pg.CSS + (b.file === 'Games-Sticker.dc.html' ? STICKER_CSS : '');
+  const css = Pg.CSS + (b.file === 'X7-Sticker.dc.html' ? STICKER_CSS : '');
   const html = boardHtml({ title: b.title, w, h, css, body, dark: b.dark, mark: 'b' });
   writeFileSync(path.join(OUT, b.file), html);
   const k = `${b.page}-${b.row}`;
@@ -119,6 +119,6 @@ const NOTES = {
   'x7-r2': sticky(1400, 2140, '贴纸三个方案（64 格，兴趣的樱粉，和书影同一种画法）：A 卡带（切角的卡带，标签上一颗星）、B 掌机（竖着的掌机，屏幕里一颗心）、C 手柄（圆头手柄，线绕一圈拖着一颗闪光）。\n通用贴纸里已经有一个「游戏」手柄（自建模块能挑），所以 C 画成了不一样的样子；挑 A 或 B 就不会和它撞。原型里默认是 B，每张板的 Tweaks 都能换。\n批了以后在 visual-atelier 的 art.mjs 里定稿、发版、同步。'),
 };
 for (const [k, n] of Object.entries(NOTES)) notes[k.slice(0, 2)][k.slice(3)] = n;
-writePage({ id: 'x6', name: 'EX6：跨模块联动', prefix: 'Links-', boards: placed.filter((p) => p.page === 'x6').map(({ page, ...r }) => r), notes: notes.x6 });
-writePage({ id: 'x7', name: 'EX7：玩物有志', prefix: 'Games-', boards: placed.filter((p) => p.page === 'x7').map(({ page, ...r }) => r), notes: notes.x7 });
+writePage({ id: 'x6', name: 'EX6：跨模块联动', prefix: 'X6-', boards: placed.filter((p) => p.page === 'x6').map(({ page, ...r }) => r), notes: notes.x6 });
+writePage({ id: 'x7', name: 'EX7：玩物有志', prefix: 'X7-', boards: placed.filter((p) => p.page === 'x7').map(({ page, ...r }) => r), notes: notes.x7 });
 console.log(`${placed.length} boards`);

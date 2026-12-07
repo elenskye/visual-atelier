@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { boards as make } from './boards.mjs';
 
-// 冻结了（2026-11-13，站主定：优化阶段每项资产只留最新一份）：第一轮的三栏小样被第四轮的右栏小样替掉；这一页留下的「流程一览」（S2-Flow）挪到了「优化 · 外框小样 · 迁移测试和流程」。画板在 Git 历史里，别再跑。
+// 冻结了（2026-11-13，站主定：优化阶段每项资产只留最新一份）：第一轮的三栏小样被第四轮的右栏小样替掉；这一页留下的「流程一览」（Frame-Flow）挪到了「优化 · 外框小样 · 迁移测试和流程」。画板在 Git 历史里，别再跑。
 if (!process.env.FROZEN_OK) {
   console.error('s2 冻结了：这一轮已经从 Peck Explore 删掉（README「页」）。真要重跑：FROZEN_OK=1 PECK_OUT=<别的目录>，别写回 project/。');
   process.exit(1);

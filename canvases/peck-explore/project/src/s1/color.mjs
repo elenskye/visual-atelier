@@ -105,5 +105,5 @@ export function boards() {
   </div>
 </div>`;
   const html = board({ title: '配色 · 四套', css: CSS, body, logic: 'renderVals() { return {}; }' });
-  return [{ file: 'S1-Color.dc.html', x: 0, y: 920, title: '配色 · P1–P4（上浅下深）', html }];
+  return [{ file: 'X2-Color.dc.html', x: 0, y: 920, title: '配色 · P1–P4（上浅下深）', html }];
 }

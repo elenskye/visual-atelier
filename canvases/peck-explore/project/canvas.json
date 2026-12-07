@@ -44,7 +44,7 @@
     }
   ],
   "boards": {
-    "Main.dc.html": {
+    "X1-Main.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -53,7 +53,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Main-Light.dc.html": {
+    "X1-Main-Light.dc.html": {
       "x": 1360,
       "y": 0,
       "w": 1280,
@@ -62,7 +62,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Done.dc.html": {
+    "X1-Done.dc.html": {
       "x": 0,
       "y": 920,
       "w": 1280,
@@ -71,7 +71,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Home.dc.html": {
+    "X1-Home.dc.html": {
       "x": 1360,
       "y": 920,
       "w": 1280,
@@ -80,7 +80,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Cards.dc.html": {
+    "X1-Cards.dc.html": {
       "x": 0,
       "y": 1840,
       "w": 1280,
@@ -89,7 +89,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Settings.dc.html": {
+    "X1-Settings.dc.html": {
       "x": 1360,
       "y": 1840,
       "w": 1280,
@@ -98,7 +98,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "Tokens.dc.html": {
+    "X1-Tokens.dc.html": {
       "x": 0,
       "y": 2760,
       "w": 1280,
@@ -107,7 +107,7 @@
       "radius": 12,
       "page": "v0"
     },
-    "S1-A.dc.html": {
+    "X2-A.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -117,7 +117,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1-B.dc.html": {
+    "X2-B.dc.html": {
       "x": 1360,
       "y": 0,
       "w": 1280,
@@ -127,7 +127,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1-C.dc.html": {
+    "X2-C.dc.html": {
       "x": 2720,
       "y": 0,
       "w": 1280,
@@ -137,7 +137,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1-Color.dc.html": {
+    "X2-Color.dc.html": {
       "x": 0,
       "y": 920,
       "w": 1280,
@@ -147,7 +147,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1-Motion.dc.html": {
+    "X2-Motion.dc.html": {
       "x": 1360,
       "y": 920,
       "w": 1280,
@@ -157,7 +157,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1-Icon.dc.html": {
+    "X2-Icon.dc.html": {
       "x": 2720,
       "y": 920,
       "w": 1280,
@@ -167,7 +167,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Run.dc.html": {
+    "X3-Run.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -177,7 +177,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Wait.dc.html": {
+    "X3-Wait.dc.html": {
       "x": 1360,
       "y": 0,
       "w": 1280,
@@ -187,7 +187,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Dims.dc.html": {
+    "X3-Dims.dc.html": {
       "x": 2720,
       "y": 0,
       "w": 1280,
@@ -197,7 +197,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Ask.dc.html": {
+    "X3-Ask.dc.html": {
       "x": 0,
       "y": 920,
       "w": 1280,
@@ -207,7 +207,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Motion.dc.html": {
+    "X3-Motion.dc.html": {
       "x": 1360,
       "y": 920,
       "w": 1280,
@@ -217,7 +217,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1b-Icon.dc.html": {
+    "X3-Icon.dc.html": {
       "x": 2720,
       "y": 920,
       "w": 1280,
@@ -227,27 +227,27 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Run.dc.html": {
+    "X4-Run.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "在跑 · 第三版",
+      "title": "在跑",
       "page": "s1r3",
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Wait.dc.html": {
+    "X4-Wait.dc.html": {
       "x": 1360,
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "停下来问你 · 第三版",
+      "title": "停下来问你",
       "page": "s1r3",
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Font.dc.html": {
+    "X4-Font.dc.html": {
       "x": 2720,
       "y": 0,
       "w": 1280,
@@ -257,7 +257,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Cyan.dc.html": {
+    "X4-Cyan.dc.html": {
       "x": 0,
       "y": 920,
       "w": 1280,
@@ -267,7 +267,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Parts.dc.html": {
+    "X4-Parts.dc.html": {
       "x": 1360,
       "y": 920,
       "w": 1280,
@@ -277,7 +277,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S1c-Icon.dc.html": {
+    "X4-Icon.dc.html": {
       "x": 2720,
       "y": 920,
       "w": 1280,
@@ -287,7 +287,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2-Flow.dc.html": {
+    "Frame-Flow.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1760,
@@ -297,7 +297,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2b-Anatomy.dc.html": {
+    "Frame-Anatomy.dc.html": {
       "x": 1840,
       "y": 0,
       "w": 1760,
@@ -307,7 +307,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2b-Settings.dc.html": {
+    "Frame-Settings.dc.html": {
       "x": 0,
       "y": 1120,
       "w": 1280,
@@ -317,7 +317,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2b-Api.dc.html": {
+    "Frame-Api.dc.html": {
       "x": 1360,
       "y": 1120,
       "w": 1280,
@@ -327,7 +327,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2b-States.dc.html": {
+    "Frame-States.dc.html": {
       "x": 2720,
       "y": 1120,
       "w": 1280,
@@ -337,7 +337,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2b-StatesFlow.dc.html": {
+    "Frame-StatesFlow.dc.html": {
       "x": 0,
       "y": 2040,
       "w": 1760,
@@ -347,7 +347,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2d-Side.dc.html": {
+    "Frame-Side.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -357,7 +357,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2d-Wide.dc.html": {
+    "Frame-Wide.dc.html": {
       "x": 1360,
       "y": 0,
       "w": 1280,
@@ -367,17 +367,17 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2d-Report.dc.html": {
+    "Frame-Report.dc.html": {
       "x": 2720,
       "y": 0,
       "w": 1280,
       "h": 860,
-      "title": "第四轮结果 · 要你定的 3 件事",
+      "title": "结果 · 要你定的 3 件事",
       "page": "s2r4",
       "is_interactive": true,
       "radius": 12
     },
-    "S2d-SideFlow.dc.html": {
+    "Frame-SideFlow.dc.html": {
       "x": 0,
       "y": 1000,
       "w": 1760,
@@ -387,17 +387,17 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S2d-Rules.dc.html": {
+    "Frame-Rules.dc.html": {
       "x": 1840,
       "y": 1000,
       "w": 1760,
       "h": 1480,
-      "title": "外框规则 · 第三版 · 66 条",
+      "title": "外框规则 · 66 条",
       "page": "s2r4",
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Color.dc.html": {
+    "Scheme-Color.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1760,
@@ -407,7 +407,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Contrast.dc.html": {
+    "Scheme-Contrast.dc.html": {
       "x": 1840,
       "y": 0,
       "w": 1280,
@@ -417,7 +417,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Controls.dc.html": {
+    "Scheme-Controls.dc.html": {
       "x": 0,
       "y": 1200,
       "w": 1760,
@@ -427,7 +427,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Scale.dc.html": {
+    "Scheme-Scale.dc.html": {
       "x": 1840,
       "y": 1200,
       "w": 1280,
@@ -437,7 +437,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Motion.dc.html": {
+    "Scheme-Motion.dc.html": {
       "x": 1840,
       "y": 2300,
       "w": 1760,
@@ -447,7 +447,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Icon.dc.html": {
+    "Scheme-Icon.dc.html": {
       "x": 3200,
       "y": 1200,
       "w": 1280,
@@ -457,17 +457,17 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S3-Report.dc.html": {
+    "Scheme-Report.dc.html": {
       "x": 3200,
       "y": 0,
       "w": 1280,
       "h": 860,
-      "title": "第 3 步 · 第一轮结果 · 要你定的 3 件事",
+      "title": "结果 · 要你定的 3 件事",
       "page": "s3r1",
       "is_interactive": true,
       "radius": 12
     },
-    "S4-Kit.dc.html": {
+    "DS-Kit.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1760,
@@ -477,7 +477,7 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S4-Main.dc.html": {
+    "DS-Main.dc.html": {
       "x": 1840,
       "y": 0,
       "w": 1280,
@@ -487,17 +487,17 @@
       "is_interactive": true,
       "radius": 12
     },
-    "S4-Report.dc.html": {
+    "DS-Report.dc.html": {
       "x": 3200,
       "y": 0,
       "w": 1280,
       "h": 960,
-      "title": "第 4 步 · 第一轮结果 · 要你定 1 件事",
+      "title": "结果 · 要你定 1 件事",
       "page": "s4r1",
       "is_interactive": true,
       "radius": 12
     },
-    "S4-Icon.dc.html": {
+    "DS-Icon.dc.html": {
       "x": 1840,
       "y": 920,
       "w": 1280,
@@ -509,53 +509,53 @@
     }
   },
   "order": [
-    "Main.dc.html",
-    "Main-Light.dc.html",
-    "Done.dc.html",
-    "Home.dc.html",
-    "Cards.dc.html",
-    "Settings.dc.html",
-    "Tokens.dc.html",
-    "S1-A.dc.html",
-    "S1-B.dc.html",
-    "S1-C.dc.html",
-    "S1-Color.dc.html",
-    "S1-Motion.dc.html",
-    "S1-Icon.dc.html",
-    "S1b-Run.dc.html",
-    "S1b-Wait.dc.html",
-    "S1b-Dims.dc.html",
-    "S1b-Ask.dc.html",
-    "S1b-Motion.dc.html",
-    "S1b-Icon.dc.html",
-    "S1c-Run.dc.html",
-    "S1c-Wait.dc.html",
-    "S1c-Font.dc.html",
-    "S1c-Cyan.dc.html",
-    "S1c-Parts.dc.html",
-    "S1c-Icon.dc.html",
-    "S2d-Side.dc.html",
-    "S2d-Wide.dc.html",
-    "S2d-Report.dc.html",
-    "S2d-SideFlow.dc.html",
-    "S2d-Rules.dc.html",
-    "S2-Flow.dc.html",
-    "S2b-Anatomy.dc.html",
-    "S2b-Settings.dc.html",
-    "S2b-Api.dc.html",
-    "S2b-States.dc.html",
-    "S2b-StatesFlow.dc.html",
-    "S3-Color.dc.html",
-    "S3-Contrast.dc.html",
-    "S3-Report.dc.html",
-    "S3-Controls.dc.html",
-    "S3-Scale.dc.html",
-    "S3-Icon.dc.html",
-    "S3-Motion.dc.html",
-    "S4-Kit.dc.html",
-    "S4-Main.dc.html",
-    "S4-Report.dc.html",
-    "S4-Icon.dc.html"
+    "X1-Main.dc.html",
+    "X1-Main-Light.dc.html",
+    "X1-Done.dc.html",
+    "X1-Home.dc.html",
+    "X1-Cards.dc.html",
+    "X1-Settings.dc.html",
+    "X1-Tokens.dc.html",
+    "Frame-Flow.dc.html",
+    "Frame-Anatomy.dc.html",
+    "Frame-Settings.dc.html",
+    "Frame-Api.dc.html",
+    "Frame-States.dc.html",
+    "Frame-StatesFlow.dc.html",
+    "X2-A.dc.html",
+    "X2-B.dc.html",
+    "X2-C.dc.html",
+    "X2-Color.dc.html",
+    "X2-Motion.dc.html",
+    "X2-Icon.dc.html",
+    "X3-Run.dc.html",
+    "X3-Wait.dc.html",
+    "X3-Dims.dc.html",
+    "X3-Ask.dc.html",
+    "X3-Motion.dc.html",
+    "X3-Icon.dc.html",
+    "X4-Run.dc.html",
+    "X4-Wait.dc.html",
+    "X4-Font.dc.html",
+    "X4-Cyan.dc.html",
+    "X4-Parts.dc.html",
+    "X4-Icon.dc.html",
+    "Frame-Side.dc.html",
+    "Frame-Wide.dc.html",
+    "Frame-Report.dc.html",
+    "Frame-SideFlow.dc.html",
+    "Frame-Rules.dc.html",
+    "Scheme-Color.dc.html",
+    "Scheme-Contrast.dc.html",
+    "Scheme-Report.dc.html",
+    "Scheme-Controls.dc.html",
+    "Scheme-Scale.dc.html",
+    "Scheme-Icon.dc.html",
+    "Scheme-Motion.dc.html",
+    "DS-Kit.dc.html",
+    "DS-Main.dc.html",
+    "DS-Report.dc.html",
+    "DS-Icon.dc.html"
   ],
   "notes": {
     "title": {
@@ -581,6 +581,22 @@
       "text": "定了的（问卷）\n\n三栏：项目和任务 · 对话 · 改动\n打开先看项目列表\n发任务 = 一句话 + 谁来干\n跑完默认留着，撤销是整个任务一键\n权限三档 + 高危弹卡片 + 所有模型能 ASK\nIBM Plex，舒适的疏密，跟随系统明暗\n青色保留做主强调色，更灵动、有动效、颜色层次略丰富",
       "fill": "gray",
       "page": "v0"
+    },
+    "s2r2-title": {
+      "x": 0,
+      "y": -300,
+      "text": "外框小样：只在前两轮画过的（流程一览、外框解剖、迁移测试）",
+      "kind": "title1",
+      "maxW": 3600,
+      "page": "s2r2"
+    },
+    "s2r2-how": {
+      "x": 3680,
+      "y": 0,
+      "w": 400,
+      "fill": "teal",
+      "page": "s2r2",
+      "text": "这一页是什么\n\n第 2 步外框小样做了四轮。规则、右栏能点的小样、右栏 12 个时刻、结果板都以第四轮为准（上一页），前三轮的那几张删了（Git 历史里有）。\n\n这里留下只在前两轮画过的：\n· 流程一览（第一轮）：同一份界面停在 8 个时刻\n· 外框解剖（第二轮）：在第一轮小样上标规则，标的是规则第一版\n· 迁移测试（第二轮）：只照规则画的设置、API 模式、空 / 加载 / 出错\n\n每轮定了什么、淘汰了什么：project/peck-explore-brief.md。"
     },
     "s1r1-title": {
       "x": 0,
@@ -724,7 +740,7 @@
       "w": 400,
       "fill": "teal",
       "page": "s4r1",
-      "text": "第 3 步收尾了：深色亮一档、键盘焦点按第 3 步的落了；图标底板换回第 1 步的比例（S4-Icon）。\n\n这一页是 Design System：\n· 云端「Peck」：https://claude.ai/artifact/KpUihg5AHn6cw1ggNTx6s1——说明、18 个组件带预览、封面、35 个颜色深浅两套、26 个图标\n· 挂到这块画布（project/ds/peck/），S4-Kit、S4-Main 只用它搭\n· S4-Kit 和第 3 步的控件板逐格对过，结果在 S4-Report"
+      "text": "第 3 步收尾了：深色亮一档、键盘焦点按第 3 步的落了；图标底板换回第 1 步的比例（DS-Icon）。\n\n这一页是 Design System：\n· 云端「Peck」：https://claude.ai/artifact/KpUihg5AHn6cw1ggNTx6s1——说明、18 个组件带预览、封面、35 个颜色深浅两套、26 个图标\n· 挂到这块画布（project/ds/peck/），DS-Kit、DS-Main 只用它搭\n· DS-Kit 和第 3 步的控件板逐格对过，结果在 DS-Report"
     },
     "s4r1-pick": {
       "x": 4560,
@@ -732,23 +748,7 @@
       "w": 400,
       "fill": "orange",
       "page": "s4r1",
-      "text": "这一轮请你看\n\nDesign System 认不认：云端打开「Peck」看说明、组件、封面（右上角能切深浅）；画布上 S4-Main 能在 Tweaks 里切「在跑 / 停下来问你」。\n\n认了就收尾：画布、方案、Design System 一起导入 visual-atelier。"
-    },
-    "s2r2-title": {
-      "x": 0,
-      "y": -300,
-      "text": "外框小样：只在前两轮画过的（流程一览、外框解剖、迁移测试）",
-      "kind": "title1",
-      "maxW": 3600,
-      "page": "s2r2"
-    },
-    "s2r2-how": {
-      "x": 3680,
-      "y": 0,
-      "w": 400,
-      "fill": "teal",
-      "page": "s2r2",
-      "text": "这一页是什么\n\n第 2 步外框小样做了四轮。规则、右栏能点的小样、右栏 12 个时刻、结果板都以第四轮为准（上一页），前三轮的那几张删了（Git 历史里有）。\n\n这里留下只在前两轮画过的：\n· 流程一览（第一轮）：同一份界面停在 8 个时刻\n· 外框解剖（第二轮）：在第一轮小样上标规则，标的是规则第一版\n· 迁移测试（第二轮）：只照规则画的设置、API 模式、空 / 加载 / 出错\n\n每轮定了什么、淘汰了什么：project/peck-explore-brief.md。"
+      "text": "这一轮请你看\n\nDesign System 认不认：云端打开「Peck」看说明、组件、封面（右上角能切深浅）；画布上 DS-Main 能在 Tweaks 里切「在跑 / 停下来问你」。\n\n认了就收尾：画布、方案、Design System 一起导入 visual-atelier。"
     }
   },
   "designSystems": [

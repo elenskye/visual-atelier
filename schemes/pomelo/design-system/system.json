@@ -122,6 +122,11 @@
           "name": "pomelo-wow.svg"
         },
         {
+          "id": "pomelo-worried",
+          "themed": "light",
+          "name": "pomelo-worried.svg"
+        },
+        {
           "id": "pomelo-write",
           "themed": "light",
           "name": "pomelo-write.svg"

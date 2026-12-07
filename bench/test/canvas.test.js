@@ -13,7 +13,7 @@ import { addTarget, listTargets, addBlobMap, planPull, applyPull, verify, planBl
 import { encodeManifestEntry } from '../src/bundler/codec.js';
 import { startServer } from '../src/server/server.js';
 import { benchStatus, boardAddress } from '../src/cli/commands.js';
-import { listSystems, readSystem, installSystem, fontLinks } from '../src/ds/systems.js';
+import { listSystems, readSystem, installSystem, fontLinks, systemBlobs } from '../src/ds/systems.js';
 import { runCheck } from '../src/canvas/check.js';
 import { runFrames, frameTimes, MAX_FRAMES } from '../src/canvas/frames.js';
 import { packBoard, exportBoards } from '../src/canvas/export.js';
@@ -566,6 +566,43 @@ test('boards: rename one (file stays), delete one into the trash, undo puts it b
   assert.throws(() => restoreTrash(config, again.id), /已经有画板/);
 });
 
+test('boards: a generator rerun keeps the titles and deletions made in the bench (edits.json)', async () => {
+  const { writePage } = await import(pathToFileURL(path.join(REPO_ROOT, 'canvases/_lib/page.mjs')).href);
+  const config = tempConfig();
+  const { dir, read } = twoPages(config);
+  const project = path.join(dir, 'project');
+  const edits = () => JSON.parse(fs.readFileSync(path.join(dir, 'edits.json'), 'utf8'));
+  // the generator of p2 writes B and C; D is a new board it adds this time
+  const gen = () => writePage(project, { id: 'p2', name: '第二页', prefix: '', boards: ['B', 'C', 'D'].map((n, i) => ({ file: `${n}.dc.html`, html: `<!doctype html><title>${n}</title>`, x: i * 20, y: 0, w: 10, h: 10, title: n })) });
+  gen();
+
+  renameBoard(config, 'deck', 'B.dc.html', 'B · 站主起的');
+  deleteBoard(config, 'deck', 'C.dc.html');
+  assert.deepEqual(edits(), { titles: { 'B.dc.html': 'B · 站主起的' }, removedBoards: ['C.dc.html'] });
+  gen();
+  let c = read();
+  assert.equal(c.boards['B.dc.html'].title, 'B · 站主起的');
+  assert.equal(c.boards['C.dc.html'], undefined);
+  assert.ok(!fs.existsSync(path.join(project, 'C.dc.html')));
+  assert.equal(c.boards['D.dc.html'].title, 'D');
+  // the same edits give the same bytes
+  const once = fs.readFileSync(path.join(project, 'canvas.json'));
+  gen();
+  assert.ok(fs.readFileSync(path.join(project, 'canvas.json')).equals(once));
+
+  // putting C back takes it off the list; a deleted page is not written back at all
+  restoreTrash(config, listTrash(config)[0].id);
+  assert.deepEqual(edits(), { titles: { 'B.dc.html': 'B · 站主起的' } });
+  deletePage(config, 'deck', 'p2');
+  assert.deepEqual(edits().removedPages, ['p2']);
+  gen();
+  c = read();
+  assert.deepEqual(c.pages.map((p) => p.id), ['p1']);
+  assert.ok(!fs.existsSync(path.join(project, 'D.dc.html')));
+  restoreTrash(config, listTrash(config)[0].id);
+  assert.equal(edits().removedPages, undefined);
+});
+
 test('names of Design Systems and Motion Decks: bench only, an empty one goes back to the scheme\'s', () => {
   const config = tempConfig();
   const list = [{ name: 'vermilion', title: 'Vermilion 朱红' }, { name: 'pomelo', title: 'Pomelo 柚儿园' }];
@@ -815,6 +852,15 @@ test('design systems: list, read, install on a canvas, serve previews and assets
   assert.equal(listSystems(config)[0].built, true);
   assert.ok(again.partial);
   assert.equal(again.assets[0].files[0].blob, ID_A);
+  // an asset not uploaded yet is still listed: this build's file under a local id the server finds
+  const sys2 = JSON.parse(fs.readFileSync(path.join(va, 'schemes/demo/design-system/system.json'), 'utf8'));
+  sys2.assetGroups[0].assets.push({ id: 'n', name: 'new.svg' });
+  fs.writeFileSync(path.join(va, 'schemes/demo/design-system/system.json'), JSON.stringify(sys2));
+  fs.writeFileSync(path.join(va, 'dist/demo/design-system/upload/Logos/new.svg'), SVG + '\n');
+  const fresh = readSystem(config, 'demo').assets[0].files;
+  assert.deepEqual(fresh.map((f) => f.name), ['mark.svg', 'new.svg']);
+  assert.match(fresh[1].blob, /^[0-9a-f]{32}$/);
+  assert.equal(systemBlobs(config).get(fresh[1].blob), path.join(va, 'dist/demo/design-system/upload/Logos/new.svg'));
 });
 
 test('page store: a page that calls claude.use(\'db\') reads and writes db.json, and hears outside writes', async (t) => {

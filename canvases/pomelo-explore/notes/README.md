@@ -1,6 +1,6 @@
 # Pomelo Explore · 见字如面
 
-Pomelo v1.0 · Phase 1 的设计：新模块「见字如面」（写成篇的文章和长笔记，替代 Bear），写三页。需求在 Pomelo 的 `docs/requirements.md`「文章「见字如面」」，计划在 Pomelo 的 `docs/roadmap.md`。站主 11-13 在现用账号的云端画布 [见字如面](https://claude.ai/artifact/79kFbKGj2nSXFqpE7o6D3k) 上批了原型、导出设置和两种 PDF（印刷那种），贴纸挑 B 纸飞机；云端停在那一轮，只看。
+新模块「见字如面」（写成篇的文章和长笔记，替代 Bear）的设计，写三页。需求在 Pomelo 的 `docs/requirements.md`「文章「见字如面」」。贴纸挑了 B 纸飞机。
 
 | 页 | 画板 |
 | --- | --- |

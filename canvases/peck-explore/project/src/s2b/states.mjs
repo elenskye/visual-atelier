@@ -1,5 +1,5 @@
 // 迁移测试 3、4 · 空、加载、出错，和额度与花费的外框。只照规则画（S1–S4、M3、L5、L6）。
-// 一张能在 Tweaks 里切 7 个状态（S2b-States），一张把 7 个状态摆在一起（S2b-StatesFlow）。
+// 一张能在 Tweaks 里切 7 个状态（Frame-States），一张把 7 个状态摆在一起（Frame-StatesFlow）。
 // 额度与花费这一页的内容是 Peck 自己的作业（roadmap Phase 8），这里只画入口、外框和空状态。
 import { board, PROPS, SANS, DOTS, px, twinkle, FLIP } from '../s1c/kit.mjs';
 import { CSS, header, projects, log, changesEmpty, ic } from './shell.mjs';
@@ -143,7 +143,7 @@ export function boards() {
   }`;
   const flow = board({ title: '空、加载、出错 · 一览', css: `${CSS}\n${FLOW}`, body: flowBody, props: PROPS.theme(def), logic: flowLogic, w: 1760, h: 800 });
   return [
-    { file: 'S2b-States.dc.html', title: '迁移测试 3 · 空、加载、出错（Tweaks 里切状态）', html: one },
-    { file: 'S2b-StatesFlow.dc.html', w: 1760, h: 800, title: '迁移测试 3、4 · 7 个状态一览', html: flow },
+    { file: 'Frame-States.dc.html', title: '迁移测试 3 · 空、加载、出错（Tweaks 里切状态）', html: one },
+    { file: 'Frame-StatesFlow.dc.html', w: 1760, h: 800, title: '迁移测试 3、4 · 7 个状态一览', html: flow },
   ];
 }

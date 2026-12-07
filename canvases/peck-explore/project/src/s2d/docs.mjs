@@ -43,7 +43,7 @@ function rulesBoard() {
   const body = `<div class="{{root}}"><div class="ft"><h1>外框规则 · 第三版</h1><p>第三轮的 62 条，落了你回的三件事，再拿改到的地方做迁移测试：补了 ${COUNT.nw} 条、改了 ${COUNT.chg} 条，共 ${COUNT.all} 条。</p>
     <p class="lg"><em class="tg2 new">NEW</em>这一轮补的<em class="tg2 chg">CHG</em>这一轮改的</p></div><div class="cols">${cards}</div></div>`;
   const logic = `renderVals() { const dark = (this.props.theme ?? '${def}') === '深色'; return { root: 'pk rb4 doc dots ' + (dark ? 'dk' : 'lt') }; }`;
-  return { file: 'S2d-Rules.dc.html', w: 1760, h: RH, title: `外框规则 · 第三版 · ${COUNT.all} 条`, html: board({ title: '外框规则 · 第三版', css: `${PROTO}\n${BASE}\n${RULES_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: RH }) };
+  return { file: 'Frame-Rules.dc.html', w: 1760, h: RH, title: `外框规则 · ${COUNT.all} 条`, html: board({ title: '外框规则 · 第三版', css: `${PROTO}\n${BASE}\n${RULES_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: RH }) };
 }
 
 // ---------- 结果板 ----------
@@ -113,7 +113,7 @@ function reportBoard() {
     <div class="r3"><div class="mod box qs wait"><p class="ml"><span class="l">QUESTIONS</span><span class="r">要你定</span></p><ul>${qs}</ul></div>
       <div class="mod box pl"><p class="ml"><span class="l">ROADMAP</span><span class="r">放进哪个 Phase</span></p><ul>${pl}</ul></div></div></div>`;
   const logic = `renderVals() { const dark = (this.props.theme ?? '${def}') === '深色'; return { root: 'pk rp4 doc dots ' + (dark ? 'dk' : 'lt') }; }`;
-  return { file: 'S2d-Report.dc.html', h: 860, title: '第四轮结果 · 要你定的 3 件事', html: board({ title: '第四轮结果', css: `${PROTO}\n${BASE}\n${REP_CSS}`, body, props: PROPS.theme(def), logic, h: 860 }) };
+  return { file: 'Frame-Report.dc.html', h: 860, title: '结果 · 要你定的 3 件事', html: board({ title: '第四轮结果', css: `${PROTO}\n${BASE}\n${REP_CSS}`, body, props: PROPS.theme(def), logic, h: 860 }) };
 }
 
 export function boards() {

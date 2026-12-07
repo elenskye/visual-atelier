@@ -15,6 +15,9 @@ import { readJsonFile, writeJsonFile, stamp } from '../utils/config.js';
 //       批准记录。
 //   Design System、Motion Deck（站主 2026-11-14）：只改 bench 里显示的名字，记在 bench/names.json；方案的源、云端
 //       Design System 的名字都不变。名字清空就回到方案自己的名字。
+// 站主的改动记一份在画布目录的 edits.json（进 Git）：板改的名（titles）、删掉的板（removedBoards）和页（removedPages）。
+// 生成器写页时照它办（canvases/_lib/page.mjs 的 writePage），重跑生成器不会把板名改回去、把删掉的加回来；从回收处放回就
+// 从记录里拿掉。
 // 回收处 canvases/.trash/<id>/：trash.json 写着删的是什么、从哪来；整块画布在 canvas/，一页或一张板的画板文件在
 // files/。不进 Git，只在这台机器上；restoreTrash 原样放回（撤销），emptyTrash 清空。改页、改板之前先存一个本地版本
 // （.versions/），「版本」菜单里看得到改之前的样子。
@@ -50,6 +53,23 @@ function readCanvas(dir) {
   const c = readJsonFile(canvasJsonPath(dir));
   if (!c) fail('failed_precondition', `读不到 ${canvasJsonPath(dir)}`);
   return c;
+}
+
+const editsPath = (dir) => path.join(dir, 'edits.json');
+
+/** Changes edits.json through fn; written sorted (the same edits give the same bytes), removed when empty. */
+function updateEdits(dir, fn) {
+  const e = readJsonFile(editsPath(dir), {}) || {};
+  const next = fn({ titles: { ...(e.titles || {}) }, removedBoards: [...(e.removedBoards || [])], removedPages: [...(e.removedPages || [])] });
+  const out = {};
+  const titles = Object.keys(next.titles).sort();
+  if (titles.length) out.titles = Object.fromEntries(titles.map((k) => [k, next.titles[k]]));
+  for (const k of ['removedBoards', 'removedPages']) {
+    const list = [...new Set(next[k])].sort();
+    if (list.length) out[k] = list;
+  }
+  if (Object.keys(out).length) writeJsonFile(editsPath(dir), out);
+  else fs.rmSync(editsPath(dir), { force: true });
 }
 
 function titleOf(dir, kind, name) {
@@ -170,6 +190,7 @@ export function deletePage(config, name, page, { at = new Date() } = {}) {
   if (c.launch?.page === page) c.launch = { ...c.launch, page: c.pages[Math.min(index, c.pages.length - 1)].id };
   if (c.launch?.view === 'focused' && boards[c.launch.file]) c.launch = { view: 'canvas', page: c.pages[0].id };
   writeJsonFile(canvasJsonPath(dir), c);
+  updateEdits(dir, (e) => ({ ...e, removedPages: [...e.removedPages, page] }));
   for (const f of Object.keys(reviews)) deleteDoc(config, name, `${REVIEW_COLLECTION}/${f}`);
   return { id, what: 'page', canvas: name, page, title: record.title };
 }
@@ -191,6 +212,7 @@ export function renameBoard(config, name, file, title) {
   snapshot(config, name, 'before-rename');
   c.boards[file] = { ...c.boards[file], title: t };
   writeJsonFile(canvasJsonPath(dir), c);
+  updateEdits(dir, (e) => ({ ...e, titles: { ...e.titles, [file]: t } }));
   return { name, file, title: t };
 }
 
@@ -235,6 +257,7 @@ export function deleteBoard(config, name, file, { at = new Date() } = {}) {
   c.order = (c.order || []).filter((f) => f !== file);
   if (c.launch?.view === 'focused' && c.launch.file === file) c.launch = { view: 'canvas', page: page || pages[0]?.id };
   writeJsonFile(canvasJsonPath(dir), c);
+  updateEdits(dir, (e) => ({ ...e, removedBoards: [...e.removedBoards, file] }));
   if (review) deleteDoc(config, name, `${REVIEW_COLLECTION}/${file}`);
   return { id, what: 'board', canvas: name, file, page, title: record.title };
 }
@@ -260,6 +283,7 @@ function restoreBoard(config, t, tdir) {
   order.splice(t.order >= 0 ? Math.min(t.order, order.length) : order.length, 0, t.file);
   c.order = order;
   writeJsonFile(canvasJsonPath(dir), c);
+  updateEdits(dir, (e) => ({ ...e, removedBoards: e.removedBoards.filter((f) => f !== t.file) }));
   if (t.review) setDoc(config, t.canvas, `${REVIEW_COLLECTION}/${t.file}`, t.review);
   return { ...t, page: board.page };
 }
@@ -345,6 +369,7 @@ export function restoreTrash(config, id) {
   const at = (f) => c.pages.findIndex((p) => p.id === pageOf(c.boards[f], c.pages));
   c.order = [...(c.order || []).filter((f) => c.boards[f]), ...Object.keys(t.boards)].sort((a, b) => at(a) - at(b));
   writeJsonFile(canvasJsonPath(dir), c);
+  updateEdits(dir, (e) => ({ ...e, removedPages: e.removedPages.filter((p) => p !== t.page.id) }));
   for (const [f, doc] of Object.entries(t.reviews || {})) setDoc(config, t.canvas, `${REVIEW_COLLECTION}/${f}`, doc);
   fs.rmSync(tdir, { recursive: true, force: true });
   return t;

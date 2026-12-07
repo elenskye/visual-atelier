@@ -12,4 +12,3 @@ Pomelo Explore「R3：界面小图标」那一页：Pomelo 的界面小图标，
 - **Design System**：挂了 Pomelo 柚儿园（`project/ds/pomelo/`），Tweaks 里切配色和明暗。
 - **看**：`node bench/bin/dw.js serve`，打开 http://127.0.0.1:4321/#/pomelo-explore?page=icons
 - **自检**：`node bench/bin/dw.js check pomelo-explore`，截图在 `canvases/pomelo-explore/.shots/check/`。
-- **云端**：没有，以本地为准。

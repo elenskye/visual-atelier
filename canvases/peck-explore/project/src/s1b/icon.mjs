@@ -182,7 +182,7 @@ export function boards() {
   const def = FLIP ? '浅色' : '深色';
   const logic = `renderVals() { return { root: 'pk ib ' + ((this.props.theme ?? '${def}') === '深色' ? 'dk' : 'lt') }; }`;
   const html = board({ title: 'App 图标 · 第二轮', css: `${KIT}\n${themeCss('pk')}\n${CSS}`, body: body(), props: themeProp(def), logic });
-  return [{ file: 'S1b-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · J1–J5（都从现在的图标出发）', html }];
+  return [{ file: 'X3-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · J1–J5（都从现在的图标出发）', html }];
 }
 
 // 第三轮的图标板要用到 J2 和 16 格小鸟

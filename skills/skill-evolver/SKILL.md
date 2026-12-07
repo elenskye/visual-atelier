@@ -7,7 +7,7 @@ description: 在 visual-atelier 中沉淀、创建或迭代可复用 Agent 技�
 
 ## 用途
 
-把在本仓库里反复出现的做法写成 Skill，或者改好现有的。几家 Agent（Claude Code、Codex、Antigravity）读的是同一份 `skills/`（`.claude/skills`、`.agents/skills` 是指向它的软链接）。
+把本仓库里反复出现的做法写成 Skill，或改好现有的（几家 Agent 读同一份 `skills/`，见 `skills/README.md`）。
 
 ## 什么时候做
 

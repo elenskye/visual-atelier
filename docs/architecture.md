@@ -15,7 +15,7 @@
 | 动效 | `schemes/<n>/motion/` | 每个动效一份规格 + 一份实现，档位 `calm` 或 `expressive` | 实时播放（CSS/WAAPI/SVG）、逐帧定格后的 GIF |
 | 字标与字体 | `schemes/<n>/type/` | 字标（用可分发字体转曲线）、字体清单与许可 | 字标 SVG、字体声明 CSS |
 
-另有一个可选的汇总层：`schemes/<n>/design-system/` 放 Claude Design System 的说明、组件预览与组件样式，由 `tooling/design-system/` 把它和上面四层合成一套 Design System，发布到 Claude，供 Claude 会话、画布和幻灯片取用。它是产物，源仍在本仓库。
+另有一个可选的汇总层：`schemes/<n>/design-system/` 放 Claude Design System 的说明、组件预览与组件样式，由 `tooling/design-system/` 和上面四层合成一套 Design System，供画布取用。它是产物，源在本仓库。
 
 ## 数据流
 
@@ -25,7 +25,7 @@
             ├─► tooling/render  ──► dist/<n>/marks（svg、上好色的 themed svg、png）
             ├─► tooling/render  ──► 逐帧 ──► dist/<n>/motion（gif）
             ├─► tooling/qa      ──► 对比度、体积、减弱动效、禁用项
-            ├─► tooling/design-system ──► dist/<n>/design-system ──► 发布到 Claude 的 Design System
+            ├─► tooling/design-system ──► dist/<n>/design-system
             └─► tooling/catalog ──► dist/catalog（预览页：明暗模式、实时动效）
 ```
 
@@ -33,12 +33,11 @@
 
 ## 画布与 bench
 
-`canvases/<画布名>/` 是一块 Claude 画布（`project/` 里 `canvas.json` 加 `*.dc.html`）或一个问卷页的源。有生成器的画布从 `schemes/` 取 token、从 `tooling/` 取工具，都经过 `canvases/_lib/root.mjs`。`bench/` 是看画布的引擎：`dw` 命令行新建、拉回、发回、核对、存版本、自检、导出；`dw serve` 的画布界面只看不改；Design System 页和「挂到画布上」直接读 `dist/<方案>/design-system/`。
+`canvases/<画布名>/` 是一块 Claude 画布（`project/` 里 `canvas.json` 加 `*.dc.html`）或一个问卷页的源。有生成器的画布从 `schemes/` 取 token、从 `tooling/` 取工具，都经过 `canvases/_lib/root.mjs`。`bench/` 是看画布的引擎：`dw` 命令行新建、核对、存版本、自检、导出；`dw serve` 的画布界面只看不改；Design System 页和「挂到画布上」直接读 `dist/<方案>/design-system/`。
 
 ```
  schemes/、tooling/ ──► canvases/<画布名>/ 的生成器 ──► project/（canvas.json、*.dc.html）
  project/ ──► bench（dw serve 看、dw check 自检、dw export 导出 PNG 和单文件 HTML）
-         ◄─► Claude 云端画布（dw pull 拉回、dw publish 发回，逐个核对 sha256）
  dist/<方案>/design-system/ ──► bench 的 Design System 页、dw ds install 挂到画布
 ```
 
@@ -48,11 +47,11 @@
 
 ## 采用方式（为什么是复制）
 
-网站推到 `main` 后由 Vercel 构建，云端没有本机的兄弟目录，所以 `file:` 链接会让线上构建失败。因此采用单向复制：同步脚本把已发版本复制进消费方约定的文件夹，写入 `VERSION` 与校验和，消费方提交这份副本。细则见 `adoption.md`。
+网站由 Vercel 构建，没有本机的兄弟目录，`file:` 链接会让线上构建失败。因此单向复制：同步脚本把已发版本复制进消费方约定的文件夹，写入 `VERSION` 与校验和，消费方提交这份副本（`adoption.md`）。
 
 ## 为什么一个仓库、多套方案
 
-管线对所有方案相同，分仓库会让同一个 bug 要改很多处；方案各自的规则文件放在各自目录，Agent 在哪个目录工作就读哪份规则。方案需要独立（不同可见范围、发版节奏）时，可用 Git 把它拆出去。画布和看画布的引擎也在同一个仓库（2026-11-06 合进来），引擎和生成器直接用本仓库的路径和 `node_modules/`。
+管线对所有方案相同，分仓库会让同一个 bug 要改很多处；方案各自的规则文件放在各自目录，Agent 在哪个目录工作就读哪份规则。画布和引擎也在同一个仓库，直接用本仓库的路径和 `node_modules/`。
 
 ## 新方案怎么起
 
@@ -60,7 +59,7 @@
 node bench/bin/dw.js scheme new <方案名> --title <显示名>
 ```
 
-（MCP 是 `scheme_new`。）它把 `schemes/_template/` 复制成 `schemes/<方案名>/`、填上名字，再照 tooling 跑一遍 token 构建、质量检查、Design System 构建，每一步过没过都说；没过就停在那一步。模板是一套能构建、能过检查的占位（2026-11-16，v1.0 Phase 5），数都要换成这套方案自己的：
+（MCP 是 `scheme_new`。）它把 `schemes/_template/` 复制成 `schemes/<方案名>/`、填上名字，再跑一遍 token 构建、质量检查、Design System 构建；没过就停在那一步。模板是能构建、能过检查的占位，数都要换成这套方案自己的：
 
 | 文件 | 是什么 |
 | --- | --- |
@@ -103,8 +102,8 @@ node bench/bin/dw.js scheme new <方案名> --title <显示名>
 
 `motion/<id>/` 每个动效一个目录：`motion.json`（`id`、`tier`、`signature`、`trigger`、`durationMs`、`reducedMotion`、`origin`、`files`、`capture`）、一份 CSS、一份 HTML 片段。`capture` 记录导出参数：缩放、边距、帧率、首尾停留、明暗主题。
 
-`design-system/`（可选）：`README.md`（Design System 的说明，写给使用它的 Agent，点名 token）、`bundle.css`（组件样式，类名与数值和消费方一致；基础元素样式收在 `.vm-page` 里）、`components/<组件>/`（`README.md` 使用说明 + `preview.html` 静态预览；`Cover/` 是封面）、`assets/<分组>/README.md`、`tokens.config.json`（每个 token 的用途说明与字体样式）、`system.json`（名字、命名空间与资产分组）、`published.json`（发布地址、建它的账号、上传记录）。构建另写一个只声明命名空间的 `components/bundle.js`：组件都是静态预览，但 Design System 页没有它就不跑预览。`system.json` 写了 `bundle`（模块清单和参数文件）的方案，`bundle.js` 改由 `tooling/design-system/bundle.mjs` 把那几个 `tooling/` 模块原样打包（Pomelo 的手画零件，`window.Pomelo`），框的预设写在 `bundle.presets`。多套配色的方案在 `bundle.css` 里写 `/* @generate palettes */`，构建在那里插入非默认配色的 `data-palette` 变量块。预览里可写 `<!-- @include 路径 -->` 与 `@asset-data:路径`，构建时展开成方案里的文件内容或 data URI，不复制第二份。
+`design-system/`（可选）：`README.md`（写给使用它的 Agent，点名 token）、`bundle.css`（组件样式，类名与数值和消费方一致；基础元素样式收在 `.vm-page` 里）、`components/<组件>/`（`README.md` + `preview.html` 静态预览；`Cover/` 是封面）、`assets/<分组>/README.md`、`tokens.config.json`（每个 token 的用途与字体样式）、`system.json`（名字、命名空间与资产分组）、`published.json`（只有发布过云端的才有）。构建另写一个只声明命名空间的 `components/bundle.js`，没有它 Design System 页不跑预览。`system.json` 写了 `bundle`（模块清单和参数文件）的方案，`bundle.js` 改由 `tooling/design-system/bundle.mjs` 把那几个 `tooling/` 模块原样打包（Pomelo 的手画零件，`window.Pomelo`），框的预设写在 `bundle.presets`。多套配色的方案在 `bundle.css` 里写 `/* @generate palettes */`，构建在那里插入非默认配色的 `data-palette` 变量块。预览里可写 `<!-- @include 路径 -->` 与 `@asset-data:路径`，构建时展开成方案里的文件内容或 data URI，不复制第二份。
 
-`dist/<方案>/` 的结构：`tokens/`、`marks/`（`png/` 放导出的 PNG）、`motion/<id>/`（GIF、逐帧总览图、CSS 与 HTML 片段）、`design-system/`（`project/` 要发布的文件、`upload/` 要上传的图片、`check/` 自检截图）、`qa-report.json`；`dist/catalog/index.html` 是目录页。`dist/` 不进 Git。
+`dist/<方案>/` 里是 `tokens/`、`marks/`、`motion/<id>/`、`design-system/`、`qa-report.json`；`dist/catalog/index.html` 是目录页。`dist/` 不进 Git。
 
-质量检查的几类：资产校验和、颜色没有写死、对比度、体积预算、动效规则（档位、循环、时长）、渲染合理性；另有确定性检查。加 `--origin <消费方目录>` 时，再只读对照 `scheme.json` 的 `consumers` 里有这个消费方的方案（现在是 Vermilion 和网站）：现用的文件、变量与动效，发现被手改或没跟上。
+质量检查：资产校验和、颜色没有写死、对比度、体积预算、动效规则（档位、循环、时长）、渲染合理性、确定性。加 `--origin <消费方目录>` 时，再只读对照 `scheme.json` 的 `consumers` 里有这个消费方的方案（现在是 Vermilion 和网站）：现用的文件、变量与动效，发现被手改或没跟上。

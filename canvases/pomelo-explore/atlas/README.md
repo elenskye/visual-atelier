@@ -1,8 +1,6 @@
 # Pomelo Explore · Atlas 年度小报
 
-Pomelo Explore「R5：Atlas 年度小报」那一页：Atlas 的设计 Tabloid（现在是 1.1.1）的审看。站主 2026-11-10 验收，定为第一轮定稿（不代表以后不优化）。设计的源和冻结的快照在方案里（`schemes/pomelo/atlas/`，规矩和数据的样子见它的 `README.md`）；这里只用一份编的数据（它的 `sample.mjs`）把它摆出来，画板没有自己的页面代码。
-
-云端（现用账号）[Atlas 年度小报（探索）](https://claude.ai/artifact/RNfxkLga1kUDvJMm4TPRYY) 停在旧的一轮，只看。
+Pomelo Explore「R5：Atlas 年度小报」那一页：Atlas 的设计 Tabloid（现在是 1.1.1）的审看。设计的源和冻结的快照在方案里（`schemes/pomelo/atlas/`，规矩和数据的样子见它的 `README.md`）；这里只用一份编的数据（它的 `sample.mjs`）把它摆出来，画板没有自己的页面代码。
 
 | 画板 | 内容 |
 | --- | --- |

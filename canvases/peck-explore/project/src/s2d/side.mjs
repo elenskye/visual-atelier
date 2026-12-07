@@ -1,7 +1,7 @@
 // 第 2 步 · 第四轮 · 右栏四个模块，落站主 11-10 回的三件事：ONE SHOT 用 Muse、Grok 和 API 模型都能答，
 // 能读项目、不能改（回答上写读了哪些文件）；模型在跑任务时终端锁着；单次请求挪进 ONE SHOT。
 // 在第三轮（../s2c/side.mjs）上改：中栏和左栏还是第一轮批准的小样（../s2/proto.mjs），任务照样能从头跑到尾。
-// 只照 rules.mjs（第三版）画。同一份模板做能点的小样（S2d-Side）、宽栏（S2d-Wide）和 12 个时刻（S2d-SideFlow）。
+// 只照 rules.mjs（第三版）画。同一份模板做能点的小样（Frame-Side）、宽栏（Frame-Wide）和 12 个时刻（Frame-SideFlow）。
 import { board, PROPS, DOTS, SANS, px, twinkle, FLIP } from '../s1c/kit.mjs';
 import { template, V, FRAMES } from '../s2/proto.mjs';
 import { CSS as SHELL, header, ic } from '../s2b/shell.mjs';
@@ -649,7 +649,7 @@ function side() {
   }`;
   const props = { ...PROPS.theme(def), tab0: { editor: 'enum', options: TABS, default: 'CHANGES', section: '看' }, oskey: { editor: 'enum', options: ['配了 Key', '没配 Key'], default: '配了 Key', section: '看' } };
   const html = board({ title: '右栏四个模块 · 第四轮 · 能点的小样', css: CSS, body: shell(''), props, logic });
-  return { file: 'S2d-Side.dc.html', title: '右栏四个模块 · 能点的小样（ONE SHOT 选谁来答、终端会锁）', html };
+  return { file: 'Frame-Side.dc.html', title: '右栏四个模块 · 能点的小样（ONE SHOT 选谁来答、终端会锁）', html };
 }
 
 // ---------- 静止的时刻：在 node 里摆好 state，画板脚本里再用同一份 V / M2 / R 算 ----------
@@ -730,7 +730,7 @@ function sideFlow() {
   <div class="g12">${cells}</div></div>`;
   const logic = frozen(def, entries).replace('ROOT +', "'pk sfl doc dots ' +");
   const html = board({ title: '右栏 · 12 个时刻', css: `${CSS}\n${FLOW_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: 1380 });
-  return { file: 'S2d-SideFlow.dc.html', w: 1760, h: 1380, title: '右栏 · 12 个时刻（静止）', html };
+  return { file: 'Frame-SideFlow.dc.html', w: 1760, h: 1380, title: '右栏 · 12 个时刻（静止）', html };
 }
 
 function wide() {
@@ -739,7 +739,7 @@ function wide() {
   const logic = frozen(def, entries).replace("const out = { root: ROOT + (dark ? 'dk' : 'lt') };", 'const out = {};');
   const props = { ...PROPS.theme(def), mod: { editor: 'enum', options: TABS, default: 'ONE SHOT', section: '看' } };
   const html = board({ title: '展开到宽栏', css: CSS, body: shell('w.'), props, logic });
-  return { file: 'S2d-Wide.dc.html', title: '展开到宽栏 · 任务停下来问你，你在 ONE SHOT 里查（Tweaks 里换模块）', html };
+  return { file: 'Frame-Wide.dc.html', title: '展开到宽栏 · 任务停下来问你，你在 ONE SHOT 里查（Tweaks 里换模块）', html };
 }
 
 export function boards() {

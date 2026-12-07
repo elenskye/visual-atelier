@@ -1,4 +1,4 @@
-// 第 2 步 · 第一轮的两张板：能点的小样（S2-Proto）和流程一览（S2-Flow，同一份模板停在 8 个时刻）。
+// 第 2 步 · 第一轮的两张板：能点的小样（S2-Proto）和流程一览（Frame-Flow，同一份模板停在 8 个时刻）。
 import { board, PROPS, SANS, DOTS, FLIP } from '../s1c/kit.mjs';
 import { CSS, template, V, FRAMES } from './proto.mjs';
 
@@ -122,7 +122,7 @@ function flow() {
   <div class="g8">${cells}</div>
 </div>`;
   const html = board({ title: '流程一览', css: `${CSS}\n${FLOW_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: 800 });
-  return { file: 'S2-Flow.dc.html', x: 1360, y: 0, w: 1760, h: 800, title: '流程一览 · 8 个时刻（静止）', html };
+  return { file: 'Frame-Flow.dc.html', x: 1360, y: 0, w: 1760, h: 800, title: '流程一览 · 8 个时刻（静止）', html };
 }
 
 export function boards() {

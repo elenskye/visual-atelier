@@ -1,6 +1,6 @@
 // 第 4 步 · Design System 的组件样式（components/bundle.css）。
 // 样子照第 2、3 步批准的小样（s2d/side.mjs、s3/controls.mjs 的 CSS），变量换成 tokens.css 的名字；类名都以 pk- 开头。
-// 数值能对上 token 的写 var(--…)，对不上的（小样里的 12.5、15 这类）照小样原样写，S4-Kit 板逐格对过。
+// 数值能对上 token 的写 var(--…)，对不上的（小样里的 12.5、15 这类）照小样原样写，DS-Kit 板逐格对过。
 import { ICONS } from '../s1b/kit.mjs';
 import { ICON8 } from '../s2d/side.mjs';
 import { GEAR } from '../s2/proto.mjs';

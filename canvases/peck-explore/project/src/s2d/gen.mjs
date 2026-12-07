@@ -1,4 +1,4 @@
-// 第 2 步 · 外框小样 · 第四轮的生成器：写 ../../S2d-*.dc.html 和 ../../peck-rules.md（第三版），并把这一页登记进 canvas.json（别的页不动）。
+// 第 2 步 · 外框小样 · 第四轮的生成器：写 ../../Frame-*.dc.html 和 ../../peck-rules.md（第三版），并把这一页登记进 canvas.json（别的页不动）。
 // 在这个目录跑：node gen.mjs（本地检查加 PECK_LOCAL=1，字体和图片指到 project/ref/）
 import path from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';

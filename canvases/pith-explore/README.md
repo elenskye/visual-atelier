@@ -1,15 +1,8 @@
 # Pith Explore
 
-Pith 的 Explore Deck（`canvases/README.md`「Explore Deck 的规矩」）。站主 2026-11-24 验收了 EX11（「验收完毕，开始做优化页、建 schemes/pith/」），同一天定：本地只留最终一轮。所以这块画布现在只有一页 **R1：Pith 定稿**，打开画布落在这页。
+Pith 的 Explore Deck（`canvases/README.md`「Explore Deck 的规矩」）。本地只留最终一轮，现在只有一页 **R1：Pith 定稿**，打开画布落在这页。EX1–EX11 的板和生成器已删（重建 Git 以前的，查不到了）。
 
-EX1–EX11（Claude、Codex、Argon 三家的 Phase 5 和照新架构做的八轮）的板和生成器在站主 11-24 重建 Git 之前的历史里（旧 `.git` 备份，清理前的提交 `546725d`）；经过和三家的评估在 `history/pith-phase5.md`，每一轮的说明在 `history/changelog-2026-11.md`。
-
-云端（Design 画布，私有）：
-
-- **现用账号** https://claude.ai/artifact/HcCFtnXuGg9fQnp5qSVoH7 （`cloud.json` 的 home，11-24 新建，只有 R1，挂着 Design System「Pith」）。
-- 旧账号 https://claude.ai/artifact/3qPdEANYGZCWLqNyfaajvx ：EX1–EX11 十一页（第 15 版），只看不动（站主 11-24 说不清理）。
-
-本地是真身。画板挂着 Design System「Pith」（`project/ds/pith/`，`node bench/bin/dw.js ds install pith-explore pith` 换成新的）；R1 的板把方案的样式原样放在自己里面，不靠这份副本。
+画板挂着 Design System「Pith」（`project/ds/pith/`，`node bench/bin/dw.js ds install pith-explore pith` 换成新的）；R1 的板把方案的样式原样放在自己里面，不靠这份副本。
 
 ## R1
 
@@ -35,10 +28,3 @@ EX1–EX11（Claude、Codex、Argon 三家的 Phase 5 和照新架构做的八�
 - 字体：Newsreader、Noto Serif SC、Lato、Noto Sans SC，都是 OFL，从 Google Fonts 取（`docs/licensing.md`），不打包、不做子集。
 
 改了方案（颜色、动效零件、图形）就重跑这一页的生成器，再 `dw check pith-explore`。
-
-## 自检（2026-11-24）
-
-- `dw check pith-explore`：6 张板全过（它按减弱动态效果截图；分解帧用暂停的动画定在某一刻，不算动效，照样显示）；`dw frames` 看过顶栏板的循环。
-- App 板走了一遍（打开时 Logo 长出来、悬停三个图标、发问、点编号看页边注、存卡看种子和 +1、设置 › 外观换雾与赭看波纹），没有报错。
-- 生成两次逐字节一样。
-- 没目视的：动效的手感、设置一秒转 600 度快不快、水面扭曲在真机上的流畅度。

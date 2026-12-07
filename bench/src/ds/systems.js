@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { canvasDir, readCanvasJson, walk } from '../canvas/store.js';
@@ -47,7 +48,16 @@ function readIndex(config, name) {
     const files = {};
     for (const a of g.assets || []) {
       const rec = published.assets?.[`${g.name}/${a.name}`];
-      if (rec) files[a.name] = { name: a.name, blob: rec.blob, size: rec.size, type: MEDIA[path.extname(a.name).toLowerCase()] || 'application/octet-stream' };
+      const type = MEDIA[path.extname(a.name).toLowerCase()] || 'application/octet-stream';
+      if (rec) files[a.name] = { name: a.name, blob: rec.blob, size: rec.size, type };
+      else {
+        // not uploaded yet: this build's file under a local id (from its bytes, so the same file keeps it)
+        const local = path.join(p.upload, g.name, a.name);
+        if (fs.existsSync(local)) {
+          const buf = fs.readFileSync(local);
+          files[a.name] = { name: a.name, blob: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32), size: buf.length, type, local: true };
+        }
+      }
     }
     assetGroups[g.name] = { name: g.name, tile: g.tile, order: (g.assets || []).map((a) => a.name), files };
   }
@@ -57,7 +67,7 @@ function readIndex(config, name) {
     groups: (system.assetGroups || []).map((g) => g.name),
     assetGroups,
     lastChange: published.lastChange || null,
-    partial: '构建没写出 design-system.json（有资产和云端的上传记录对不上：本地改了、云端没更新，或渲染没做到每次一致）；这里按 system.json 和 published.json 补出来，图片用本机这次构建的，云端还没有的资产不列'
+    partial: '构建没写出 design-system.json（有资产和云端的上传记录对不上：本地改了、云端没更新，或渲染没做到每次一致）；这里按 system.json 和 published.json 补出来，图片用本机这次构建的，云端还没有的资产也列出来'
   };
 }
 

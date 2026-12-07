@@ -1,4 +1,4 @@
-// 第 3 步 · 方案 · 第一轮的生成器：写 ../../S3-*.dc.html、方案文件 ../../scheme/，并把这一页登记进 canvas.json（别的页不动）。
+// 第 3 步 · 方案 · 第一轮的生成器：写 ../../Scheme-*.dc.html、方案文件 ../../scheme/，并把这一页登记进 canvas.json（别的页不动）。
 // 在这个目录跑：VA_ROOT=<visual-atelier 的根目录> node gen.mjs（APCA 用它装的 apca-w3；本地检查再加 PECK_LOCAL=1）
 import path from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

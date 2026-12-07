@@ -39,6 +39,10 @@
       "name": "EX7：玩物有志"
     },
     {
+      "id": "x8",
+      "name": "EX8：Atlas 新的几幕"
+    },
+    {
       "id": "frame",
       "name": "R1：外框（B3）"
     },
@@ -65,10 +69,6 @@
     {
       "id": "notes-pdf",
       "name": "R7：见字如面格式条、PDF"
-    },
-    {
-      "id": "x8",
-      "name": "EX8：Atlas 新的几幕"
     },
     {
       "id": "fold",
@@ -348,7 +348,7 @@
       "y": 1280,
       "w": 1280,
       "h": 672,
-      "title": "动效：三种性格、两档",
+      "title": "动效 · 三种性格、两档",
       "page": "x4",
       "radius": 12,
       "is_interactive": true
@@ -382,7 +382,7 @@
       "y": 1180,
       "w": 1200,
       "h": 1110,
-      "title": "维度：一次只变一项",
+      "title": "维度 · 一次只变一项",
       "page": "x1"
     },
     "X1-Color.dc.html": {
@@ -390,7 +390,7 @@
       "y": 1180,
       "w": 1200,
       "h": 1110,
-      "title": "颜色：三套对照",
+      "title": "颜色 · 三套对照",
       "page": "x1"
     },
     "X1-Motion.dc.html": {
@@ -398,7 +398,7 @@
       "y": 1180,
       "w": 1200,
       "h": 1000,
-      "title": "动效：三种性格 × 三个场景",
+      "title": "动效 · 三种性格 × 三个场景",
       "page": "x1"
     },
     "X2-Hybrid.dc.html": {
@@ -414,7 +414,7 @@
       "y": 0,
       "w": 1200,
       "h": 640,
-      "title": "维度：还没定的三项",
+      "title": "维度 · 还没定的三项",
       "page": "x2"
     },
     "X2-Motion.dc.html": {
@@ -422,7 +422,7 @@
       "y": 0,
       "w": 1200,
       "h": 780,
-      "title": "动效：按场景定",
+      "title": "动效 · 按场景定",
       "page": "x2"
     },
     "X2-Pens.dc.html": {
@@ -535,7 +535,7 @@
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "三栏：拖列表两边的边调宽，双指左右滑收栏",
+      "title": "三栏 · 拖列表两边的边调宽，双指左右滑收栏",
       "radius": 12,
       "is_interactive": true,
       "page": "notes"
@@ -545,7 +545,7 @@
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "往左滑一次：收起标签",
+      "title": "往左滑一次 · 收起标签",
       "radius": 12,
       "is_interactive": true,
       "page": "notes"
@@ -585,7 +585,7 @@
       "y": 960,
       "w": 1280,
       "h": 800,
-      "title": "专心写：占满整个窗口",
+      "title": "专心写 · 占满整个窗口",
       "radius": 12,
       "is_interactive": true,
       "page": "notes"
@@ -595,7 +595,7 @@
       "y": 1920,
       "w": 1280,
       "h": 800,
-      "title": "设置：字号、行距、正文宽度、格式条",
+      "title": "设置 · 字号、行距、正文宽度、格式条",
       "radius": 12,
       "is_interactive": true,
       "page": "notes"
@@ -614,7 +614,7 @@
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "导出：每次弹设置",
+      "title": "导出 · 每次弹设置",
       "radius": 12,
       "is_interactive": true,
       "page": "notes-pdf"
@@ -637,7 +637,7 @@
       "radius": 12,
       "page": "notes-pdf"
     },
-    "Links-Embed.dc.html": {
+    "X6-Embed.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
@@ -646,7 +646,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Embed-Dark.dc.html": {
+    "X6-Embed-Dark.dc.html": {
       "x": 1400,
       "y": 0,
       "w": 1280,
@@ -655,7 +655,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Embed-Caret.dc.html": {
+    "X6-Embed-Caret.dc.html": {
       "x": 2800,
       "y": 0,
       "w": 1280,
@@ -664,7 +664,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Suggest-Article.dc.html": {
+    "X6-Suggest-Article.dc.html": {
       "x": 0,
       "y": 960,
       "w": 1280,
@@ -673,7 +673,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Suggest-Note.dc.html": {
+    "X6-Suggest-Note.dc.html": {
       "x": 1400,
       "y": 960,
       "w": 1280,
@@ -682,7 +682,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Chips.dc.html": {
+    "X6-Chips.dc.html": {
       "x": 0,
       "y": 1920,
       "w": 1280,
@@ -691,7 +691,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Chips-Dark.dc.html": {
+    "X6-Chips-Dark.dc.html": {
       "x": 1400,
       "y": 1920,
       "w": 1280,
@@ -700,7 +700,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Shelf.dc.html": {
+    "X6-Shelf.dc.html": {
       "x": 0,
       "y": 2880,
       "w": 1280,
@@ -709,7 +709,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Shelf-Dark.dc.html": {
+    "X6-Shelf-Dark.dc.html": {
       "x": 1400,
       "y": 2880,
       "w": 1280,
@@ -718,7 +718,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Clip-Menu.dc.html": {
+    "X6-Clip-Menu.dc.html": {
       "x": 0,
       "y": 3840,
       "w": 1280,
@@ -727,7 +727,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Clip-Box.dc.html": {
+    "X6-Clip-Box.dc.html": {
       "x": 1400,
       "y": 3840,
       "w": 1280,
@@ -736,7 +736,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Clip-Box-Dark.dc.html": {
+    "X6-Clip-Box-Dark.dc.html": {
       "x": 2800,
       "y": 3840,
       "w": 1280,
@@ -745,7 +745,7 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Back-Article.dc.html": {
+    "X6-Back-Article.dc.html": {
       "x": 0,
       "y": 4800,
       "w": 1280,
@@ -754,34 +754,34 @@
       "radius": 12,
       "page": "x6"
     },
-    "Links-Back-Book.dc.html": {
+    "X6-Back-Book.dc.html": {
       "x": 1400,
       "y": 4800,
       "w": 1280,
       "h": 1060,
-      "title": "摸鱼读读的面板：读后感（浅色）",
+      "title": "摸鱼读读的面板 · 读后感（浅色）",
       "radius": 12,
       "page": "x6"
     },
-    "Links-Back-Film-Dark.dc.html": {
+    "X6-Back-Film-Dark.dc.html": {
       "x": 2800,
       "y": 4800,
       "w": 1280,
       "h": 1060,
-      "title": "好奇看看的面板：观后感（深色）",
+      "title": "好奇看看的面板 · 观后感（深色）",
       "radius": 12,
       "page": "x6"
     },
-    "Games-Table.dc.html": {
+    "X7-Table.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "玩物有志：表格和筛选（浅色）",
+      "title": "玩物有志 · 表格和筛选（浅色）",
       "radius": 12,
       "page": "x7"
     },
-    "Games-Dark.dc.html": {
+    "X7-Dark.dc.html": {
       "x": 1400,
       "y": 0,
       "w": 1280,
@@ -790,16 +790,16 @@
       "radius": 12,
       "page": "x7"
     },
-    "Games-Panel.dc.html": {
+    "X7-Panel.dc.html": {
       "x": 0,
       "y": 960,
       "w": 1280,
       "h": 1060,
-      "title": "一个游戏的面板：周目和玩后感（浅色）",
+      "title": "一个游戏的面板 · 周目和玩后感（浅色）",
       "radius": 12,
       "page": "x7"
     },
-    "Games-Panel-Dark.dc.html": {
+    "X7-Panel-Dark.dc.html": {
       "x": 1400,
       "y": 960,
       "w": 1280,
@@ -808,7 +808,7 @@
       "radius": 12,
       "page": "x7"
     },
-    "Games-Sticker.dc.html": {
+    "X7-Sticker.dc.html": {
       "x": 0,
       "y": 2140,
       "w": 1280,
@@ -867,7 +867,7 @@
       "radius": 12,
       "page": "atlas"
     },
-    "Scenes-Writing.dc.html": {
+    "X8-Writing.dc.html": {
       "x": 0,
       "y": 0,
       "w": 2340,
@@ -876,7 +876,7 @@
       "radius": 12,
       "page": "x8"
     },
-    "Scenes-Games.dc.html": {
+    "X8-Games.dc.html": {
       "x": 0,
       "y": 900,
       "w": 1850,
@@ -885,7 +885,7 @@
       "radius": 12,
       "page": "x8"
     },
-    "Scenes-Kit.dc.html": {
+    "X8-Kit.dc.html": {
       "x": 2440,
       "y": 0,
       "w": 2090,
@@ -894,7 +894,7 @@
       "radius": 12,
       "page": "x8"
     },
-    "Scenes-Custom.dc.html": {
+    "X8-Custom.dc.html": {
       "x": 2440,
       "y": 940,
       "w": 1980,
@@ -903,7 +903,7 @@
       "radius": 12,
       "page": "x8"
     },
-    "Scenes-Flow.dc.html": {
+    "X8-Flow.dc.html": {
       "x": 4640,
       "y": 0,
       "w": 1600,
@@ -927,7 +927,7 @@
       "y": 4616,
       "w": 1280,
       "h": 688,
-      "title": "大柚子的动作（Pomelo 2.0 P3）",
+      "title": "大柚子的动作",
       "is_interactive": true,
       "radius": 12,
       "page": "motion"
@@ -958,26 +958,31 @@
     "X4-Kit.dc.html",
     "X4-Motion.dc.html",
     "X5-Sticker.dc.html",
-    "Links-Embed.dc.html",
-    "Links-Embed-Dark.dc.html",
-    "Links-Embed-Caret.dc.html",
-    "Links-Suggest-Article.dc.html",
-    "Links-Suggest-Note.dc.html",
-    "Links-Chips.dc.html",
-    "Links-Chips-Dark.dc.html",
-    "Links-Shelf.dc.html",
-    "Links-Shelf-Dark.dc.html",
-    "Links-Clip-Menu.dc.html",
-    "Links-Clip-Box.dc.html",
-    "Links-Clip-Box-Dark.dc.html",
-    "Links-Back-Article.dc.html",
-    "Links-Back-Book.dc.html",
-    "Links-Back-Film-Dark.dc.html",
-    "Games-Table.dc.html",
-    "Games-Dark.dc.html",
-    "Games-Panel.dc.html",
-    "Games-Panel-Dark.dc.html",
-    "Games-Sticker.dc.html",
+    "X6-Embed.dc.html",
+    "X6-Embed-Dark.dc.html",
+    "X6-Embed-Caret.dc.html",
+    "X6-Suggest-Article.dc.html",
+    "X6-Suggest-Note.dc.html",
+    "X6-Chips.dc.html",
+    "X6-Chips-Dark.dc.html",
+    "X6-Shelf.dc.html",
+    "X6-Shelf-Dark.dc.html",
+    "X6-Clip-Menu.dc.html",
+    "X6-Clip-Box.dc.html",
+    "X6-Clip-Box-Dark.dc.html",
+    "X6-Back-Article.dc.html",
+    "X6-Back-Book.dc.html",
+    "X6-Back-Film-Dark.dc.html",
+    "X7-Table.dc.html",
+    "X7-Dark.dc.html",
+    "X7-Panel.dc.html",
+    "X7-Panel-Dark.dc.html",
+    "X7-Sticker.dc.html",
+    "X8-Writing.dc.html",
+    "X8-Games.dc.html",
+    "X8-Kit.dc.html",
+    "X8-Custom.dc.html",
+    "X8-Flow.dc.html",
     "Frame-Main.dc.html",
     "Frame-Page.dc.html",
     "Frame-Bloom.dc.html",
@@ -1022,11 +1027,6 @@
     "Notes-Export.dc.html",
     "Notes-PDF-Pomelo.dc.html",
     "Notes-PDF-Print.dc.html",
-    "Scenes-Writing.dc.html",
-    "Scenes-Games.dc.html",
-    "Scenes-Kit.dc.html",
-    "Scenes-Custom.dc.html",
-    "Scenes-Flow.dc.html",
     "Fold-Sidebar.dc.html"
   ],
   "notes": {
@@ -1293,7 +1293,7 @@
       "namespace": "pomelo",
       "artifact": "https://claude.ai/artifact/5uaouHwXAXihjxhh9g4vb3",
       "version": null,
-      "copiedAt": "2026-12-04T04:36:47Z"
+      "copiedAt": "2026-12-07T09:30:06Z"
     }
   ]
 }

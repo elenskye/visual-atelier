@@ -249,8 +249,8 @@ function body(moment) {
 export function boards() {
   const out = [];
   for (const [moment, file, def0, title, x] of [
-    ['run', 'S1c-Run.dc.html', '深色', '在跑 · 第三版', 0],
-    ['ask', 'S1c-Wait.dc.html', '浅色', '停下来问你 · 第三版', 1360],
+    ['run', 'X4-Run.dc.html', '深色', '在跑', 0],
+    ['ask', 'X4-Wait.dc.html', '浅色', '停下来问你', 1360],
   ]) {
     const def = FLIP ? (def0 === '深色' ? '浅色' : '深色') : def0;
     const start = moment === 'ask' ? 72 : 134;

@@ -81,14 +81,53 @@ export async function advanceSteps(state, t, seq, ops) {
   return state;
 }
 
+/**
+ * 在页面里：#stage 换成它原样的一份新副本（第一次先记下原样），动画记的时刻清空。
+ * 新的元素就是新的合成层：上一帧留下的栅格比例这些状态带不过来（见 captureFrames 的 fresh）。
+ * 步骤也会改 #stage 外面的 html、body（例如 html 的 data-palette）：它们的属性改回原样，
+ * 那里的过渡（上一帧留下的、改回原样新起的）都取消，下一步再改时过渡从原样起，和第一次一样。
+ */
+export function freshStageInPage() {
+  const roots = [document.documentElement, document.body];
+  const st = document.querySelector('#stage');
+  if (!window.__vaStage) window.__vaStage = { stage: st.cloneNode(true), attrs: roots.map((el) => [...el.attributes].map((a) => [a.name, a.value])) };
+  const { stage, attrs } = window.__vaStage;
+  const dropOutside = () => {
+    const now = document.querySelector('#stage');
+    for (const a of document.getAnimations()) if (a instanceof CSSTransition && !now.contains(a.effect?.target)) a.cancel();
+  };
+  dropOutside();
+  roots.forEach((el, i) => {
+    for (const a of [...el.attributes]) if (!attrs[i].some(([n]) => n === a.name)) el.removeAttribute(a.name);
+    for (const [n, v] of attrs[i]) if (el.getAttribute(n) !== v) el.setAttribute(n, v);
+  });
+  st.replaceWith(stage.cloneNode(true));
+  // 算一次样式：改回原样引起的过渡这时生成，马上取消
+  getComputedStyle(document.documentElement).color;
+  dropOutside();
+  window.__vaOff = new Map();
+}
+
+/**
+ * 文档的时间停住（CDP Animation.setPlaybackRate 0），在 setContent 之前调：
+ * 动画不按真实时间走、不上合成线程跑，只由逐帧定格决定；静止帧也就是第 0 毫秒，不随截图早晚变。
+ */
+export async function freezeTimeline(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Animation.enable');
+  await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
+}
+
 /** 页面里要有的这几样（逐帧导出用 page.evaluate 放进去；bench 的 Motion Deck直接 import 这个文件）。 */
-const inPageSource = () => `window.__vaHarness = { applyStepInPage: ${applyStepInPage}, markInPage: ${markInPage}, seekInPage: ${seekInPage} };`;
+const inPageSource = () => `window.__vaHarness = { applyStepInPage: ${applyStepInPage}, markInPage: ${markInPage}, seekInPage: ${seekInPage}, freshStageInPage: ${freshStageInPage} };`;
 
 /**
  * trigger: { type: 'class', host, playClass } 或 { type: 'hover', host }；steps：见 stepsOf（有 steps 就不看 trigger）
  * times: 毫秒数组；null 则取动画的最长结束时间并按 fps 生成
+ * fresh：有步骤时每一帧都从 #stage 的新副本重做（步骤从头做到这一刻再定格）。定格着的动画仍算「在动」，
+ *   Chrome 给这些合成层定的栅格比例跟着前几帧走、还看机器忙不忙，同一帧两次导出边缘会差几个色阶；新副本没有前几帧。
  */
-export async function captureFrames(page, { host, trigger, steps = null, padPx, fps = 50, times = null, clipHost = null }) {
+export async function captureFrames(page, { host, trigger, steps = null, padPx, fps = 50, times = null, clipHost = null, fresh = false }) {
   const el = page.locator(host).first();
   await el.waitFor();
   // 先读一次计算样式，保证过渡有起点
@@ -132,6 +171,10 @@ export async function captureFrames(page, { host, trigger, steps = null, padPx, 
     const t = grid ? grid[i] : Math.round(i * stepMs * 1000) / 1000;
     if (t === undefined) break;
     // 到这一刻要做的步骤：先把动画放到那一步的时刻，再做
+    if (fresh) {
+      await page.evaluate(() => window.__vaHarness.freshStageInPage());
+      state.k = 0; state.end = 0;
+    }
     await advanceSteps(state, t, seq, ops);
     const endMs = state.end;
     if (!grid && state.k >= seq.length && t > endMs) {

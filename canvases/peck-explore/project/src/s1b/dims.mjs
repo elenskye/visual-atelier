@@ -97,5 +97,5 @@ export function boards() {
   const def = FLIP ? '浅色' : '深色';
   const logic = `renderVals() { return { root: 'pk dm ' + ((this.props.theme ?? '${def}') === '深色' ? 'dk' : 'lt') }; }`;
   const html = board({ title: '还没定的四个细节', css: `${KIT}\n${themeCss('pk')}\n${CSS}`, body: body(), props: themeProp(def), logic });
-  return [{ file: 'S1b-Dims.dc.html', x: 2720, y: 0, title: '还没定的四个细节 · 角、底纹、发光、点阵字', html }];
+  return [{ file: 'X3-Dims.dc.html', x: 2720, y: 0, title: '还没定的四个细节 · 角、底纹、发光、点阵字', html }];
 }

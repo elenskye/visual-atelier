@@ -174,5 +174,5 @@ export function boards() {
   <div class="g3">${colJ2()}${colNow()}${colSet()}</div>
 </div>`,
   });
-  return [{ file: 'S1c-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · J2 + 现在的图标（润色）', html }];
+  return [{ file: 'X4-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · J2 + 现在的图标（润色）', html }];
 }

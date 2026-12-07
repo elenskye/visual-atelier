@@ -1,5 +1,5 @@
-// 第 4 步 · 对一遍：第 3 步的控件板（S3-Controls，小样的 CSS）和 S4-Kit（只用挂上画布的 Design System）一格一格截图比。
-// 两块画布目录各放一份本地生成的（PECK_LOCAL=1；浅色那份用 FLIP=1 生成），各自深色、浅色。结果写 compare.json（S4-Report 读它）。
+// 第 4 步 · 对一遍：第 3 步的控件板（Scheme-Controls，小样的 CSS）和 DS-Kit（只用挂上画布的 Design System）一格一格截图比。
+// 两块画布目录各放一份本地生成的（PECK_LOCAL=1；浅色那份用 FLIP=1 生成），各自深色、浅色。结果写 compare.json（DS-Report 读它）。
 // 用法：VA=<visual-atelier> node compare.mjs <深色那份的 canvases 目录> <浅色那份的 canvases 目录> [截图目录]
 import path from 'node:path';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -68,8 +68,8 @@ const result = {};
 for (const [theme, dir] of [['dark', darkDir], ['light', lightDir]]) {
   process.env.DW_CANVASES = path.resolve(dir);
   const srv = await startServer(loadConfig(), { port: 0, watch: false, quiet: true });
-  const s3 = await cells(srv, 'S3-Controls.dc.html');
-  const s4 = await cells(srv, 'S4-Kit.dc.html');
+  const s3 = await cells(srv, 'Scheme-Controls.dc.html');
+  const s4 = await cells(srv, 'DS-Kit.dc.html');
   await srv.close();
   if (s3.length !== s4.length) throw new Error(`格数不一样：${s3.length} / ${s4.length}`);
   const diffs = [];

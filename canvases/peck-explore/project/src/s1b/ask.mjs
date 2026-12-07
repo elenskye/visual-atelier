@@ -300,5 +300,5 @@ export function boards() {
   }`;
   const css = `${KIT}\n${themeCss('pk')}\n${CSS}\n.grow2{flex:1 1 0;min-height:0}\n.sumr{width:100%;text-align:left}\n.sumr .i3{display:flex}\n.ntf .nb{fill:#01EBFC}`;
   const html = board({ title: 'ASK 卡片 · 学 Claude Code', css, body: body(), props: themeProp(def), logic });
-  return [{ file: 'S1b-Ask.dc.html', x: 0, y: 920, title: 'ASK 卡片 · 学 Claude Code（能点）', html }];
+  return [{ file: 'X3-Ask.dc.html', x: 0, y: 920, title: 'ASK 卡片 · 学 Claude Code（能点）', html }];
 }

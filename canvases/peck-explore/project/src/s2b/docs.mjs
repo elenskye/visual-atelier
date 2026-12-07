@@ -88,7 +88,7 @@ function anatomyBoard() {
     ${JSON.stringify(H)}.forEach((k) => { a[k] = () => {}; });
     return { root: 'pk an doc dots ' + (dark ? 'dk' : 'lt'), a };
   }`;
-  return { file: 'S2b-Anatomy.dc.html', w: 1760, h: 1000, title: '外框解剖 · 小样上标出规则', html: board({ title: '外框解剖', css: `${PROTO}\n${BASE}\n${ANAT_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: 1000 }) };
+  return { file: 'Frame-Anatomy.dc.html', w: 1760, h: 1000, title: '外框解剖 · 小样上标出规则', html: board({ title: '外框解剖', css: `${PROTO}\n${BASE}\n${ANAT_CSS}`, body, props: PROPS.theme(def), logic, w: 1760, h: 1000 }) };
 }
 
 // ---------- 迁移测试结果 ----------

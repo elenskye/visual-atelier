@@ -83,7 +83,7 @@ function scaleBoard() {
           <p class="nt4">栏间 ${L.gap}；窗口上 ${L['pad-top']}、左右 ${L['pad-x']}、下 ${L['pad-bottom']}；模块内边距 ${L['mod-pad']}；顶栏 44。宽栏 = 中栏 + 右栏。</p></div>
         <div class="mod box"><p class="ml"><span class="l">GLOW</span><span class="r">只在深色</span></p><div class="gl">${gl}</div></div></div></div></div>`;
   const html = board({ title: '字和尺寸', css: `${PROTO}\n${BASE}\n${CSS}\n${themeCss()}`, body, props: themeProps(def), logic: rootLogic('pk sc3 doc dots', def), h: 900 });
-  return { file: 'S3-Scale.dc.html', h: 900, title: '字和尺寸 · 字的角色、控件尺寸、间距、角、发光', html };
+  return { file: 'Scheme-Scale.dc.html', h: 900, title: '字和尺寸 · 字的角色、控件尺寸、间距、角、发光', html };
 }
 
 export function boards() {

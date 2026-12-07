@@ -16,6 +16,13 @@
   --color-second: #960462;
   --color-coral: #f4806b;
   --color-gold: #ffd09c;
+  --color-chart-1: #06899d;
+  --color-chart-2: #aa3606;
+  --color-chart-3: #4256a6;
+  --color-chart-4: #a77612;
+  --color-chart-5: #770a4d;
+  --color-chart-grid: #e3e3e0;
+  --color-chart-axis: #6b6865;
   --color-app-ink: #2b2a27;
   --color-app-paper: #fcfbf7;
   --color-app-coral: #ff8a72;
@@ -39,6 +46,13 @@
   --color-second: #ef9fcc;
   --color-coral: #ff9b86;
   --color-gold: #7a5c33;
+  --color-chart-1: #84eef9;
+  --color-chart-2: #fea06e;
+  --color-chart-3: #acb8fe;
+  --color-chart-4: #fdd583;
+  --color-chart-5: #f0afc2;
+  --color-chart-grid: #36342f;
+  --color-chart-axis: #c4c0b8;
   --color-app-ink: #2b2a27;
   --color-app-paper: #fcfbf7;
   --color-app-coral: #ff8a72;
@@ -63,11 +77,15 @@
   --text-tiny: 11px;
   --text-small: 12.5px;
   --text-ui: 13.5px;
+  --text-item: 15px;
   --text-body: 17px;
+  --text-head: 19px;
   --text-lead: 24px;
   --text-title: 32px;
   --text-display: 60px;
   --leading-body: 1.9;
+  --leading-item: 1.6;
+  --leading-head: 1.3;
   --leading-ui: 1.5;
   --leading-title: 1.15;
   --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", serif;
@@ -78,8 +96,10 @@
 .t-title { font-family: var(--font-serif); font-size: 32px; line-height: 37px; font-weight: 600; }
 .t-lead { font-family: var(--font-serif); font-size: 24px; line-height: 34px; font-weight: 300; }
 .t-body { font-family: var(--font-serif); font-size: 17px; line-height: 32px; font-weight: 400; }
-.t-card { font-family: var(--font-serif); font-size: 18px; line-height: 23px; font-weight: 430; }
-.t-quote { font-family: var(--font-serif); font-size: 14.5px; line-height: 23px; font-weight: 400; }
+.t-head { font-family: var(--font-serif); font-size: 19px; line-height: 25px; font-weight: 600; }
+.t-card { font-family: var(--font-serif); font-size: 19px; line-height: 25px; font-weight: 430; }
+.t-quote { font-family: var(--font-serif); font-size: 15px; line-height: 24px; font-weight: 400; }
+.t-item { font-family: var(--font-serif); font-size: 15px; line-height: 24px; font-weight: 400; }
 .t-ui { font-family: var(--font-sans); font-size: 13.5px; line-height: 20px; font-weight: 400; }
 .t-link { font-family: var(--font-sans); font-size: 13.5px; line-height: 18px; font-weight: 700; }
 .t-label { font-family: var(--font-sans); font-size: 10.5px; line-height: 14px; font-weight: 700; }

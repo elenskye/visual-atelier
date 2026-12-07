@@ -1,7 +1,7 @@
 // Pomelo Explore 的「EX8：Atlas 新的几幕」（Pomelo v1.0 Phase 7，2026-11-16 从 Pomelo 的原型并进来）：Tabloid 1.1.0 加的几幕
 // 在定稿前画的样子。站主在云端画布「Pomelo · Atlas 新的几幕」上批了玩物有志（B · 掌机）和自建模块的通用幕（零件、排法、例子、
 // SKILL），定稿进了 schemes/pomelo/atlas/tabloid/（parts.mjs）；写下的字（见字如面）第三轮挑了树顶 B，定稿成 1.1.1（writing.mjs）。
-// 页全用小报自己的零件画（draw.mjs、kit.mjs），数据都是编的。五张画板（文件名前面都是 Scenes-）。
+// 页全用小报自己的零件画（draw.mjs、kit.mjs），数据都是编的。五张画板（文件名前面都是 X8-）。
 // 用法：在仓库根目录 node canvases/pomelo-explore/scenes/gen.mjs（先 npm run build:ds）
 import path from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -639,17 +639,17 @@ ${inner}
 }
 
 const boards = [
-  board('Scenes-Writing.dc.html', '写下的字（见字如面这一年）· 两幕', 2340, 800, writingBoard()),
-  board('Scenes-Games.dc.html', '玩物有志 · B 掌机', 1850, 800, gamesBoard()),
-  board('Scenes-Kit.dc.html', '通用幕的零件和排法', 2090, 820, kitBoard()),
-  board('Scenes-Custom.dc.html', '通用幕 · 四个模块排出来的样子', 1980, 960, customBoard()),
-  board('Scenes-Flow.dc.html', '新的几幕放在哪 · 通用幕怎么排出来', 1600, 1080, flowBoard()),
+  board('X8-Writing.dc.html', '写下的字（见字如面这一年）· 两幕', 2340, 800, writingBoard()),
+  board('X8-Games.dc.html', '玩物有志 · B 掌机', 1850, 800, gamesBoard()),
+  board('X8-Kit.dc.html', '通用幕的零件和排法', 2090, 820, kitBoard()),
+  board('X8-Custom.dc.html', '通用幕 · 四个模块排出来的样子', 1980, 960, customBoard()),
+  board('X8-Flow.dc.html', '新的几幕放在哪 · 通用幕怎么排出来', 1600, 1080, flowBoard()),
 ];
 const pos = [[0, 0], [0, 900], [2440, 0], [2440, 940], [4640, 0]];
 writePage({
   id: 'x8',
   name: 'EX8：Atlas 新的几幕',
-  prefix: 'Scenes-',
+  prefix: 'X8-',
   boards: boards.map((b, i) => ({ file: b.file, x: pos[i][0], y: pos[i][1], w: b.w, h: b.h, title: b.title, radius: 12 })),
   notes: { how: { x: 4640, y: 1140, w: 560, fill: 'orange', text: 'Pomelo v1.0 Phase 7 · 第三轮（11-16）\n\n· 站主挑了树顶 B（木牌）：写下的字两幕定稿成 Tabloid 1.1.1（替掉 1.1.0），同步进了 Pomelo。A（树顶坐着柚子）留在这里，没用。\n· 玩物有志（B · 掌机）和通用幕在 1.1.0 定稿。\n\n数据全是编的。' } },
 });

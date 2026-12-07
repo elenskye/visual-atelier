@@ -98,5 +98,5 @@ export function boards() {
     return v;
   }`;
   const html = board({ title: '迁移测试 · 设置', css: CSS, body: body(), props: PROPS.theme(def), logic });
-  return [{ file: 'S2b-Settings.dc.html', title: '迁移测试 1 · 设置（左边导航能点）', html }];
+  return [{ file: 'Frame-Settings.dc.html', title: '迁移测试 1 · 设置（左边导航能点）', html }];
 }

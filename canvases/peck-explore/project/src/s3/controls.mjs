@@ -158,7 +158,7 @@ function controlsBoard() {
     <div class="mx">${head}${rows}</div>${bt}</div>`;
   const css = `${SIDE}\n${BASE}\n${CSS}\n${STATES}\n${themeCss()}`;
   const html = board({ title: '控件全套', css, body, props: themeProps(def), logic: rootLogic('pk cl3 doc dots', def), w: 1760, h: 1300 });
-  return { file: 'S3-Controls.dc.html', w: 1760, h: 1300, title: '控件全套 · 14 种控件 × 6 个状态', html };
+  return { file: 'Scheme-Controls.dc.html', w: 1760, h: 1300, title: '控件全套 · 14 种控件 × 6 个状态', html };
 }
 
 export function boards() {

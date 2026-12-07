@@ -158,5 +158,5 @@ export function boards() {
   <div class="grid">${cells}</div>
 </div>`;
   const html = board({ title: 'App 图标 · 六个方向', css: CSS, body, logic: 'renderVals() { return {}; }' });
-  return [{ file: 'S1-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · I1–I6', html }];
+  return [{ file: 'X2-Icon.dc.html', x: 2720, y: 920, title: 'App 图标 · I1–I6', html }];
 }
