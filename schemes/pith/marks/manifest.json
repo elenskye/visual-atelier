@@ -264,7 +264,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "6ac82a8a276e4fc22af89859a103dbb37c27618a5df040471a0cb8af53f29eb1"
+      "sha256": "ba3f7ad21f993c4861e55727a96d3da4a3d194902b9996c1464c626e3ec271b8"
     },
     {
       "id": "type-file",
@@ -683,7 +683,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "7448790f4050f067ccd3a4542ea8e0c74d3725f72044ab1ba419719cb4c608dc"
+      "sha256": "aef6b5b287e3511864e113dde79417a07cf2f2184bffac0e94db98a2c43d31b2"
     },
     {
       "id": "avatar-reviewer",
@@ -700,7 +700,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "e8a9e7f0d53c4cde509ff248db5e349eae3439ff197711bada268851745a9e64"
+      "sha256": "66518e31200bdb214142687eed953b7dee60ae42793b437103982545d903a353"
     },
     {
       "id": "avatar-editor",
@@ -717,7 +717,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "36cace1cf1cfb41d4c87170d0fcf567806546f0dcd43c7e04d7ab4afbf31fe7e"
+      "sha256": "dbc5511953e1ee5ffe852340b2c5db876f850325f7607370bfaf826889d70632"
     },
     {
       "id": "avatar-coding",
@@ -734,7 +734,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "74b205135e80fff1f94f083ef57ec776a868b17db7ab2d5894ff60930f31cbb6"
+      "sha256": "c5b41380b2409ff80a95dc0aa4c9074093c80ca2fd7bbc0408c9761be48e5005"
     },
     {
       "id": "avatar-look",
@@ -751,7 +751,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "70598283746792a9accfa95815130ab521db414e6517aa309e12f381d0495709"
+      "sha256": "b92ebebb5807799c9a1250e5d20df4df7c2d6d647b942f68097ae0c65152c826"
     },
     {
       "id": "avatar-seek",
@@ -768,7 +768,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "3c77d569566ce57f3ce0e8a52cdd5d86f82fe2b9f5e51ee4e65bff8ba7df2273"
+      "sha256": "08d14478b7ef6a61623821a6d8d780c817f64aed09c0b02124abec3eab0401d8"
     },
     {
       "id": "avatar-read",
@@ -785,7 +785,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "6a6dbc2d9dc33bba571432e0dbd795039a4195b64f859c83b3b851f8362acc18"
+      "sha256": "f573d3c06223837a5ef4139ce0e1926fb2aac25a5e83f366eb022c445177399b"
     },
     {
       "id": "avatar-check",
@@ -802,7 +802,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "ed24d725f5abc3bfe6d92add455da8313b9dc1cafcd865a35790dc73b68011e7"
+      "sha256": "4887151517b542e1b9b032b681942466bff1e9cf38022c092e8e1df8d6a79653"
     },
     {
       "id": "avatar-work",
@@ -819,7 +819,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "9bdb710e02568f57324df00f3128332f2009d934f543c86b40b571da06721e42"
+      "sha256": "954c713d30f9827863e3f938312cfa4e53d4133307c34d1e7ef52fb13a573eb9"
     },
     {
       "id": "avatar-acorn",
@@ -836,7 +836,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "534b7eec3642065e5bfd73b6c5b8539f7dc943949b681d6afaaeca46019b44bc"
+      "sha256": "287e30ca30cc5405a532c130f8457429a0977f84767ec189513a45f61e028512"
     },
     {
       "id": "avatar-ginkgo",
@@ -853,7 +853,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "0ed2d7b2474fd481e28d0231ba0b24e8e9ecd361ac729f9af6052f1bac8e61f0"
+      "sha256": "8ea0bed9cfe9df09d650e86a9adb7a6ceb4a1461d09a90fab44e1f1eaa39e613"
     },
     {
       "id": "avatar-lotus",
@@ -870,7 +870,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "74db73e9ab420999e83c278a3ae07f46105bc666c98aa394d9a0817dee55ee59"
+      "sha256": "d95dd5d669bf6956fcf34fe27768ea721353063a008d4d992ce7c1f8334daeba"
     },
     {
       "id": "avatar-bamboo",
@@ -887,7 +887,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "07d90a67f8cd310b5b166ec7a79ccbbec6248b16c589d3c1a2b4fa450bf519d5"
+      "sha256": "ddfc39ca50c7bb516c6d23ac9adf1205e9c94d3e10474fd9401ca984a7b05bd0"
     },
     {
       "id": "avatar-pinecone",
@@ -904,7 +904,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "bdc913318af726ef944a7ebe2b5c6ded9bd4eb8782bdcb54e6a8d4b268fb3f73"
+      "sha256": "a9d9e9bd0540ed122db2acc5510cf9509a0d6f9b55da2d0b6d164f0e21b8c5e3"
     },
     {
       "id": "avatar-clover",
@@ -921,7 +921,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "861baf2858ce45ba0aa35c397e07dd4afca0b2eb0c101ab994ac02259b67f4f4"
+      "sha256": "b460ae976b28ac77e6b282c94793efee62df6a6e7ceb0b101ea4fd243ff67101"
     },
     {
       "id": "avatar-moss",
@@ -938,7 +938,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "8373816bf7be8929621b61de75439a2141fdc64a96547a8d6b857722bffa0e3c"
+      "sha256": "62ee9c5d17f201a77c77412e32bf8169d60816fb61ed1631589a5d5984456f67"
     },
     {
       "id": "avatar-sunflower",
@@ -955,7 +955,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "f56fea667e56b93d35b007d40aef7567231a0d04069a6c3456f6ce36ed16ea64"
+      "sha256": "301f6805afaaa2c2d2aa79be64044669ba8f49a508e0e4747d98dd063b9935e7"
     },
     {
       "id": "plugin-basic",
@@ -989,7 +989,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "89d1697a15f7427010960d97e2dc33ba086f74ff93902fb0657c626da5d51a0e"
+      "sha256": "7ec40e81498cf2556e50ffc92a76aa067dded1f62dea4bd045068f888daa93d4"
     },
     {
       "id": "plugin-library",
@@ -1023,7 +1023,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "84494fcbfead3dac36cf31c6eacdc468f9fe9bbbef49d115a0654fbf20ec2b60"
+      "sha256": "a3ddb437a3eb2f35db8f32ad719f8ce4cafd72a4608b756406615b08fe598693"
     },
     {
       "id": "plugin-project",
@@ -1074,7 +1074,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "321d26c0d56dddc86cbda07851a9edd7e43fc24dc62fe695fef3da33dcfbf733"
+      "sha256": "9feb74d079b1ec02c03657dc3342f27bc6c6128e350521748780889b56eed9b7"
     },
     {
       "id": "plugin-word",
@@ -1091,7 +1091,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "d160f64bafd395210860e6d0d07efc716014957b28578c8983b4044c36181334"
+      "sha256": "e7af130d41fd833136fd5f8cf0219d7a9601a123d68d1c1dae43184b4a718f7a"
     },
     {
       "id": "plugin-excel",
@@ -1108,7 +1108,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "72e709ec979ddd1ef59b1b59e6e0675c69341de34ebb796da3ca3fa7ff88f5eb"
+      "sha256": "b80cac228f1a04edda46c7b18784a10afbd8f4005ce17c5f4aaeb8fab79d02af"
     },
     {
       "id": "plugin-research",
@@ -1125,7 +1125,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "747a42872ec959f6fa12601fe6027f104d835082e1451760f82505d30e8c1d35"
+      "sha256": "23402e199b7c14cb7a6cc6b1611e384b63a445ef16aa7a3e02be32e91ab234f1"
     },
     {
       "id": "symbol-lens",
@@ -1142,7 +1142,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "023e5b5f4536a0745870d264f167d6dac116d373a393ce7ce54c056ef285ebeb"
+      "sha256": "1b1f523d90105f6e2612930b12e16b262f13c47f4cb10a5916ecf6490d22e549"
     },
     {
       "id": "symbol-scale",
@@ -1159,7 +1159,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "d42d5d5af4ebeae8a5f02b2f3a07868d3ad63805e3f484af6f90aca3f807bc23"
+      "sha256": "6f472210130ec67a93d126672e273436dfea93367a13d01ca0bef0fe461dd4fb"
     },
     {
       "id": "symbol-pen",
@@ -1261,7 +1261,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "09a1a9ffca1e7c1ae62295f642eaa560dab137b3ca4f37bb5a445b2d73c3e218"
+      "sha256": "57682fa80e1a7d44115031c3c5e736519ca2b7344cc68d333992b6e515d5e4ce"
     },
     {
       "id": "symbol-clock",
@@ -1278,7 +1278,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "e8b579f55bdb6a23c8bfac117f12befde2d03f96660fc58cb467b6d3c1b67ecd"
+      "sha256": "91bcc87c58c7f55a143ed36c7f34b6dd0f752eb2b51cb130e3bd9d1bd8a56f33"
     },
     {
       "id": "symbol-map",
@@ -1363,7 +1363,7 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "008ede41c4143bebd3580ca0b5ed3782a52e1e0403b5a8d35061de485af86a1b"
+      "sha256": "fd2e95e314fc19333bf9bd4a99e263b101f9d1141714d2e9a3c0de15ed12025e"
     },
     {
       "id": "symbol-tube",
@@ -1398,6 +1398,102 @@
         "rules": "schemes/pith/DESIGN.md §4"
       },
       "sha256": "1b836c2fcd40af6cbba2a235cfdae039e16c1a9144db10fa246097829ca95014"
+    },
+    {
+      "id": "draft-plugin-research-fan",
+      "title": "草稿 · 插件 · 调查 · 分头",
+      "file": "drafts/plugin-research-fan.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：珊瑚色的问先跳一下，三路细线从它身上一前一后写出去（各 0.3 秒，隔 0.06 秒），报告页在线到时压上纸（0.6 秒）",
+      "notes": "左边一颗珊瑚色的问，分三路细线出去，三路都落进右边一页实心的报告（页上三道字缝）",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "0c23fa6e237e72977779f9378214f3bd484db022d88fafdbb459c52ed2ed95de"
+    },
+    {
+      "id": "draft-plugin-research-sound",
+      "title": "草稿 · 插件 · 调查 · 测深",
+      "file": "drafts/plugin-research-sound.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：细线从上往下放（0.34 秒），经过一层那一层压一下（隔 0.08 秒），铅锤最后落到底、往下一沉再弹回（0.6 秒）",
+      "notes": "三层往下凹的实心地层（厚、薄、厚），中间留一道缺口；一根细线从上面垂下去，穿过三层，线头一颗珊瑚色的铅锤",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "655302a14996cc4ecb99c566fcc06b66a9d027cede461de409119fc3b8cfd260"
+    },
+    {
+      "id": "draft-plugin-research-dossier",
+      "title": "草稿 · 插件 · 调查 · 卷宗",
+      "file": "drafts/plugin-research-dossier.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「调查」插件的图标（marks/plugins/research.svg），站主挑了再定稿。悬停：报告压一下，三张签从书页里一张接一张往右抽出来（隔 0.08 秒），珊瑚色那张最后、多出一点再回来（0.56 秒）",
+      "notes": "一本实心的报告，书脊一道细缝，右边伸出三张索引签（找到的东西），最下面那张是珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "198ad8adb4ffcb1cb700eb0aa6643b89ac38b234919cc6f3f52f56ea9fed8608"
+    },
+    {
+      "id": "draft-plugin-web-globe",
+      "title": "草稿 · 插件 · 联网 · 一个球",
+      "file": "drafts/plugin-web-globe.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：球从斜着 14° 转正、带一点回弹（0.42 秒，像地球仪被拨了一下）；珊瑚点最后抵达，漾开一圈细线（0.6 秒）",
+      "notes": "实心的球，一道经线、一道赤道是细缝；右上一颗珊瑚色的点",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "445d30c63a15a41dcf5c6e5d371cde227a637108ed1fdc986e852918bc252eff"
+    },
+    {
+      "id": "draft-plugin-web-link",
+      "title": "草稿 · 插件 · 联网 · 接上",
+      "file": "drafts/plugin-web-link.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：两只半环从两边往中间靠拢 3 格（0.32 秒，回弹），珊瑚点最后落进中间、鼓一下（0.52 秒）",
+      "notes": "两只实心的半环斜着相对（链环拆开的两半），中间一颗珊瑚色把它们接上",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "c05c045fcf9fb8836a064161c2e0663ab64d022003794005ecd5d1e9750b0aee"
+    },
+    {
+      "id": "draft-plugin-web-wave",
+      "title": "草稿 · 插件 · 联网 · 电波",
+      "file": "drafts/plugin-web-wave.svg",
+      "kind": "svg",
+      "status": "draft",
+      "colorMode": "currentColor",
+      "use": "候选：重画「联网」插件的图标（marks/plugins/web.svg），站主挑了再定稿。悬停：珊瑚色的源先跳一下，近的弧、远的弧一圈接一圈从源上往外漾出来（各 0.34 秒，隔 0.1 秒，回弹）",
+      "notes": "底下一颗珊瑚色的源，两道实心的弧往上散出去（一近一远）",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "894d82622c1c5cb8d561a26e73753576a2087de69ca8b27006443dd2a7c75342"
     }
   ]
 }

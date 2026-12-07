@@ -1,0 +1,33 @@
+<!-- @dsCard group="设置" height=250 width=960 subtitle="流程图（待批）：四步、一个分岔、回头的那道；点开的一步和它那一节" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Flow</title>
+<style>
+  html, body { margin: 0; }
+  .demo { padding: 20px 32px; width: 900px; }
+  .pith-flow-seg, .pith-flow-tag, .pith-flow-node, .pith-flow-section { animation-duration: 0s !important; animation-delay: 0s !important; }
+</style>
+</head>
+<body class="pith">
+<div class="demo">
+  <div class="pith-flow">
+    <svg viewBox="0 0 640 150" style="width:640px">
+      <path class="pith-flow-seg" pathLength="1" d="M96 40L136 40"/>
+      <path class="pith-flow-seg" pathLength="1" d="M236 40L276 40"/>
+      <path class="pith-flow-seg" pathLength="1" d="M356 40L396 40"/>
+      <path class="pith-flow-seg" pathLength="1" d="M476 40L516 40"/>
+      <path class="pith-flow-seg is-back" pathLength="1" d="M436 54C436 110 316 110 316 60"/>
+      <text class="pith-flow-tag" x="338" y="112">不够</text>
+      <g class="pith-flow-node is-step"><rect x="16" y="24" width="80" height="32" rx="16"/><text x="56" y="40">先问</text></g>
+      <g class="pith-flow-node is-step is-on"><rect x="136" y="24" width="100" height="32" rx="16"/><text x="186" y="40">分头找</text></g>
+      <g class="pith-flow-node is-branch"><path d="M276 40L316 4L356 40L316 76Z"/><text x="316" y="40">够吗</text></g>
+      <g class="pith-flow-node is-step"><rect x="396" y="24" width="80" height="32" rx="16"/><text x="436" y="40">读</text></g>
+      <g class="pith-flow-node is-step"><rect x="516" y="24" width="100" height="32" rx="16"/><text x="566" y="40">写报告</text></g>
+    </svg>
+    <div class="pith-flow-section">每个子问题派一个子代理去找，各找五到八处来源，记下出处和原话。</div>
+  </div>
+</div>
+</body>
+</html>

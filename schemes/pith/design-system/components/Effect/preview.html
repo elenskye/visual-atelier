@@ -1,0 +1,21 @@
+<!-- @dsCard group="设置" height=110 width=960 subtitle="影响的小记号（待批）：只读、会改、花钱" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Effect</title>
+<style>
+  html, body { margin: 0; }
+  .demo { display: flex; align-items: center; gap: 28px; padding: 28px 32px; }
+  .row { display: inline-flex; align-items: center; gap: 8px; font: 400 var(--text-small)/1 var(--font-mono); color: var(--color-text-2); }
+  .pith-fx svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body class="pith">
+<div class="demo">
+  <span class="row"><i class="pith-fx is-read" role="img" title="只读" aria-label="只读"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i>pdf_read</span>
+  <span class="row"><i class="pith-fx is-write" role="img" title="会改" aria-label="会改"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></i>word_edit</span>
+  <span class="row"><i class="pith-fx is-paid" role="img" title="花钱" aria-label="花钱"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/></svg></i>web_search</span>
+</div>
+</body>
+</html>

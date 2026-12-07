@@ -1,3 +1,3 @@
 # Icons
 
-铅字 × 数字花园：实心、一粗一细，每个图标一处珊瑚色（芽、种子、注码）。48 格画，24px 起用；颜色跟 `currentColor`，珊瑚色走 `--color-coral`。文件在 `marks/`（`icons/`、`types/`、`stages/`、`agents/`、`avatars/`、`plugins/`、`symbols/`），由 `tooling/pith/` 生成。插件和通用图标（1.7.0）20px 起用，放进 `.pith-ink` 的按钮或 `.pith-row`、`.pith-lift` 里悬停就上墨。
+铅字 × 数字花园：实心、一粗一细，每个图标一处珊瑚色（芽、种子、注码）。48 格画，24px 起用；颜色跟 `currentColor`，珊瑚色走 `--color-coral`。文件在 `marks/`（`icons/`、`types/`、`stages/`、`agents/`、`avatars/`、`plugins/`、`symbols/`），由 `tooling/pith/` 生成。插件和通用图标（1.7.0）20px 起用，放进 `.pith-ink` 的按钮或 `.pith-row`、`.pith-lift` 里悬停就上墨；插件「知识库」悬停是茎先长、叶脉再拉开（1.8.0）。

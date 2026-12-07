@@ -22,8 +22,55 @@ export function leaf(base, tip, w, { rib = true, cls = 'so', bulge = 0.42 } = {}
   }
   return `<path class="${cls}" fill-rule="evenodd" d="${d}"/>`;
 }
+/** 盖住 leaf() 那道叶脉的「塞子」：同一条轴、每边多出 0.5（盖住缝边的抗锯齿），画在以缝的叶尖端为原点、x 轴朝叶尖的局部坐标里，
+ *  CSS 用 transform-box: fill-box、transform-origin: 100% 50% 让它朝叶尖缩没，缝就从叶柄往叶尖拉开。平时 opacity 0：静止的样子和单独打开都和原来一样。 */
+export function veinPlug(base, tip, w) {
+  const dx = tip[0] - base[0], dy = tip[1] - base[1], L = Math.hypot(dx, dy), u = [dx / L, dy / L];
+  const h = Math.max(0.5, w * 0.13), len = L * 0.54, e = 0.5, b = [base[0] + dx * 0.74, base[1] + dy * 0.74];
+  const deg = (Math.atan2(u[1], u[0]) * 180) / Math.PI;
+  return `<g transform="translate(${P(...b)}) rotate(${n1(deg)})"><path class="vp" fill="currentColor" opacity="0" d="M${P(-len - e, -(h + e))}L${P(e, -(h * 0.4 + e))}L${P(e, h * 0.4 + e)}L${P(-len - e, h + e)}Z"/></g>`;
+}
 const ball = (cx, cy, r, cls = 'co') => `<circle class="${cls}" cx="${n1(cx)}" cy="${n1(cy)}" r="${r}"/>`;
-const st = (d, w = 2.2) => `<path class="st" pathLength="1" d="${d}" stroke-width="${w}"/>`;
+/** 一条 d（只有绝对的 M L C Q A Z）里每一段（每个 M 起的子路径）的长度。 */
+export function segLengths(d) {
+  const tok = d.match(/[MLCQAZ]|-?\d*\.?\d+(?:e-?\d+)?/gi), out = [];
+  let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cur = -1;
+  const num = () => +tok[i++];
+  const add = (len) => { out[cur] += len; };
+  const curve = (f) => { let l = 0, [px, py] = f(0); for (let k = 1; k <= 96; k++) { const [qx, qy] = f(k / 96); l += Math.hypot(qx - px, qy - py); px = qx; py = qy; } return l; };
+  while (i < tok.length) {
+    if (/[A-Z]/i.test(tok[i])) cmd = tok[i++].toUpperCase();
+    if (cmd === 'M') { x = sx = num(); y = sy = num(); out.push(0); cur = out.length - 1; cmd = 'L'; }
+    else if (cmd === 'L') { const nx = num(), ny = num(); add(Math.hypot(nx - x, ny - y)); x = nx; y = ny; }
+    else if (cmd === 'Z') { add(Math.hypot(sx - x, sy - y)); x = sx; y = sy; }
+    else if (cmd === 'C') { const p = [x, y, num(), num(), num(), num(), num(), num()];
+      add(curve((t) => { const u = 1 - t; return [0, 1].map((o) => u * u * u * p[o] + 3 * u * u * t * p[2 + o] + 3 * u * t * t * p[4 + o] + t * t * t * p[6 + o]); })); x = p[6]; y = p[7]; }
+    else if (cmd === 'Q') { const p = [x, y, num(), num(), num(), num()];
+      add(curve((t) => { const u = 1 - t; return [0, 1].map((o) => u * u * p[o] + 2 * u * t * p[2 + o] + t * t * p[4 + o]); })); x = p[4]; y = p[5]; }
+    else if (cmd === 'A') { // 端点式 → 圆心式（SVG 附录 B.2.4），再取样
+      let rx = Math.abs(num()), ry = Math.abs(num()); const phi = (num() * Math.PI) / 180, fa = num(), fs = num(), nx = num(), ny = num();
+      const c = Math.cos(phi), s = Math.sin(phi), dx = (x - nx) / 2, dy = (y - ny) / 2, x1 = c * dx + s * dy, y1 = -s * dx + c * dy;
+      const lam = (x1 * x1) / (rx * rx) + (y1 * y1) / (ry * ry); if (lam > 1) { rx *= Math.sqrt(lam); ry *= Math.sqrt(lam); }
+      const q = Math.max(0, (rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1) / (rx * rx * y1 * y1 + ry * ry * x1 * x1));
+      const k = (fa === fs ? -1 : 1) * Math.sqrt(q), cx1 = (k * rx * y1) / ry, cy1 = (-k * ry * x1) / rx;
+      const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+      const t1 = ang(1, 0, (x1 - cx1) / rx, (y1 - cy1) / ry); let dt = ang((x1 - cx1) / rx, (y1 - cy1) / ry, (-x1 - cx1) / rx, (-y1 - cy1) / ry);
+      if (!fs && dt > 0) dt -= 2 * Math.PI; else if (fs && dt < 0) dt += 2 * Math.PI;
+      const cx = c * cx1 - s * cy1 + (x + nx) / 2, cy = s * cx1 + c * cy1 + (y + ny) / 2;
+      add(curve((t) => { const a = t1 + dt * t; return [cx + rx * Math.cos(a) * c - ry * Math.sin(a) * s, cy + rx * Math.cos(a) * s + ry * Math.sin(a) * c]; })); x = nx; y = ny; }
+    else throw new Error(`segLengths: 不认得 ${cmd}`);
+  }
+  return out;
+}
+/** 细线的 pathLength（1.8.0）：最长的那一段记作 1，别的段照比例。悬停的上墨用 dasharray「1 2」、dashoffset 1 → 0 重写，
+ *  而描边的虚线在每个子路径开头重新起算：以前整条记作 1，几段一起从各自的头上长、长到「这段占全长的比例」就停，段越多写得越快（文件五段约 0.1 秒就写完）。
+ *  现在最长的那段正好用满整段时长，各段同一个速度一起长；只有一段的还是 1。往下取两位，免得最长那段差一丝没写完。 */
+export function stLength(d) {
+  const L = segLengths(d); if (L.length < 2) return '1';
+  const r = L.reduce((a, b) => a + b, 0) / Math.max(...L);
+  return String(Math.floor((r - 0.004) * 100) / 100);
+}
+const st = (d, w = 2.2) => `<path class="st" pathLength="${stLength(d)}" d="${d}" stroke-width="${w}"/>`;
 const rect = (x, y, w, h, r = 0.6, cls = 'so') => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
 const ring = (cx, cy, R, r, cls = 'so', dx = 0, dy = 0) => `<path class="${cls}" fill-rule="evenodd" d="M${P(cx, cy - R)}A${R} ${R} 0 1 1 ${P(cx, cy + R)}A${R} ${R} 0 1 1 ${P(cx, cy - R)}ZM${P(cx + dx, cy + dy - r)}A${r} ${r} 0 1 0 ${P(cx + dx, cy + dy + r)}A${r} ${r} 0 1 0 ${P(cx + dx, cy + dy - r)}Z"/>`;
 
@@ -347,7 +394,8 @@ export const PLUGIN = {
   // 基础（计算、问你、交付卡、任务清单、派子代理）：一盘四块铅字，第四块是一颗珊瑚色的种子
   basic: `<g class="t">${rect(7.5, 7.5, 14.2, 14.2, 2)}${rect(26.3, 7.5, 14.2, 14.2, 2)}${rect(7.5, 26.3, 14.2, 14.2, 2)}${ball(33.4, 33.4, 6.4)}</g>`,
   // 知识库：一片带叶脉的大叶，叶柄一根细线，叶柄上一颗珊瑚色的芽
-  kb: `<g class="t">${st('M7 43C9.6 40.6 11.6 38.8 13.6 36.4', 2.4)}${leaf([13.2, 36.8], [40.6, 7.4], 8.2)}${ball(9.2, 32, 3.2)}</g>`,
+  // 1.8.0：悬停时茎先长到叶柄，叶脉（那道白缝）再从叶柄往叶尖拉开：缝上先盖一块同色的「塞子」（.vp，平时 opacity 0，单独打开看不见），动画里它往叶尖缩没
+  kb: `<g class="t">${st('M7 43C9.6 40.6 11.6 38.8 13.6 36.4', 2.4).replace('class="st"', 'class="st stem"')}<g class="lf" ${org([13.2, 36.8])}>${leaf([13.2, 36.8], [40.6, 7.4], 8.2)}${veinPlug([13.2, 36.8], [40.6, 7.4], 8.2)}</g>${ball(9.2, 32, 3.2)}</g>`,
   // 文献库：两本平放、错开的书（书口一道细缝），上面那本夹着一片珊瑚色的叶书签
   library: `<g class="t">${leaf([30.4, 22], [35.6, 7.6], 2.8, { rib: false, cls: 'co' })}<path class="so" fill-rule="evenodd" d="M11 21.4L39 21.4L39 30.2L11 30.2ZM34.6 24.8L36.8 24.8L36.8 26.8L34.6 26.8Z"/><path class="so" fill-rule="evenodd" d="M6.5 32L37.5 32L37.5 41L6.5 41ZM9 35.4L11.2 35.4L11.2 37.6L9 37.6Z"/>${st('M4.5 43.6L43.5 43.6')}</g>`,
   // 联网：实心的地球（经纬是细缝），一圈细线的轨道斜着绕过去，轨道上一颗珊瑚色的卫星
@@ -404,4 +452,42 @@ export const SKILL = {
   tube: `<g class="t">${rect(13.4, 5.4, 21.2, 4, 1.4)}${st('M16.6 9.4L16.6 33.4A7.4 7.4 0 0 0 31.4 33.4L31.4 9.4')}<path class="so" d="M16.6 24.6L31.4 24.6L31.4 33.4A7.4 7.4 0 0 1 16.6 33.4Z"/>${ball(25.6, 18.4, 2.8)}</g>`,
   // 旗：旗杆是细线，旗面实心、迎风一道波，杆头一颗珊瑚色
   flag: `<g class="t">${st('M11.6 10.4L11.6 43', 2.6)}<path class="so" d="M13 10.6C19.4 7.6 25.4 14 32 11C35 9.6 37.6 9 41.4 9.6L41.4 26.4C37.6 25.8 35 26.4 32 27.8C25.4 30.8 19.4 24.4 13 27.4Z"/>${ball(11.6, 7, 3)}</g>`,
+};
+
+// ---------- 草稿（1.8.0 起，draft，等站主挑）：重画的「调查」「联网」，各三个方向 ----------
+// 不进 marks/plugins/、不同步；build.mjs 写到 marks/drafts/，状态 draft。悬停的编排在 schemes/pith/marks/drafts/drafts.css（也是草稿）。
+/** 一段带圆头的实心弧带：圆心 c，内外半径 r0、r1，从 a0 度到 a1 度（顺时针）。 */
+const band = (c, r0, r1, a0, a1, cls = 'so') => {
+  const p = (r, a) => P(...pol(a, r, c)), k = (r1 - r0) / 2, big = a1 - a0 > 180 ? 1 : 0;
+  return `<path class="${cls}" d="M${p(r1, a0)}A${r1} ${r1} 0 ${big} 1 ${p(r1, a1)}A${k} ${k} 0 0 1 ${p(r0, a1)}A${r0} ${r0} 0 ${big} 0 ${p(r0, a0)}A${k} ${k} 0 0 1 ${p(r1, a0)}Z"/>`;
+};
+/** 一层起伏的地层：上沿绕 y 缓缓起伏（±1.4），厚 t；在 x = 31.6 留 5.2 的缺口给测深的线穿过，两边各是一块。 */
+const stratum = (y, t, cls, ph = 0) => {
+  const top = (x) => y + 1.4 * Math.sin(((x - 6) / 36) * Math.PI * 1.6 + ph), half = (x0, x1) => { const xs = Array.from({ length: 11 }, (_, i) => x0 + ((x1 - x0) * i) / 10);
+    return 'M' + xs.map((x) => P(x, top(x))).join('L') + 'L' + xs.slice().reverse().map((x) => P(x, top(x) + t)).join('L') + 'Z'; };
+  return `<path class="${cls}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="${half(6, 29)}${half(34.2, 42)}"/>`;
+};
+export const DRAFTS = {
+  research: {
+    // A「分头」：先问（珊瑚色的一颗），分三路细线出去，汇进右边一页实心的报告（页上三道字缝）。悬停：问先亮、三路依次写出去、报告最后压上纸
+    fan: { title: '分头', idea: '左边一颗珊瑚色的问，分三路细线出去，三路都落进右边一页实心的报告（页上三道字缝）', motion: '珊瑚色的问先跳一下，三路细线从它身上一前一后写出去（各 0.3 秒，隔 0.06 秒），报告页在线到时压上纸（0.6 秒）',
+      g: `<g class="t">${st('M12.6 24C19 24 20.6 13.2 29 13.2').replace('class="st"', 'class="st f1"')}${st('M12.6 24L29 24').replace('class="st"', 'class="st f2"')}${st('M12.6 24C19 24 20.6 34.8 29 34.8').replace('class="st"', 'class="st f3"')}<path class="so pg" fill-rule="evenodd" d="M29 8.6L39.6 8.6C40.9 8.6 42 9.7 42 11L42 37C42 38.3 40.9 39.4 39.6 39.4L29 39.4ZM32.2 16.4L38.8 16.4L38.8 18.4L32.2 18.4ZM32.2 23L38.8 23L38.8 25L32.2 25ZM32.2 29.6L36.4 29.6L36.4 31.6L32.2 31.6Z"/>${ball(9.2, 24, 3.8)}</g>` },
+    // B「测深」：三层实心的地层，一根细线从上面垂下去穿过地层的缺口，线头一颗珊瑚色的铅锤。悬停：线往下放、经过一层压一层，铅锤最后落定、弹一下
+    sound: { title: '测深', idea: '三层往下凹的实心地层（厚、薄、厚），中间留一道缺口；一根细线从上面垂下去，穿过三层，线头一颗珊瑚色的铅锤', motion: '细线从上往下放（0.34 秒），经过一层那一层压一下（隔 0.08 秒），铅锤最后落到底、往下一沉再弹回（0.6 秒）',
+      g: `<g class="t">${st('M31.6 5.4L31.6 37.2').replace('class="st"', 'class="st ln"')}${stratum(12, 5, 'so s1')}${stratum(21.6, 2.8, 'so s2', 0.5)}${stratum(28.6, 5, 'so s3', 1)}${ball(31.6, 40.6, 3.6)}</g>` },
+    // C「卷宗」：一本实心的报告（书脊一道缝），右边伸出三张索引签，最下面那张是珊瑚色。悬停：报告压一下，签一张张从书里抽出来，珊瑚色那张最后
+    dossier: { title: '卷宗', idea: '一本实心的报告，书脊一道细缝，右边伸出三张索引签（找到的东西），最下面那张是珊瑚色', motion: '报告压一下，三张签从书页里一张接一张往右抽出来（隔 0.08 秒），珊瑚色那张最后、多出一点再回来（0.56 秒）',
+      g: `<g class="t"><path class="so tb t1" d="M33 10.4L38.6 10.4C39.9 10.4 41 11.5 41 12.8L41 16.4C41 17.7 39.9 18.8 38.6 18.8L33 18.8Z"/><path class="so tb t2" d="M33 21.2L38.6 21.2C39.9 21.2 41 22.3 41 23.6L41 27.2C41 28.5 39.9 29.6 38.6 29.6L33 29.6Z"/><path class="co tb t3" d="M33 32L38.6 32C39.9 32 41 33.1 41 34.4L41 38C41 39.3 39.9 40.4 38.6 40.4L33 40.4Z"/><path class="so bk" fill-rule="evenodd" d="M9.4 5.6L32 5.6C33.3 5.6 34.4 6.7 34.4 8L34.4 40C34.4 41.3 33.3 42.4 32 42.4L9.4 42.4C8.1 42.4 7 41.3 7 40L7 8C7 6.7 8.1 5.6 9.4 5.6ZM12 9.4L13.9 9.4L13.9 38.6L12 38.6Z"/></g>` },
+  },
+  web: {
+    // A「一个球」：现在的地球拿掉轨道和卫星：实心的球、一道经线一道赤道的缝，右上一颗珊瑚色的点（连上了）。悬停：球被拨得转正，珊瑚点最后亮、漾开一圈
+    globe: { title: '一个球', idea: '实心的球，一道经线、一道赤道是细缝；右上一颗珊瑚色的点', motion: '球从斜着 14° 转正、带一点回弹（0.42 秒，像地球仪被拨了一下）；珊瑚点最后抵达，漾开一圈细线（0.6 秒）',
+      g: `<g class="t"><path class="so gb" fill-rule="evenodd" d="M22 9.6A15.4 15.4 0 1 1 22 40.4A15.4 15.4 0 1 1 22 9.6ZM6.9 23.9L37.1 23.9L37.1 26.1L6.9 26.1ZM20.9 9.9L23.1 9.9C27.4 14.6 27.4 35.4 23.1 40.1L20.9 40.1C16.6 35.4 16.6 14.6 20.9 9.9Z"/>${ball(39.2, 9.4, 3.6)}<circle class="rp" cx="39.2" cy="9.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0"/></g>` },
+    // B「接上」：两只实心的钩斜着相对，中间一颗珊瑚色把它们接上。悬停：两只钩往中间靠拢，珊瑚色最后落进缝里
+    link: { title: '接上', idea: '两只实心的半环斜着相对（链环拆开的两半），中间一颗珊瑚色把它们接上', motion: '两只半环从两边往中间靠拢 3 格（0.32 秒，回弹），珊瑚点最后落进中间、鼓一下（0.52 秒）',
+      g: `<g class="t"><g transform="rotate(-45 24 24)"><path class="so hl" d="M21.4 16.8L13 16.8A7.2 7.2 0 0 0 13 31.2L21.4 31.2L21.4 26.8L13 26.8A2.8 2.8 0 0 1 13 21.2L21.4 21.2Z"/><path class="so hr" d="M26.6 16.8L35 16.8A7.2 7.2 0 0 1 35 31.2L26.6 31.2L26.6 26.8L35 26.8A2.8 2.8 0 0 0 35 21.2L26.6 21.2Z"/></g>${ball(24, 24, 3.2)}</g>` },
+    // C「电波」：底下一颗珊瑚色的源，两道实心的弧往上散出去。悬停：源先跳一下，两道弧一圈接一圈往外漾出来
+    wave: { title: '电波', idea: '底下一颗珊瑚色的源，两道实心的弧往上散出去（一近一远）', motion: '珊瑚色的源先跳一下，近的弧、远的弧一圈接一圈从源上往外漾出来（各 0.34 秒，隔 0.1 秒，回弹）',
+      g: `<g class="t">${band([24, 38], 9.4, 14.2, -140, -40, 'so w1')}${band([24, 38], 19, 23.8, -140, -40, 'so w2')}${ball(24, 38, 4)}</g>` },
+  },
 };

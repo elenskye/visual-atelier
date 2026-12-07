@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, appIcon, leafMark } from './glyphs.mjs';
+import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, DRAFTS, appIcon, leafMark } from './glyphs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const MARKS = path.join(ROOT, 'schemes/pith/marks');
@@ -108,6 +108,10 @@ const PLUGINS = [['basic', '基础', '计算、问你、交付卡、任务清单
 for (const [id, t, what, g] of PLUGINS) add(`plugin-${id}`, `插件 · ${t}`, `plugins/${id}.svg`, svgFile(PLUGIN[id], `pith-plugin pith-plugin--${id}`), { approved: APPROVED_170, use: `设置 › 插件：自带的「${t}」（${what}）；20px 起用，悬停照上墨（.pith-ink）`, notes: g });
 const SYMBOLS = [['lens', '放大镜', '镜里一片细线的叶，柄尾一颗珊瑚色'], ['scale', '天平', '实心的立柱和秤盘，横梁是细线，支点珊瑚色'], ['pen', '笔', '斜放的铅笔，削开的木头是细线，橡皮珊瑚色'], ['chart', '图表', '实心的 L 形坐标轴，细线折线往上，到头一颗珊瑚色'], ['bookmark', '书签', '燕尾的缎带，上面一颗珊瑚色的孔'], ['bulb', '灯泡', '镂空的玻璃壳、两道螺口，细线的灯丝，顶上一颗珊瑚色'], ['talk', '对话', '实心的气泡压着细线的气泡，细线那个里一颗珊瑚色'], ['list', '清单', '三行，方块实心、字是细线，第一块珊瑚色（做完了）'], ['clock', '时钟', '实心的圈、四块刻度，细线的针，钟心珊瑚色'], ['map', '地图', '三折，两边实心、中间细线，中间一颗珊瑚色的图钉'], ['ruler', '尺', '斜放的尺，镂出长短相间的刻度，挂孔珊瑚色'], ['scissors', '剪刀', '两只环当把手，两片叶当刃，轴钉珊瑚色'], ['mail', '信封', '实心的信封，封口的 V 是细缝，火漆珊瑚色'], ['compass', '指南针', '实心的圈、细线的方位，菱形针指北的一半珊瑚色（原单子上的「地球」和联网、网页快照撞了，换成它）'], ['tube', '试管', '实心的管口和液体，管壁是细线，一颗珊瑚色的泡'], ['flag', '旗', '细线的旗杆，实心的旗面一道波，杆头珊瑚色']];
 for (const [id, t, g] of SYMBOLS) add(`symbol-${id}`, `通用 · ${t}`, `symbols/${id}.svg`, svgFile(SKILL[id], `pith-symbol pith-symbol--${id}`), { approved: APPROVED_170, use: `通用图标「${t}」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）`, notes: g });
+
+// 草稿（1.8.0 起）：重画的「调查」「联网」各三个方向，等站主挑；draft，不同步（sync.json 不列），悬停的编排在 schemes/pith/drafts/plugin-drafts.css
+const DRAFT_NAME = { research: '调查', web: '联网' };
+for (const [plugin, dirs] of Object.entries(DRAFTS)) for (const [key, d] of Object.entries(dirs)) add(`draft-plugin-${plugin}-${key}`, `草稿 · 插件 · ${DRAFT_NAME[plugin]} · ${d.title}`, `drafts/plugin-${plugin}-${key}.svg`, svgFile(d.g, `pith-plugin pith-plugin--${plugin}-${key}`), { status: 'draft', approved: undefined, use: `候选：重画「${DRAFT_NAME[plugin]}」插件的图标（marks/plugins/${plugin}.svg），站主挑了再定稿。悬停：${d.motion}`, notes: d.idea });
 
 const manifest = { scheme: 'pith', $note: 'Pith 的资产，全部由 node tooling/pith/build.mjs 从 tooling/pith/glyphs.mjs 生成，别手改（改几何改 glyphs.mjs 再跑）。SVG 单独打开靠属性上色，内联时保留 .t .so .st .co 类名给动效用。status 见 docs/workflow.md；approved 的不改几何，要改开新的。', assets: assets.map((a) => JSON.parse(JSON.stringify(a))) };
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');

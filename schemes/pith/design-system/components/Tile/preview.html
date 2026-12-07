@@ -1,0 +1,28 @@
+<!-- @dsCard group="设置" height=360 width=960 subtitle="卡片墙（待批）：插件、关着的、带来源的技能、悬停那张、新建；小卡" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tile</title>
+<style>
+  html, body { margin: 0; }
+  .demo { display: flex; flex-direction: column; gap: 20px; padding: 24px 32px; width: 900px; }
+  .pith-tile { animation: none; }
+</style>
+</head>
+<body class="pith">
+<div class="demo">
+  <div class="pith-tiles">
+    <button class="pith-tile pith-lift pith-ink"><!-- @include marks/plugins/kb.svg --><b>知识库</b><code>/kb</code></button>
+    <button class="pith-tile pith-lift pith-ink is-hover"><!-- @include marks/plugins/pdf.svg --><b>PDF</b><code>/pdf</code></button>
+    <button class="pith-tile pith-lift pith-ink is-off"><!-- @include marks/plugins/excel.svg --><b>表格</b><code>/excel</code></button>
+    <button class="pith-tile pith-lift pith-ink"><span class="pith-tile-src">调查</span><!-- @include marks/symbols/list.svg --><b class="is-code">plan-review</b><code>/plan-review</code></button>
+    <button class="pith-tile is-new pith-ink">＋</button>
+  </div>
+  <div class="pith-chips">
+    <button class="pith-chip pith-ink"><!-- @include marks/symbols/lens.svg -->找出处</button>
+    <button class="pith-chip pith-ink"><!-- @include marks/plugins/library.svg -->文献库</button>
+  </div>
+</div>
+</body>
+</html>
