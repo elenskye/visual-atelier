@@ -4,7 +4,7 @@ Pomelo 视觉探索的简报：需求、问卷答案、每轮做什么和结果�
 
 2026-11-05 站主删了旧的三块 Pomelo 画布，只新建了 Pomelo Explore。下面写到的旧页（Phase 1 两轮、Phase 2 前三轮）都不在新画布上，生成器留在 `canvases/pomelo-explore/archive/`，旧页的导出在站主本机。
 
-- 探索画布 Pomelo Explore：https://claude.ai/artifact/CwBUdwLqGsRxZz5hKiX143 。私有，样稿都放这里，每个 Phase 一页。
+- 探索画布 Pomelo Explore：源在 `canvases/pomelo-explore/`，样稿都放这里，每个 Phase 一页。云端那块不跟着更新，站主要才发（`docs/cloud.md`）。
 - Pomelo Design System：还没有。Phase 5 从仓库生成并新建，探索时不挂载。
 - 问卷：第 1 轮的答案记在下面，画布已删，不再重建。
 

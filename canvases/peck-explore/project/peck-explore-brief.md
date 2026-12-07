@@ -4,7 +4,7 @@ Peck 视觉探索的简报：需求、站主的话、分几步、每轮做什么
 
 - 画布：Peck Explore（这块画布，现用账号）。**整个探索只在云端画布上做**（站主 2026-11-09 定）：样稿、生成器（`project/src/`）、这份简报都在这里；成型、并且有了 Peck 的 Design System 以后，再一起导入 visual-atelier。
 - 第一版（2026-11-08，「初版（对照）」页）站主退回：效果一般，像 VSCode。
-- **已导入 visual-atelier（2026-11-10，收尾）**：画布的本地源在 `canvases/peck-explore/`（生成器、全部画板、附件 `blobs/`），方案在 `schemes/peck/`（0.1.0 approved）。以后改动先改本地、再发回这块画布。
+- **已导入 visual-atelier（2026-11-10，收尾）**：画布的本地源在 `canvases/peck-explore/`（生成器、全部画板、附件 `blobs/`），方案在 `schemes/peck/`（0.1.0 approved）。以后改动只改本地；云端那块不跟着更新，站主要才发（`docs/cloud.md`）。
 
 ## 不再询问
 
@@ -24,7 +24,7 @@ Peck 视觉探索的简报：需求、站主的话、分几步、每轮做什么
 - 第 2 步第四轮定了（2026-11-10），第 2 步收尾：发任务时终端还在跑的命令接着跑、STOP 一直能点，它改的项目文件算进这次改动；ONE SHOT 默认谁来答跟顶栏的模式，换了就记住；PLAN 档的任务也锁终端。权限三档、右栏四个模块、ONE SHOT、终端锁、API 模式「谁来干」两种已写进 Peck 的 `docs/design.md` 和 `docs/roadmap.md`。
 - 第 3 步第一轮定了（2026-11-10），第 3 步收尾：深色为过 APCA 亮一档认了；键盘焦点画成控件里面一圈青点线认了；App 图标的底板保留第 1 步的比例（占画面 7/8，鸟占底板 2/3），不照 Apple 的格子。
 - 小尺寸 App 图标（2026-11-10，第 4 步做的时候）：第一版借菜单栏的 16 格鸟，站主说脸太臃肿；重画成照 J2 缩的 28 格鸟（128、64、32）和 14 格鸟（16），喙张开、脖子细。底板 7/8 时每个尺寸一格都是整像素。
-- Design System 叫「Peck」，在现用账号的云端（https://claude.ai/artifact/KpUihg5AHn6cw1ggNTx6s1）；第一主题深色；组件都是 HTML + `pk-` 类名，没有 JS 组件；源在 `project/scheme/design-system/`，生成器 `src/s4/`。
+- Design System 叫「Peck」（云端那份是 2026-11-10 发的，不跟着更新）；第一主题深色；组件都是 HTML + `pk-` 类名，没有 JS 组件；源在 `project/scheme/design-system/`，生成器 `src/s4/`。
 - 收尾定了（2026-11-10）：Design System 认了；菜单栏模板图换成 14 格的鸟（和 16 像素 App 图标同一只，一格 1pt）；方案 0.1.0 和全部资产改 approved，A3 收进方案的 `marks/raster/`。
 
 ## 站主的话
