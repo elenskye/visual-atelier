@@ -187,6 +187,22 @@
       "sha256": "05c3c7f71418df7a4d1579b335ea846c5c8fe3cbae606bc0eab3957f158201f8"
     },
     {
+      "id": "icon-inbox",
+      "title": "图标 · 暂存箱",
+      "file": "icons/inbox.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "输入框上的暂存箱（1.7.0）：一只浅盘，盘心凹下去，一颗珊瑚色的种子正落进来",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "bdfaedbb596532384b5c6b8470585d739d882d03e608b14b17f7e13ac9b162f9"
+    },
+    {
       "id": "type-full",
       "title": "记录 · 全文",
       "file": "types/full.svg",
@@ -940,6 +956,448 @@
         "rules": "schemes/pith/DESIGN.md §4"
       },
       "sha256": "f56fea667e56b93d35b007d40aef7567231a0d04069a6c3456f6ce36ed16ea64"
+    },
+    {
+      "id": "plugin-basic",
+      "title": "插件 · 基础",
+      "file": "plugins/basic.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「基础」（计算、问你、交付卡、任务清单、派子代理）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "一盘四块铅字，第四块是一颗珊瑚色的种子",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "d6422d57fce1d3a1ea4a030c8b5ce148b767b2660f1da2d1d1a30d245badcb85"
+    },
+    {
+      "id": "plugin-kb",
+      "title": "插件 · 知识库",
+      "file": "plugins/kb.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「知识库」（知识库）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "一片带叶脉的大叶，叶柄上一颗珊瑚色的芽",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "89d1697a15f7427010960d97e2dc33ba086f74ff93902fb0657c626da5d51a0e"
+    },
+    {
+      "id": "plugin-library",
+      "title": "插件 · 文献库",
+      "file": "plugins/library.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「文献库」（文献库）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "两本平放、错开的书，上面那本夹着一片珊瑚色的叶书签",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "3ed9690481dbbc15464c50d358433539e98d73fa561c3ae2f35f3136bfffa3aa"
+    },
+    {
+      "id": "plugin-web",
+      "title": "插件 · 联网",
+      "file": "plugins/web.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「联网」（搜索、抓网页）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的地球（经纬是细缝），一圈斜的细线轨道，轨道上一颗珊瑚色的卫星",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "84494fcbfead3dac36cf31c6eacdc468f9fe9bbbef49d115a0654fbf20ec2b60"
+    },
+    {
+      "id": "plugin-project",
+      "title": "插件 · 项目",
+      "file": "plugins/project.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「项目」（读写文件、跑命令、交接）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的文件夹，镂出一个 >，后面一道珊瑚色的光标",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "704d8693b05cd079f346f8148ab21d97ee1ac2ced744edc9e98c64d75c8e5e4f"
+    },
+    {
+      "id": "plugin-pdf",
+      "title": "插件 · PDF",
+      "file": "plugins/pdf.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「PDF」（PDF）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "叠着的两页，后面那页是细线，前面那页三行字是细缝，页脚一颗珊瑚色的页码",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "e9f3e0240270c669683b485198cfe8e2bd503c1d16437a7d210958bf0a7be625"
+    },
+    {
+      "id": "plugin-files",
+      "title": "插件 · 文件",
+      "file": "plugins/files.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「文件」（txt、Markdown、EPUB、字幕）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "一卷书轴：上下两根实心的轴，纸和字是细线，轴头一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "321d26c0d56dddc86cbda07851a9edd7e43fc24dc62fe695fef3da33dcfbf733"
+    },
+    {
+      "id": "plugin-word",
+      "title": "插件 · Word",
+      "file": "plugins/word.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「Word」（Word）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "铅字的 W，往下的两笔粗、往上的两笔细，后面一颗珊瑚色的句点",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "d160f64bafd395210860e6d0d07efc716014957b28578c8983b4044c36181334"
+    },
+    {
+      "id": "plugin-excel",
+      "title": "插件 · 表格",
+      "file": "plugins/excel.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「表格」（Excel、CSV）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "粗框、实心的表头，格线是细线，选中的一格是珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "72e709ec979ddd1ef59b1b59e6e0675c69341de34ebb796da3ca3fa7ff88f5eb"
+    },
+    {
+      "id": "plugin-research",
+      "title": "插件 · 调查",
+      "file": "plugins/research.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「调查」（深度调研）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "地面一道土，上面一对小叶，下面一根直根扎到底，根尖一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "747a42872ec959f6fa12601fe6027f104d835082e1451760f82505d30e8c1d35"
+    },
+    {
+      "id": "symbol-lens",
+      "title": "通用 · 放大镜",
+      "file": "symbols/lens.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「放大镜」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "镜里一片细线的叶，柄尾一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "023e5b5f4536a0745870d264f167d6dac116d373a393ce7ce54c056ef285ebeb"
+    },
+    {
+      "id": "symbol-scale",
+      "title": "通用 · 天平",
+      "file": "symbols/scale.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「天平」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的立柱和秤盘，横梁是细线，支点珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "d42d5d5af4ebeae8a5f02b2f3a07868d3ad63805e3f484af6f90aca3f807bc23"
+    },
+    {
+      "id": "symbol-pen",
+      "title": "通用 · 笔",
+      "file": "symbols/pen.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「笔」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "斜放的铅笔，削开的木头是细线，橡皮珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "61aa6258872fb40b57daf08281ca01d54b8ffffa8363e80f88c1ffa51f1e6a01"
+    },
+    {
+      "id": "symbol-chart",
+      "title": "通用 · 图表",
+      "file": "symbols/chart.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「图表」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的 L 形坐标轴，细线折线往上，到头一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "da7eead0768c946788a95809070592efda380d8dcd54336fecf4e70940fdb81f"
+    },
+    {
+      "id": "symbol-bookmark",
+      "title": "通用 · 书签",
+      "file": "symbols/bookmark.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「书签」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "燕尾的缎带，上面一颗珊瑚色的孔",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "b4ed5733ea20bcb10498b024297a909c8738273e06f1989f665af2e3fec54920"
+    },
+    {
+      "id": "symbol-bulb",
+      "title": "通用 · 灯泡",
+      "file": "symbols/bulb.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「灯泡」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "镂空的玻璃壳、两道螺口，细线的灯丝，顶上一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "776352ca2845f99cd7e47bd49933e4f621b00a45e39c027ef8d047bbd6af5c88"
+    },
+    {
+      "id": "symbol-talk",
+      "title": "通用 · 对话",
+      "file": "symbols/talk.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「对话」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的气泡压着细线的气泡，细线那个里一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "ef7be1bed1aba2a48a835c6c268ee58551633dfe8dada0543bb43e105ed35825"
+    },
+    {
+      "id": "symbol-list",
+      "title": "通用 · 清单",
+      "file": "symbols/list.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「清单」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "三行，方块实心、字是细线，第一块珊瑚色（做完了）",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "09a1a9ffca1e7c1ae62295f642eaa560dab137b3ca4f37bb5a445b2d73c3e218"
+    },
+    {
+      "id": "symbol-clock",
+      "title": "通用 · 时钟",
+      "file": "symbols/clock.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「时钟」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的圈、四块刻度，细线的针，钟心珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "e8b579f55bdb6a23c8bfac117f12befde2d03f96660fc58cb467b6d3c1b67ecd"
+    },
+    {
+      "id": "symbol-map",
+      "title": "通用 · 地图",
+      "file": "symbols/map.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「地图」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "三折，两边实心、中间细线，中间一颗珊瑚色的图钉",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "4540362e3ffec2312df5b3d63d5952a81d31539ea0fdf05aedf0d4f1206a5338"
+    },
+    {
+      "id": "symbol-ruler",
+      "title": "通用 · 尺",
+      "file": "symbols/ruler.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「尺」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "斜放的尺，镂出长短相间的刻度，挂孔珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "c20c4e1d1ca5ad5609efd6c3c9b61868f182073f9f9e1656d142e9b2ec6a44a9"
+    },
+    {
+      "id": "symbol-scissors",
+      "title": "通用 · 剪刀",
+      "file": "symbols/scissors.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「剪刀」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "两只环当把手，两片叶当刃，轴钉珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "aaa2438700443b96943b6db3fb3b6516b3bb9eb31038f3f96aee824eaa850954"
+    },
+    {
+      "id": "symbol-mail",
+      "title": "通用 · 信封",
+      "file": "symbols/mail.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「信封」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的信封，封口的 V 是细缝，火漆珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "139e09d0a594d37611eecc739a496e67648263513ed860214feed6fcc5ad14fe"
+    },
+    {
+      "id": "symbol-compass",
+      "title": "通用 · 指南针",
+      "file": "symbols/compass.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「指南针」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的圈、细线的方位，菱形针指北的一半珊瑚色（原单子上的「地球」和联网、网页快照撞了，换成它）",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "008ede41c4143bebd3580ca0b5ed3782a52e1e0403b5a8d35061de485af86a1b"
+    },
+    {
+      "id": "symbol-tube",
+      "title": "通用 · 试管",
+      "file": "symbols/tube.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「试管」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "实心的管口和液体，管壁是细线，一颗珊瑚色的泡",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "eaeafde211e1ff169580f8fc040037c94c83094ba01741289223dd72c4c53250"
+    },
+    {
+      "id": "symbol-flag",
+      "title": "通用 · 旗",
+      "file": "symbols/flag.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批",
+      "colorMode": "currentColor",
+      "use": "通用图标「旗」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "细线的旗杆，实心的旗面一道波，杆头珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "1b836c2fcd40af6cbba2a235cfdae039e16c1a9144db10fa246097829ca95014"
     }
   ]
 }

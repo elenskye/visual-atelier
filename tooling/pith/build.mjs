@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, appIcon, leafMark } from './glyphs.mjs';
+import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, appIcon, leafMark } from './glyphs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const MARKS = path.join(ROOT, 'schemes/pith/marks');
@@ -65,7 +65,7 @@ const approved = '站主 2026-11-24 验收 Pith Explore EX11（「验收完毕�
 const src = { generator: 'tooling/pith/build.mjs', geometry: 'tooling/pith/glyphs.mjs', rules: 'schemes/pith/DESIGN.md §4' };
 const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab 作品'], ['answer', '存下的回答'], ['image', '图片']];
 const STAGES = [['seed', '发芽'], ['sprout', '生长'], ['evergreen', '常青']];
-const ICONS = [['kb', '知识库', '叶序：一根茎上三片互生的叶，顶上一颗珊瑚色的芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，环心是珊瑚色的髓'], ['new', '新对话', '一颗芽从横线上长起来'], ['search', '搜索 ⌘K', '放大镜，镜里一颗种子'], ['send', '发送', '一根细线推着实心的箭头']];
+const ICONS = [['kb', '知识库', '叶序：一根茎上三片互生的叶，顶上一颗珊瑚色的芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，环心是珊瑚色的髓'], ['new', '新对话', '一颗芽从横线上长起来'], ['search', '搜索 ⌘K', '放大镜，镜里一颗种子'], ['send', '发送', '一根细线推着实心的箭头'], ['inbox', '暂存箱', '输入框上的暂存箱（1.7.0）：一只浅盘，盘心凹下去，一颗珊瑚色的种子正落进来']];
 
 const assets = [];
 const files = new Map();
@@ -99,6 +99,15 @@ for (const a of AVATARS) add(`avatar-${a.id}`, `头像 · ${a.title}`, `avatars/
   use: `${AVATAR_USE[a.id] ?? '自建的角色挑的头像'}；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）`,
   notes: `植物印章（1.6.2 一笔画）：${a.plant}`,
 });
+
+// 插件和通用图标（1.7.0，Pith 设置 › 插件）：站主 2026-12-07 说了画完直接同步，不用等他批
+const APPROVED_170 = '站主 2026-12-07 说了字号阶和这批图标画完直接同步，不用等他批';
+const ICON_170 = { inbox: { approved: APPROVED_170 } };
+for (const a of assets) if (a.id === 'icon-inbox') Object.assign(a, ICON_170.inbox);
+const PLUGINS = [['basic', '基础', '计算、问你、交付卡、任务清单、派子代理', '一盘四块铅字，第四块是一颗珊瑚色的种子'], ['kb', '知识库', '知识库', '一片带叶脉的大叶，叶柄上一颗珊瑚色的芽'], ['library', '文献库', '文献库', '两本平放、错开的书，上面那本夹着一片珊瑚色的叶书签'], ['web', '联网', '搜索、抓网页', '实心的地球（经纬是细缝），一圈斜的细线轨道，轨道上一颗珊瑚色的卫星'], ['project', '项目', '读写文件、跑命令、交接', '实心的文件夹，镂出一个 >，后面一道珊瑚色的光标'], ['pdf', 'PDF', 'PDF', '叠着的两页，后面那页是细线，前面那页三行字是细缝，页脚一颗珊瑚色的页码'], ['files', '文件', 'txt、Markdown、EPUB、字幕', '一卷书轴：上下两根实心的轴，纸和字是细线，轴头一颗珊瑚色'], ['word', 'Word', 'Word', '铅字的 W，往下的两笔粗、往上的两笔细，后面一颗珊瑚色的句点'], ['excel', '表格', 'Excel、CSV', '粗框、实心的表头，格线是细线，选中的一格是珊瑚色'], ['research', '调查', '深度调研', '地面一道土，上面一对小叶，下面一根直根扎到底，根尖一颗珊瑚色']];
+for (const [id, t, what, g] of PLUGINS) add(`plugin-${id}`, `插件 · ${t}`, `plugins/${id}.svg`, svgFile(PLUGIN[id], `pith-plugin pith-plugin--${id}`), { approved: APPROVED_170, use: `设置 › 插件：自带的「${t}」（${what}）；20px 起用，悬停照上墨（.pith-ink）`, notes: g });
+const SYMBOLS = [['lens', '放大镜', '镜里一片细线的叶，柄尾一颗珊瑚色'], ['scale', '天平', '实心的立柱和秤盘，横梁是细线，支点珊瑚色'], ['pen', '笔', '斜放的铅笔，削开的木头是细线，橡皮珊瑚色'], ['chart', '图表', '实心的 L 形坐标轴，细线折线往上，到头一颗珊瑚色'], ['bookmark', '书签', '燕尾的缎带，上面一颗珊瑚色的孔'], ['bulb', '灯泡', '镂空的玻璃壳、两道螺口，细线的灯丝，顶上一颗珊瑚色'], ['talk', '对话', '实心的气泡压着细线的气泡，细线那个里一颗珊瑚色'], ['list', '清单', '三行，方块实心、字是细线，第一块珊瑚色（做完了）'], ['clock', '时钟', '实心的圈、四块刻度，细线的针，钟心珊瑚色'], ['map', '地图', '三折，两边实心、中间细线，中间一颗珊瑚色的图钉'], ['ruler', '尺', '斜放的尺，镂出长短相间的刻度，挂孔珊瑚色'], ['scissors', '剪刀', '两只环当把手，两片叶当刃，轴钉珊瑚色'], ['mail', '信封', '实心的信封，封口的 V 是细缝，火漆珊瑚色'], ['compass', '指南针', '实心的圈、细线的方位，菱形针指北的一半珊瑚色（原单子上的「地球」和联网、网页快照撞了，换成它）'], ['tube', '试管', '实心的管口和液体，管壁是细线，一颗珊瑚色的泡'], ['flag', '旗', '细线的旗杆，实心的旗面一道波，杆头珊瑚色']];
+for (const [id, t, g] of SYMBOLS) add(`symbol-${id}`, `通用 · ${t}`, `symbols/${id}.svg`, svgFile(SKILL[id], `pith-symbol pith-symbol--${id}`), { approved: APPROVED_170, use: `通用图标「${t}」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）`, notes: g });
 
 const manifest = { scheme: 'pith', $note: 'Pith 的资产，全部由 node tooling/pith/build.mjs 从 tooling/pith/glyphs.mjs 生成，别手改（改几何改 glyphs.mjs 再跑）。SVG 单独打开靠属性上色，内联时保留 .t .so .st .co 类名给动效用。status 见 docs/workflow.md；approved 的不改几何，要改开新的。', assets: assets.map((a) => JSON.parse(JSON.stringify(a))) };
 files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');

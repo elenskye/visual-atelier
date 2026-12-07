@@ -58,6 +58,10 @@
           "src": "marks/icons/send.svg"
         },
         {
+          "to": "marks/icons/inbox.svg",
+          "src": "marks/icons/inbox.svg"
+        },
+        {
           "to": "marks/types/full.svg",
           "src": "marks/types/full.svg"
         },
@@ -240,6 +244,110 @@
         {
           "to": "marks/avatars/sunflower.svg",
           "src": "marks/avatars/sunflower.svg"
+        },
+        {
+          "to": "marks/plugins/basic.svg",
+          "src": "marks/plugins/basic.svg"
+        },
+        {
+          "to": "marks/plugins/kb.svg",
+          "src": "marks/plugins/kb.svg"
+        },
+        {
+          "to": "marks/plugins/library.svg",
+          "src": "marks/plugins/library.svg"
+        },
+        {
+          "to": "marks/plugins/web.svg",
+          "src": "marks/plugins/web.svg"
+        },
+        {
+          "to": "marks/plugins/project.svg",
+          "src": "marks/plugins/project.svg"
+        },
+        {
+          "to": "marks/plugins/pdf.svg",
+          "src": "marks/plugins/pdf.svg"
+        },
+        {
+          "to": "marks/plugins/files.svg",
+          "src": "marks/plugins/files.svg"
+        },
+        {
+          "to": "marks/plugins/word.svg",
+          "src": "marks/plugins/word.svg"
+        },
+        {
+          "to": "marks/plugins/excel.svg",
+          "src": "marks/plugins/excel.svg"
+        },
+        {
+          "to": "marks/plugins/research.svg",
+          "src": "marks/plugins/research.svg"
+        },
+        {
+          "to": "marks/symbols/lens.svg",
+          "src": "marks/symbols/lens.svg"
+        },
+        {
+          "to": "marks/symbols/scale.svg",
+          "src": "marks/symbols/scale.svg"
+        },
+        {
+          "to": "marks/symbols/pen.svg",
+          "src": "marks/symbols/pen.svg"
+        },
+        {
+          "to": "marks/symbols/chart.svg",
+          "src": "marks/symbols/chart.svg"
+        },
+        {
+          "to": "marks/symbols/bookmark.svg",
+          "src": "marks/symbols/bookmark.svg"
+        },
+        {
+          "to": "marks/symbols/bulb.svg",
+          "src": "marks/symbols/bulb.svg"
+        },
+        {
+          "to": "marks/symbols/talk.svg",
+          "src": "marks/symbols/talk.svg"
+        },
+        {
+          "to": "marks/symbols/list.svg",
+          "src": "marks/symbols/list.svg"
+        },
+        {
+          "to": "marks/symbols/clock.svg",
+          "src": "marks/symbols/clock.svg"
+        },
+        {
+          "to": "marks/symbols/map.svg",
+          "src": "marks/symbols/map.svg"
+        },
+        {
+          "to": "marks/symbols/ruler.svg",
+          "src": "marks/symbols/ruler.svg"
+        },
+        {
+          "to": "marks/symbols/scissors.svg",
+          "src": "marks/symbols/scissors.svg"
+        },
+        {
+          "to": "marks/symbols/mail.svg",
+          "src": "marks/symbols/mail.svg"
+        },
+        {
+          "to": "marks/symbols/compass.svg",
+          "src": "marks/symbols/compass.svg"
+        },
+        {
+          "to": "marks/symbols/tube.svg",
+          "src": "marks/symbols/tube.svg"
+        },
+        {
+          "to": "marks/symbols/flag.svg",
+          "src": "marks/symbols/flag.svg"
         },
         {
           "to": "marks/garden/leaf.svg",

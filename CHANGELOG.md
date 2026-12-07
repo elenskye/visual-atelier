@@ -2,6 +2,13 @@
 
 只记做完且验证过的结果，不写待办。这里只留最近一轮和摘要表；逐条记录在 `history/changelog-2026-11.md`（2026-11-02～11-26），VL1 每一步在 `schemes/vermilion/history/vl1-changelog.md`。
 
+## 2026-12-07 · Pith 1.7.0：字号阶补两档、插件和通用图标（Pith 的会话；非本体，仓库还是 1.0.5）
+
+- **字号阶补两档**（`tokens/scale.json`）：`item` 15（行高 `leading-item` 1.6）、`head` 19（`leading-head` 1.3）。Pith 的 `src/` 里写死的字号（约 200 处）大多落在 13.5–17、17–24 之间，补这两档、其余并进最近的一档（对照写在 `DESIGN.md` 第 3 节）。Design System 的字样 `t-card` 18 → 19、`t-quote` 14.5 → 15，加 `t-head`、`t-item`。
+- **图标 27 枚**（Pith 2.0.0 设置 › 插件）：`plugins/` 自带插件十个、`symbols/` 通用图标十六个（原单子上的「地球」和联网、网页快照撞了，换成指南针）、`icons/inbox` 暂存箱。照现有笔法：48 格、实心一粗一细、一处珊瑚；没有新动效，悬停走 `hover` 的上墨。几何在 `tooling/pith/glyphs.mjs`（`PLUGIN`、`SKILL`、`ICON.inbox`），记成 approved（站主 12-07 说了直接同步）。
+- **跟着改**：`DESIGN.md` 第 3、6 节、`marks/README.md`；Design System 加 Plugins、Symbols 两组、Interface 加 inbox、Icons 预览加两行、`tokens.config.json` 加四条用途；`sync.json` 加 27 行。云端没发（默认只在本地）。
+- **验证**：`node tooling/pith/build.mjs --check` 一致（83 个资产）；`npm run qa -- --scheme pith` 308 项全过；`npm run build:ds -- --scheme pith`；`VA_BROWSER_CHANNEL=chrome npm run check:ds -- --scheme pith` 20 个预览明暗都没问题；`npm run build:motion -- --scheme pith`。27 枚在 48、20、88px、纸与海明暗下截图看过（联网的轨道、调查、指南针改过一轮），和界面、记录的图标并排看过。tag `pith-v1.7.0`，同步进 Pith（站主说了）。
+
 ## 2026-12-06 · Pomelo 1.0.4：四个界面小图标的小点看得见了（Pomelo 的会话；非本体，仓库还是 1.0.5）
 
 - **第 5 批界面小图标**（`schemes/pomelo/marks/icons.mjs`，一共 186 个）：磁盘、日历、是什么、问我四个批过的图标，小点半径 0.9，`handFill` 只剩两个取样点、没有面积，在 Pomelo 里一直看不见。按「批过的不改几何，要改开新名字」画了新版本 `hard-drive-v2`、`calendar-days-v2`、`circle-question-mark-v2`、`message-circle-question-v2`：线和圆照旧（新的 `seed` 字段让种子照旧名字算，线逐字节一样），磁盘的两盏灯和日历的五个点放到 1.1，两个问号的点放到 1.35、往下挪 0.3 / 0.5 给弯留空。旧的四个留着不改，清单的说明里记了被谁取代。站主 2026-12-06 说不用等批，`manifest.json` 直接记成 approved。

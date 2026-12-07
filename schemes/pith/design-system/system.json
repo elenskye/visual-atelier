@@ -52,6 +52,10 @@
         {
           "id": "icon-send",
           "name": "pith-icon-send.svg"
+        },
+        {
+          "id": "icon-inbox",
+          "name": "pith-icon-inbox.svg"
         }
       ]
     },
@@ -260,6 +264,122 @@
         {
           "id": "avatar-sunflower",
           "name": "pith-avatar-sunflower.svg"
+        }
+      ]
+    },
+    {
+      "name": "Plugins",
+      "tile": "s",
+      "assets": [
+        {
+          "id": "plugin-basic",
+          "name": "pith-plugin-basic.svg"
+        },
+        {
+          "id": "plugin-kb",
+          "name": "pith-plugin-kb.svg"
+        },
+        {
+          "id": "plugin-library",
+          "name": "pith-plugin-library.svg"
+        },
+        {
+          "id": "plugin-web",
+          "name": "pith-plugin-web.svg"
+        },
+        {
+          "id": "plugin-project",
+          "name": "pith-plugin-project.svg"
+        },
+        {
+          "id": "plugin-pdf",
+          "name": "pith-plugin-pdf.svg"
+        },
+        {
+          "id": "plugin-files",
+          "name": "pith-plugin-files.svg"
+        },
+        {
+          "id": "plugin-word",
+          "name": "pith-plugin-word.svg"
+        },
+        {
+          "id": "plugin-excel",
+          "name": "pith-plugin-excel.svg"
+        },
+        {
+          "id": "plugin-research",
+          "name": "pith-plugin-research.svg"
+        }
+      ]
+    },
+    {
+      "name": "Symbols",
+      "tile": "s",
+      "assets": [
+        {
+          "id": "symbol-lens",
+          "name": "pith-symbol-lens.svg"
+        },
+        {
+          "id": "symbol-scale",
+          "name": "pith-symbol-scale.svg"
+        },
+        {
+          "id": "symbol-pen",
+          "name": "pith-symbol-pen.svg"
+        },
+        {
+          "id": "symbol-chart",
+          "name": "pith-symbol-chart.svg"
+        },
+        {
+          "id": "symbol-bookmark",
+          "name": "pith-symbol-bookmark.svg"
+        },
+        {
+          "id": "symbol-bulb",
+          "name": "pith-symbol-bulb.svg"
+        },
+        {
+          "id": "symbol-talk",
+          "name": "pith-symbol-talk.svg"
+        },
+        {
+          "id": "symbol-list",
+          "name": "pith-symbol-list.svg"
+        },
+        {
+          "id": "symbol-clock",
+          "name": "pith-symbol-clock.svg"
+        },
+        {
+          "id": "symbol-map",
+          "name": "pith-symbol-map.svg"
+        },
+        {
+          "id": "symbol-ruler",
+          "name": "pith-symbol-ruler.svg"
+        },
+        {
+          "id": "symbol-scissors",
+          "name": "pith-symbol-scissors.svg"
+        },
+        {
+          "id": "symbol-mail",
+          "name": "pith-symbol-mail.svg"
+        },
+        {
+          "id": "symbol-compass",
+          "name": "pith-symbol-compass.svg"
+        },
+        {
+          "id": "symbol-tube",
+          "name": "pith-symbol-tube.svg"
+        },
+        {
+          "id": "symbol-flag",
+          "name": "pith-symbol-flag.svg"
         }
       ]
     }
