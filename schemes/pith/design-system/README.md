@@ -17,11 +17,12 @@ Pith 的 Design System：站主的 macOS 研究工作台。花园笔记（奶油
 
 ## 组件
 
-- 框架：`TopBar`（Logo + 三个图标，不写字）、`Branch`（对话历史、设置的枝桠导航，没有底色）。
+- 框架：`TopBar`（Logo、脉、思维导图、文献库、设置，珊瑚点标当前页）、`Branch`（对话历史、设置的枝桠导航，没有底色）。
 - 对话：`Composer`（输入框、/ @ #、发送、「在想」）、`Status`（状态行和 Agent 图标）、`Answer`（回答、编号、页边注）、`DeliveryCard`（交付卡和「存进……」）。
-- 知识库、文献库：`KnowledgeCard`、`LibraryRow`、`Strip`（集合一栏、生长阶段）、`Tag`、`TagTree`。设置：`Appearance`（两块色板）。
+- 文献库：`LibraryRow`、`Strip`（集合一栏、生长阶段）、`Tag`、`TagTree`。设置：`Appearance`（两块色板）。`KnowledgeCard` 暂不用（3.2.0 起 Pith 不用）。
 - 控件：`Buttons`（按钮少，链接多）、`Select`（下拉框和弹出的列表，也是右键菜单）、`Pick`（两层选框：先一家、再模型；1.4.0 待批）、`Check`（勾选框、单选框）、`Field`（输入框、搜索、就地改的字）、`Dialog`（弹窗、提示条）。图形：`Icons`。
+- 脉和导图：`Range`（滑杆）、`Seg`（分段切换）、`Panel`（筛选、分组、显示、力）。
 
 ## 动效
 
-三种性格：**舒展**（回答一段段展开、页边注展开）、**生长**（存进知识库的种子、Logo、顶栏图标）、**上墨**（悬停）。悬停的替身类 `.is-hover`，只放一次的 `.is-in`，页边注 `.is-open`，存卡落下 `.is-fed`。减弱动态效果时都停在最后的样子。零件在 bench 的 Motion Deck 里一个个看。
+三种性格：**舒展**（回答一段段展开、页边注展开）、**生长**（Logo、顶栏图标、导图结构）、**上墨**（悬停）。悬停的替身类 `.is-hover`，只放一次的 `.is-in`，页边注 `.is-open`。减弱动态效果时都停在最后的样子。零件在 bench 的 Motion Deck 里一个个看。

@@ -1,0 +1,54 @@
+<!-- @dsCard group="控件" height=940 width=360 subtitle="脉的调节栏 · 筛选、分组、显示、力" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Panel</title>
+<style>
+  body { margin: 0; padding: 16px; }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0 2px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--color-text-2); }
+  .kind i { width: 9px; height: 9px; border-radius: var(--radius-pill); background: var(--kind-color); }
+  .range-label { display: block; margin: 8px 0 0; font-size: var(--text-small); color: var(--color-text-2); }
+  .range-label input { display: block; }
+  .pith-field { width: 100%; }
+</style>
+</head>
+<body class="pith">
+  <aside class="pith-panel" aria-labelledby="panel-heading">
+    <h2 class="pith-panel-h" id="panel-heading">调节</h2>
+    <section class="pith-panel-grp">
+      <h3 class="pith-panel-grp-h">筛选</h3>
+      <input type="search" class="pith-field" aria-label="搜名字" placeholder="搜名字，比如 分工">
+      <div class="kind">
+        <label class="check"><input type="checkbox" class="pith-check" checked><i style="--kind-color:var(--color-chart-1)"></i>笔记</label>
+        <label class="check"><input type="checkbox" class="pith-check" checked><i style="--kind-color:var(--color-chart-2)"></i>原文</label>
+        <label class="check"><input type="checkbox" class="pith-check" checked><i style="--kind-color:var(--color-chart-3)"></i>报告</label>
+        <label class="check"><input type="checkbox" class="pith-check" checked><i style="--kind-color:var(--color-chart-4)"></i>对话</label>
+        <label class="check"><input type="checkbox" class="pith-check" checked><i style="--kind-color:var(--color-chart-5)"></i>导图</label>
+      </div>
+      <label class="check"><input type="checkbox" class="pith-check" checked>孤点（没有线连着的）</label>
+    </section>
+    <section class="pith-panel-grp">
+      <h3 class="pith-panel-grp-h">分组</h3>
+      <label class="check"><input type="checkbox" class="pith-check">五种点各一种颜色</label>
+      <button type="button" class="pith-button pith-button--s">新分组</button>
+    </section>
+    <section class="pith-panel-grp">
+      <h3 class="pith-panel-grp-h">显示</h3>
+      <label class="check"><input type="checkbox" class="pith-check">箭头</label>
+      <label class="range-label">名字什么时候淡出<input class="pith-range" type="range" value="50"></label>
+      <label class="range-label">点的大小<input class="pith-range" type="range" value="50"></label>
+      <label class="range-label">线的粗细<input class="pith-range" type="range" value="50"></label>
+    </section>
+    <section class="pith-panel-grp">
+      <h3 class="pith-panel-grp-h">力</h3>
+      <label class="range-label">向心力<input class="pith-range" type="range" value="50"></label>
+      <label class="range-label">排斥力<input class="pith-range" type="range" value="50"></label>
+      <label class="range-label">连线的力<input class="pith-range" type="range" value="50"></label>
+      <label class="range-label">连线的长度<input class="pith-range" type="range" value="50"></label>
+      <button type="button" class="pith-button pith-button--s">力恢复默认</button>
+    </section>
+  </aside>
+</body>
+</html>

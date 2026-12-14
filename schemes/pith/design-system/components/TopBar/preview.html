@@ -1,4 +1,4 @@
-<!-- @dsCard group="框架" height=250 width=960 subtitle="平时 · 悬停文献库 · 存卡落下时（知识库晃一下、+1）" -->
+<!-- @dsCard group="框架" height=150 width=960 subtitle="脉 · 思维导图 · 文献库 · 设置，珊瑚点标记当前页" -->
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -7,15 +7,19 @@
 <style>
   html, body { margin: 0; }
   .demo { padding: 24px 32px; }
-  .lb { margin: 0 0 8px; font: 700 11px/1 var(--font-sans); letter-spacing: .1em; color: var(--color-text-4); }
-  .row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-
 </style>
 </head>
 <body class="pith">
-<div class="demo" style="display:flex;flex-direction:column;gap:14px">
-  <header class="pith-topbar"><span class="pith-brand"><!-- @include marks/logo/pith.svg --><span class="pith-wordmark">Pith</span></span><nav class="pith-topbar-nav"><span class="pith-iconbtn pith-ink is-current"><!-- @include marks/icons/kb.svg --></span><span class="pith-iconbtn pith-ink"><!-- @include marks/icons/lib.svg --></span><span class="pith-iconbtn pith-ink"><!-- @include marks/icons/set.svg --></span></nav></header>
-  <header class="pith-topbar"><span class="pith-brand"><!-- @include marks/logo/pith.svg --><span class="pith-wordmark">Pith</span></span><nav class="pith-topbar-nav"><span class="pith-iconbtn pith-ink"><!-- @include marks/icons/kb.svg --><span class="pith-badge" style="opacity:1">+1</span></span><span class="pith-iconbtn pith-ink is-hover" style="color:var(--color-text)"><!-- @include marks/icons/lib.svg --><span class="pith-tip" style="opacity:1;transform:translate(-50%,0)">文献库</span></span><span class="pith-iconbtn pith-ink"><!-- @include marks/icons/set.svg --></span></nav></header>
+<div class="demo">
+  <header class="pith-topbar">
+    <button type="button" class="pith-brand" aria-label="回对话"><!-- @include marks/logo/pith.svg --><span class="pith-wordmark">Pith</span></button>
+    <nav class="pith-topbar-nav" aria-label="主导航">
+      <button type="button" class="pith-iconbtn pith-ink is-current" aria-label="脉" aria-current="page"><!-- @include marks/icons/mai.svg --><span class="pith-tip" aria-hidden="true">脉</span><i class="pith-topbar-dot" aria-hidden="true"></i></button>
+      <button type="button" class="pith-iconbtn pith-ink" aria-label="思维导图"><!-- @include marks/icons/tmap.svg --><span class="pith-tip" aria-hidden="true">思维导图</span><i class="pith-topbar-dot" aria-hidden="true"></i></button>
+      <button type="button" class="pith-iconbtn pith-ink" aria-label="文献库"><!-- @include marks/icons/lib.svg --><span class="pith-tip" aria-hidden="true">文献库</span><i class="pith-topbar-dot" aria-hidden="true"></i></button>
+      <button type="button" class="pith-iconbtn pith-ink" aria-label="设置"><!-- @include marks/icons/set.svg --><span class="pith-tip" aria-hidden="true">设置</span><i class="pith-topbar-dot" aria-hidden="true"></i></button>
+    </nav>
+  </header>
 </div>
 </body>
 </html>

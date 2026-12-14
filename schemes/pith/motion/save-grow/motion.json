@@ -8,7 +8,7 @@
   "trigger": "点交付卡的「存进……」：种子加 .is-in 沿弧线飞（起点、落点现量）；0.82 秒后知识库图标加 .is-fed、+1 加 .is-in",
   "durationMs": 1900,
   "reducedMotion": "种子不飞，图标不晃，+1 直接出现",
-  "use": "交付卡（.pith-deliver）的「存进……」和顶栏的知识库图标",
+  "use": "交付卡（.pith-deliver）的「存进……」和顶栏的知识库图标。暂不用（3.2.0 起 Pith 不用）",
   "source": "canvases/pith-explore EX10、EX11（站主 11-23、11-24 定的动效）",
   "requires": [
     "design-system/bundle.css"

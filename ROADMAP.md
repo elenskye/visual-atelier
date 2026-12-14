@@ -9,7 +9,7 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。
   - **Pomelo** `1.0.4`：已同步进 Pomelo；方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
   - **Peck** `1.0.1`：由 Peck 的会话做（`schemes/peck/CLAUDE.md`）。
-  - **Pith** `1.9.0`：由 Pith 的会话做，视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
+  - **Pith** `1.10.0`：收录 Pith 3.2.0 第 3 期「脉的图」定稿，视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
 - **几个会话一起做**：本仓库、Pomelo、Peck、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。
 
 ## 接下来

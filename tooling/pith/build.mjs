@@ -3,14 +3,16 @@
 // 内联进页面时保留 .t .so .st .co 这些类名，动效零件（schemes/pith/motion/）和 Design System 照类名动它。
 // 用法（仓库根目录）：node tooling/pith/build.mjs            写文件
 //                     node tooling/pith/build.mjs --check    只比对，不一样就报出来（退出码 1）
+// 同时按 glyph-grow.mjs 的表生成图标动效 CSS。
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOGO, logoGrow, ICON, TYPE, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, appIcon, leafMark } from './glyphs.mjs';
+import { LOGO, logoGrow, ICON, STRUCTURE, TYPE, MARKER, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, appIcon, leafMark } from './glyphs.mjs';
+import { glyphGrowCss } from './glyph-grow.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const MARKS = path.join(ROOT, 'schemes/pith/marks');
+const SCHEME = path.join(ROOT, 'schemes/pith');
 const check = process.argv.includes('--check');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 // App 图标的颜色：纸与海的 app-ink、app-paper、app-coral（唯一的一份在 color.json）
@@ -59,9 +61,10 @@ function duplicateAttrs(body) {
   return bad;
 }
 // var() 写不进属性，用到变量的都写成 style（引用编号里的「1」用 page 色画在珊瑚方块上）
-const svgFile = (inner, cls) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="pith-glyph ${cls}">${standalone(inner)}</svg>\n`;
+const svgFile = (inner, cls, { decorative = false } = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="pith-glyph ${cls}"${decorative ? ' aria-hidden="true"' : ''}>${standalone(inner)}</svg>\n`;
 
 const approved = '站主 2026-11-24 验收 Pith Explore EX11（「验收完毕，开始做优化页、建 schemes/pith/」）';
+const APPROVED_1100 = '站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿';
 const src = { generator: 'tooling/pith/build.mjs', geometry: 'tooling/pith/glyphs.mjs', rules: 'schemes/pith/DESIGN.md §4' };
 const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab 作品'], ['answer', '存下的回答'], ['image', '图片']];
 const STAGES = [['seed', '发芽'], ['sprout', '生长'], ['evergreen', '常青']];
@@ -69,7 +72,7 @@ const ICONS = [['kb', '知识库', '叶序：一根茎上三片互生的叶，�
 
 const assets = [];
 const files = new Map();
-const add = (id, title, file, body, extra = {}) => { files.set(file, body); assets.push({ id, title, file, kind: 'svg', status: 'approved', approved, colorMode: 'currentColor', ...extra, source: src, sha256: sha(body) }); };
+const add = (id, title, file, body, extra = {}) => { files.set(`marks/${file}`, body); assets.push({ id, title, file, kind: 'svg', status: 'approved', approved, colorMode: 'currentColor', ...extra, source: src, sha256: sha(body) }); };
 
 add('logo', 'Logo · 蕨芽', 'logo/pith.svg', svgFile(LOGO, 'pith-logo'), { use: '顶栏左边（30px）、关于页；配 Newsreader 500 的「Pith」字标。最小 16px。' });
 add('logo-grow', 'Logo · 蕨芽（会长的那一版）', 'logo/pith-grow.svg', svgFile(logoGrow('m'), 'pith-logo'), {
@@ -86,9 +89,41 @@ add('home-leaf', '首页 · 叶子', 'garden/leaf.svg', leafFile(leafMark()), {
   use: '首页的背景（V1「生长」）：放在 color-accent 里（color: var(--color-accent)），叶面、叶脉、叶缘的淡度写在文件里，芽的底是 color-page。坐标是 1280×800 窗口里的（主脉 y = 448，和对话框的中线对齐）。打开时的生长动画还没做成零件，照画布 R1 的首页（canvases/pith-explore/src/garden.mjs）。Design System 的封面也用它。',
 });
 for (const [id, t, use] of ICONS) add(`icon-${id}`, `图标 · ${t}`, `icons/${id}.svg`, svgFile(ICON[id], `pith-icon pith-icon--${id}`), { use });
+for (const [id, title, use] of [
+  ['mai', '脉', '顶栏第一格：中心点伸出三根线，连着两颗墨点和一颗珊瑚点'],
+  ['tmap', '思维导图', '顶栏第二格：圆心分两枝，枝头一框一点'],
+  ['side', '格式侧栏', '开合侧栏：竖线分出窄栏，栏里一点珊瑚'],
+]) add(`icon-${id}`, `图标 · ${title}`, `icons/${id}.svg`, svgFile(ICON[id], `pith-icon pith-icon--${id}`, { decorative: true }), {
+  approved: APPROVED_1100, use: `${use}。动画在 motion/glyph-grow/。`,
+});
+for (const [id, cls, title] of [
+  ['right', 'sRight', '逻辑图向右'],
+  ['left', 'sLeft', '逻辑图向左'],
+  ['org', 'sOrg', '组织结构图'],
+  ['time', 'sTime', '竖向时间线'],
+  ['brace', 'sBrace', '括号图'],
+]) add(`structure-${id}`, `导图结构 · ${title}`, `structures/${id}.svg`, svgFile(STRUCTURE[id], `pith-icon pith-icon--${cls}`, { decorative: true }), {
+  approved: APPROVED_1100, use: '导图格式侧栏的结构选项。动画在 motion/glyph-grow/。',
+});
 // 图片（1.5.0，Pith 1.3.0 第 6 期）：站主 11-30 看过图批的
 const PENDING = { image: { approved: '站主 2026-11-30 在 Pith 1.3.0 第 6 期的对话里看了图批的', notes: '1.5.0 加的：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）' } };
 TYPES.forEach(([id, t]) => add(`type-${id}`, `记录 · ${t}`, `types/${id}.svg`, svgFile(TYPE[id], `pith-type pith-type--${id}`), { use: `知识库卡片的类型标签（16px，第二色）：${t}`, ...PENDING[id] }));
+add('type-map', '记录 · 导图', 'types/map.svg', svgFile(TYPE.map, 'pith-type pith-type--map', { decorative: true }), {
+  approved: APPROVED_1100, use: '列表和卡片的类型标签（16px，第二色）：中心圆分两枝，枝头一框一点。',
+});
+for (const [id, cls, title, xmind] of [
+  ['question', 'mk-q', '问号', 'symbol-question'],
+  ['star', 'mk-star', '星', 'star-purple'],
+]) {
+  const inner = id === 'question'
+    ? MARKER[id]
+      .replace('<circle ', '<circle style="fill:var(--marker-ink, var(--color-text, currentColor))" ')
+      .replace('<text ', '<text text-anchor="middle" dominant-baseline="central" style="fill:var(--marker-paper, var(--color-page, Canvas));font:700 var(--text-tiny, 11px)/1 var(--font-sans, sans-serif)" ')
+    : MARKER[id].replace('<path ', '<path style="fill:var(--color-chart-5, currentColor)" ');
+  add(`marker-${id}`, `导图标记 · ${title}`, `markers/${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="mk-svg ${cls}" aria-hidden="true">${inner}</svg>\n`, {
+    approved: APPROVED_1100, use: `导图主题标记（16px），XMind 名称 ${xmind}。`,
+  });
+}
 STAGES.forEach(([id, t], k) => add(`stage-${id}`, `生长阶段 · ${t}`, `stages/${id}.svg`, svgFile(STAGE[k], `pith-stage pith-stage--${id}`), { use: '交付卡、知识库卡片上的生长阶段（强调色）；界面不写阶段的名字' }));
 for (const a of AGENTS) add(`agent-${a.id}`, `Agent · ${a.name}`, `agents/${a.id}.svg`, svgFile(a.g, `pith-agent pith-agent--${a.id}`), { use: `${a.when}。状态行：「${a.line}」。动画在 motion/agents/（${a.dur}）` });
 
@@ -112,20 +147,25 @@ for (const [id, t, what, g] of PLUGINS) add(`plugin-${id}`, `插件 · ${t}`, `p
 const SYMBOLS = [['lens', '放大镜', '镜里一片细线的叶，柄尾一颗珊瑚色'], ['scale', '天平', '实心的立柱和秤盘，横梁是细线，支点珊瑚色'], ['pen', '笔', '斜放的铅笔，削开的木头是细线，橡皮珊瑚色'], ['chart', '图表', '实心的 L 形坐标轴，细线折线往上，到头一颗珊瑚色'], ['bookmark', '书签', '燕尾的缎带，上面一颗珊瑚色的孔'], ['bulb', '灯泡', '镂空的玻璃壳、两道螺口，细线的灯丝，顶上一颗珊瑚色'], ['talk', '对话', '实心的气泡压着细线的气泡，细线那个里一颗珊瑚色'], ['list', '清单', '三行，方块实心、字是细线，第一块珊瑚色（做完了）'], ['clock', '时钟', '实心的圈、四块刻度，细线的针，钟心珊瑚色'], ['map', '地图', '三折，两边实心、中间细线，中间一颗珊瑚色的图钉'], ['ruler', '尺', '斜放的尺，镂出长短相间的刻度，挂孔珊瑚色'], ['scissors', '剪刀', '两只环当把手，两片叶当刃，轴钉珊瑚色'], ['mail', '信封', '实心的信封，封口的 V 是细缝，火漆珊瑚色'], ['compass', '指南针', '实心的圈、细线的方位，菱形针指北的一半珊瑚色（原单子上的「地球」和联网、网页快照撞了，换成它）'], ['tube', '试管', '实心的管口和液体，管壁是细线，一颗珊瑚色的泡'], ['flag', '旗', '细线的旗杆，实心的旗面一道波，杆头珊瑚色']];
 for (const [id, t, g] of SYMBOLS) add(`symbol-${id}`, `通用 · ${t}`, `symbols/${id}.svg`, svgFile(SKILL[id], `pith-symbol pith-symbol--${id}`), { approved: APPROVED_170, use: `通用图标「${t}」：给站主自己写的技能挑；20px 起用，悬停照上墨（.pith-ink）`, notes: g });
 
+const unused = new Set(['icon-kb', 'icon-inbox', 'plugin-research', 'type-excerpt', 'type-web', 'type-scan', 'type-concept', 'type-wonder', 'type-image']);
+for (const asset of assets) if (asset.file.startsWith('avatars/') || unused.has(asset.id)) {
+  asset.notes = ['暂不用（3.2.0 起 Pith 不用）', asset.notes].filter(Boolean).join('。');
+}
 const manifest = { scheme: 'pith', $note: 'Pith 的资产，全部由 node tooling/pith/build.mjs 从 tooling/pith/glyphs.mjs 生成，别手改（改几何改 glyphs.mjs 再跑）。SVG 单独打开靠属性上色，内联时保留 .t .so .st .co 类名给动效用。status 见 docs/workflow.md；approved 的不改几何，要改开新的。', assets: assets.map((a) => JSON.parse(JSON.stringify(a))) };
-files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+files.set('marks/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+files.set('motion/glyph-grow/glyph-grow.css', glyphGrowCss());
 
 const broken = [...files].filter(([rel]) => rel.endsWith('.svg')).flatMap(([rel, body]) => duplicateAttrs(body).map((x) => `${rel}：重复的属性 ${x}`));
 if (broken.length) { console.log(broken.join('\n')); process.exit(1); }
 
 const changed = [];
 for (const [rel, body] of files) {
-  const f = path.join(MARKS, rel);
+  const f = path.join(SCHEME, rel);
   const old = existsSync(f) ? readFileSync(f, 'utf8') : null;
   if (old === body) continue;
   changed.push(rel);
   if (!check) { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, body); }
 }
 if (check) {
-  if (changed.length) { console.log(`schemes/pith/marks/ 和生成器不一致：${changed.join('、')}`); process.exitCode = 1; } else console.log(`schemes/pith/marks/ 是最新的（${assets.length} 个资产）`);
-} else console.log(`pith marks：${assets.length} 个资产，${changed.length ? `写了 ${changed.length} 个文件` : '都没变'}`);
+  if (changed.length) { console.log(`schemes/pith/ 和生成器不一致：${changed.join('、')}`); process.exitCode = 1; } else console.log(`Pith 的图形和 glyph-grow CSS 都是最新的（${assets.length} 个资产）`);
+} else console.log(`Pith 图形和动效：${assets.length} 个资产，${changed.length ? `写了 ${changed.length} 个文件` : '都没变'}`);

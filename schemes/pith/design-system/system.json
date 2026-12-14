@@ -24,8 +24,12 @@
       "tile": "m",
       "assets": [
         {
-          "id": "icon-kb",
-          "name": "pith-icon-kb.svg"
+          "id": "icon-mai",
+          "name": "pith-icon-mai.svg"
+        },
+        {
+          "id": "icon-tmap",
+          "name": "pith-icon-tmap.svg"
         },
         {
           "id": "icon-lib",
@@ -56,6 +60,14 @@
         {
           "id": "icon-inbox",
           "name": "pith-icon-inbox.svg"
+        },
+        {
+          "id": "icon-side",
+          "name": "pith-icon-side.svg"
+        },
+        {
+          "id": "icon-kb",
+          "name": "pith-icon-kb.svg"
         }
       ]
     },
@@ -106,6 +118,50 @@
         {
           "id": "type-image",
           "name": "pith-type-image.svg"
+        },
+        {
+          "id": "type-map",
+          "name": "pith-type-map.svg"
+        }
+      ]
+    },
+    {
+      "name": "Structures",
+      "tile": "s",
+      "assets": [
+        {
+          "id": "structure-right",
+          "name": "pith-structure-right.svg"
+        },
+        {
+          "id": "structure-left",
+          "name": "pith-structure-left.svg"
+        },
+        {
+          "id": "structure-org",
+          "name": "pith-structure-org.svg"
+        },
+        {
+          "id": "structure-time",
+          "name": "pith-structure-time.svg"
+        },
+        {
+          "id": "structure-brace",
+          "name": "pith-structure-brace.svg"
+        }
+      ]
+    },
+    {
+      "name": "Markers",
+      "tile": "s",
+      "assets": [
+        {
+          "id": "marker-question",
+          "name": "pith-marker-question.svg"
+        },
+        {
+          "id": "marker-star",
+          "name": "pith-marker-star.svg"
         }
       ]
     },

@@ -44,6 +44,7 @@
     "font-serif": "读的东西：回答、标题、问候、卡片标题、字标（Newsreader，中文 Noto Serif SC）。",
     "font-sans": "界面的字：按钮、标签、编号、提示（Lato，中文 Noto Sans SC，后备苹方）。",
     "font-mono": "代码、路径。",
+    "text-label": "10.5px：调节栏组名、类型标签，字距 .08em。",
     "text-tiny": "11px：标签、编号（大写、加字距）。",
     "text-small": "12.5px：日期、计数、说明。",
     "text-ui": "13.5px：界面的字。",

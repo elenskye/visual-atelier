@@ -1,5 +1,5 @@
 {
-  "$note": "同步清单：哪些文件复制到 Pith 的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；dist 取构建产物（dist/pith/ 下），src 取方案里的文件。pith.css 是网页方言的变量（两套配色、明暗，根上 data-palette、data-theme 换），bundle.css 是 Design System 的 pith- 组件样式加全部动效零件，tokens.ts 是同一份 token 的常量；marks/ 是全部已批的 SVG，App 图标另给 1024 的 PNG（tauri icon 用它生成）。字体用 Google Fonts 托管的，不同步（要不要打包见 DESIGN.md 第 8 节）。目标目录整个归同步管，Pith 不手改，里面另写 VERSION、SHA256SUMS 与 README.md。",
+  "$note": "同步清单：哪些文件复制到 Pith 的什么位置（规则见 docs/adoption.md）。由 tooling/sync/sync.mjs 按 Git tag 构建后复制；dist 取构建产物（dist/pith/ 下），src 取方案里的文件。pith.css 是网页方言的变量（两套配色、明暗，根上 data-palette、data-theme 换），bundle.css 是 Design System 的 pith- 组件样式加全部动效零件，tokens.ts 是同一份 token 的常量；marks/ 是 Pith 在用的已批 SVG，App 图标另给 1024 的 PNG（tauri icon 用它生成）。字体用 Google Fonts 托管的，不同步（要不要打包见 DESIGN.md 第 8 节）。目标目录整个归同步管，Pith 不手改，里面另写 VERSION、SHA256SUMS 与 README.md。",
   "consumers": {
     "pith": {
       "root": "~/Documents/Forge/pith",
@@ -34,8 +34,12 @@
           "src": "marks/logo/app-icon.svg"
         },
         {
-          "to": "marks/icons/kb.svg",
-          "src": "marks/icons/kb.svg"
+          "to": "marks/icons/mai.svg",
+          "src": "marks/icons/mai.svg"
+        },
+        {
+          "to": "marks/icons/tmap.svg",
+          "src": "marks/icons/tmap.svg"
         },
         {
           "to": "marks/icons/lib.svg",
@@ -58,52 +62,60 @@
           "src": "marks/icons/send.svg"
         },
         {
-          "to": "marks/icons/inbox.svg",
-          "src": "marks/icons/inbox.svg"
+          "to": "marks/icons/side.svg",
+          "src": "marks/icons/side.svg"
         },
         {
           "to": "marks/types/full.svg",
           "src": "marks/types/full.svg"
         },
         {
-          "to": "marks/types/excerpt.svg",
-          "src": "marks/types/excerpt.svg"
-        },
-        {
           "to": "marks/types/note.svg",
           "src": "marks/types/note.svg"
-        },
-        {
-          "to": "marks/types/web.svg",
-          "src": "marks/types/web.svg"
         },
         {
           "to": "marks/types/file.svg",
           "src": "marks/types/file.svg"
         },
         {
-          "to": "marks/types/scan.svg",
-          "src": "marks/types/scan.svg"
-        },
-        {
-          "to": "marks/types/concept.svg",
-          "src": "marks/types/concept.svg"
-        },
-        {
           "to": "marks/types/report.svg",
           "src": "marks/types/report.svg"
-        },
-        {
-          "to": "marks/types/wonder.svg",
-          "src": "marks/types/wonder.svg"
         },
         {
           "to": "marks/types/answer.svg",
           "src": "marks/types/answer.svg"
         },
         {
-          "to": "marks/types/image.svg",
-          "src": "marks/types/image.svg"
+          "to": "marks/types/map.svg",
+          "src": "marks/types/map.svg"
+        },
+        {
+          "to": "marks/structures/right.svg",
+          "src": "marks/structures/right.svg"
+        },
+        {
+          "to": "marks/structures/left.svg",
+          "src": "marks/structures/left.svg"
+        },
+        {
+          "to": "marks/structures/org.svg",
+          "src": "marks/structures/org.svg"
+        },
+        {
+          "to": "marks/structures/time.svg",
+          "src": "marks/structures/time.svg"
+        },
+        {
+          "to": "marks/structures/brace.svg",
+          "src": "marks/structures/brace.svg"
+        },
+        {
+          "to": "marks/markers/question.svg",
+          "src": "marks/markers/question.svg"
+        },
+        {
+          "to": "marks/markers/star.svg",
+          "src": "marks/markers/star.svg"
         },
         {
           "to": "marks/stages/seed.svg",
@@ -174,78 +186,6 @@
           "src": "marks/agents/done.svg"
         },
         {
-          "to": "marks/avatars/picky.svg",
-          "src": "marks/avatars/picky.svg"
-        },
-        {
-          "to": "marks/avatars/companion.svg",
-          "src": "marks/avatars/companion.svg"
-        },
-        {
-          "to": "marks/avatars/reviewer.svg",
-          "src": "marks/avatars/reviewer.svg"
-        },
-        {
-          "to": "marks/avatars/editor.svg",
-          "src": "marks/avatars/editor.svg"
-        },
-        {
-          "to": "marks/avatars/coding.svg",
-          "src": "marks/avatars/coding.svg"
-        },
-        {
-          "to": "marks/avatars/look.svg",
-          "src": "marks/avatars/look.svg"
-        },
-        {
-          "to": "marks/avatars/seek.svg",
-          "src": "marks/avatars/seek.svg"
-        },
-        {
-          "to": "marks/avatars/read.svg",
-          "src": "marks/avatars/read.svg"
-        },
-        {
-          "to": "marks/avatars/check.svg",
-          "src": "marks/avatars/check.svg"
-        },
-        {
-          "to": "marks/avatars/work.svg",
-          "src": "marks/avatars/work.svg"
-        },
-        {
-          "to": "marks/avatars/acorn.svg",
-          "src": "marks/avatars/acorn.svg"
-        },
-        {
-          "to": "marks/avatars/ginkgo.svg",
-          "src": "marks/avatars/ginkgo.svg"
-        },
-        {
-          "to": "marks/avatars/lotus.svg",
-          "src": "marks/avatars/lotus.svg"
-        },
-        {
-          "to": "marks/avatars/bamboo.svg",
-          "src": "marks/avatars/bamboo.svg"
-        },
-        {
-          "to": "marks/avatars/pinecone.svg",
-          "src": "marks/avatars/pinecone.svg"
-        },
-        {
-          "to": "marks/avatars/clover.svg",
-          "src": "marks/avatars/clover.svg"
-        },
-        {
-          "to": "marks/avatars/moss.svg",
-          "src": "marks/avatars/moss.svg"
-        },
-        {
-          "to": "marks/avatars/sunflower.svg",
-          "src": "marks/avatars/sunflower.svg"
-        },
-        {
           "to": "marks/plugins/basic.svg",
           "src": "marks/plugins/basic.svg"
         },
@@ -280,10 +220,6 @@
         {
           "to": "marks/plugins/excel.svg",
           "src": "marks/plugins/excel.svg"
-        },
-        {
-          "to": "marks/plugins/research.svg",
-          "src": "marks/plugins/research.svg"
         },
         {
           "to": "marks/symbols/lens.svg",

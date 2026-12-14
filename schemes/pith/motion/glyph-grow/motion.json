@@ -1,0 +1,30 @@
+{
+  "id": "glyph-grow",
+  "title": "脉、导图和结构 · 各自长出来",
+  "status": "approved",
+  "approved": "站主 2026-12-14 批准，五种结构同日定为 0.6 秒",
+  "tier": "calm",
+  "surface": "glyph-grow",
+  "trigger": "悬停或键盘聚焦；用 .is-hover 重演，.is-frame 加 --at 定格",
+  "durationMs": 600,
+  "reducedMotion": "直接显示图标终态，显式定格仍可用",
+  "use": "顶栏的脉和思维导图、格式侧栏按钮、导图的五种结构",
+  "source": "Pith 3.2.0「脉和导图」交互页 12-14 定稿",
+  "requires": ["design-system/bundle.css"],
+  "files": {
+    "css": "glyph-grow.css",
+    "html": "glyph-grow.fragment.html"
+  },
+  "capture": {
+    "scale": 2,
+    "padPx": 0,
+    "fps": 25,
+    "holdStartMs": 300,
+    "holdEndMs": 900,
+    "themes": ["light", "dark"],
+    "loop": 0,
+    "host": ".glyph-grow-demo",
+    "viewport": [440, 208],
+    "steps": [{ "at": 0, "add": "is-hover", "on": ".pith-ink", "all": true }]
+  }
+}

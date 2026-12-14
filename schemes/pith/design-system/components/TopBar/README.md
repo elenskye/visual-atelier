@@ -1,8 +1,7 @@
 # TopBar
 
-顶栏：左边 Logo（点它回对话），三个图标居中、不写字（悬停 0.35 秒后出名字）。没有搜索框，搜索是 ⌘K；没有侧栏按钮，对话历史是 ⌘\ 或两指往右滑。
+左边 Logo 回对话。四格居中，依次是脉、思维导图、文献库、设置。悬停 0.35 秒后出名字。⌘K 搜索，⌘\ 或两指往右滑打开对话历史。
 
-**写法**：`<header class="pith-topbar"><button class="pith-brand">Logo + <span class="pith-wordmark">Pith</span></button><nav class="pith-topbar-nav">三个 <button class="pith-iconbtn pith-ink">图标<span class="pith-tip">知识库</span></button></nav></header>`。
-- 当前所在的那一屏加 `is-current`（图标变 `color-text`）。
-- 悬停：三个图标各自长出来（Motion Deck 的 `topbar-grow`），Logo 从底下长出来、结果（`logo-grow`，App 打开时也长一次）。Logo 用 `marks/logo/pith-grow.svg`。
-- 存卡：知识库图标加 `is-fed`、`+1`（`.pith-badge`）加 `is-in`（`save-grow`）。
+`pith-topbar` 内放 `pith-brand` 和 `pith-topbar-nav`。每格用 `pith-iconbtn pith-ink`，放内联 SVG、`pith-tip` 和 `<i class="pith-topbar-dot" aria-hidden="true"></i>`。按钮带页名的 `aria-label`；当前格加 `is-current` 和 `aria-current="page"`，图标加深，底边下方 7px 显示 4px 珊瑚点。
+
+脉、思维导图用 `glyph-grow`，文献库、设置用 `topbar-grow`。打开 App 或悬停 Logo 时用 `logo-grow` 和 `marks/logo/pith-grow.svg`。

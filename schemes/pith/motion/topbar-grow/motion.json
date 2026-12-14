@@ -5,10 +5,10 @@
   "approved": "站主 2026-11-24 验收 Pith Explore EX11（「验收完毕，开始做优化页、建 schemes/pith/」）",
   "tier": "expressive",
   "surface": "topbar-grow",
-  "trigger": "鼠标放到顶栏的知识库、文献库、设置上（演示加 .is-hover）",
+  "trigger": "鼠标放到顶栏的文献库、设置上（演示加 .is-hover）",
   "durationMs": 1320,
   "reducedMotion": "不长，直接是图标原样",
-  "use": "顶栏居中的三个图标（.pith-topbar-nav 里的 .pith-iconbtn.pith-ink）",
+  "use": "文献库、设置（.pith-topbar-nav 里的 .pith-iconbtn.pith-ink）。原知识库动效留在演示中。",
   "source": "canvases/pith-explore EX10、EX11（站主 11-23、11-24 定的动效）",
   "requires": [
     "design-system/bundle.css"

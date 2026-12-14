@@ -26,6 +26,7 @@
     "mono": "ui-monospace, \"SF Mono\", Menlo, monospace"
   },
   "text": {
+    "label": "10.5px",
     "tiny": "11px",
     "small": "12.5px",
     "ui": "13.5px",

@@ -104,7 +104,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "0ba97e06abf6f41fd64b7440e29fcb4dc022da58bf2eb2417c098a7807232759"
+      "sha256": "0ba97e06abf6f41fd64b7440e29fcb4dc022da58bf2eb2417c098a7807232759",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "icon-lib",
@@ -200,7 +201,136 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "bdfaedbb596532384b5c6b8470585d739d882d03e608b14b17f7e13ac9b162f9"
+      "sha256": "bdfaedbb596532384b5c6b8470585d739d882d03e608b14b17f7e13ac9b162f9",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
+    },
+    {
+      "id": "icon-mai",
+      "title": "图标 · 脉",
+      "file": "icons/mai.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "顶栏第一格：中心点伸出三根线，连着两颗墨点和一颗珊瑚点。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "466145a90ea8567684620b44496ffcc85c7eca15b59557e201146b60a6ea7ca0"
+    },
+    {
+      "id": "icon-tmap",
+      "title": "图标 · 思维导图",
+      "file": "icons/tmap.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "顶栏第二格：圆心分两枝，枝头一框一点。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "0b94dc663c2af409bfaa4a5b9c646f4fbb0e995645aa241ae10fffc9be9b7cd5"
+    },
+    {
+      "id": "icon-side",
+      "title": "图标 · 格式侧栏",
+      "file": "icons/side.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "开合侧栏：竖线分出窄栏，栏里一点珊瑚。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "eaed163e5b8d903a80d6b4eef4e633579c56f34013de1aef4ba937828ec2b0ee"
+    },
+    {
+      "id": "structure-right",
+      "title": "导图结构 · 逻辑图向右",
+      "file": "structures/right.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "43455b84a3ab1574def10caa7beba1f5cc55687580fd506397d5d8b12475e42b"
+    },
+    {
+      "id": "structure-left",
+      "title": "导图结构 · 逻辑图向左",
+      "file": "structures/left.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "7ee811d4de9754519724205f2e1611ea10e35c2e4a7113cd17ea97ede5caf91f"
+    },
+    {
+      "id": "structure-org",
+      "title": "导图结构 · 组织结构图",
+      "file": "structures/org.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "86b4f7e2d9f0de7bf6c5878408168a75c1af6c8f2663bc83ecdf61628bc78f1e"
+    },
+    {
+      "id": "structure-time",
+      "title": "导图结构 · 竖向时间线",
+      "file": "structures/time.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "7de75a52e89c122cd70f2d26fa4607f0cb8d13289d1fb63fb2e4d7c6e9bd7eef"
+    },
+    {
+      "id": "structure-brace",
+      "title": "导图结构 · 括号图",
+      "file": "structures/brace.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "4909706361b47ef97c47051c4c9050e62bdb9cb7e7d01e269c8425f0e41b502f"
     },
     {
       "id": "type-full",
@@ -232,7 +362,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "2d6b2ce64328ead664b6d8382f97782c93f93d770b3d85a30039f42047393f49"
+      "sha256": "2d6b2ce64328ead664b6d8382f97782c93f93d770b3d85a30039f42047393f49",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "type-note",
@@ -264,7 +395,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "ba3f7ad21f993c4861e55727a96d3da4a3d194902b9996c1464c626e3ec271b8"
+      "sha256": "ba3f7ad21f993c4861e55727a96d3da4a3d194902b9996c1464c626e3ec271b8",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "type-file",
@@ -296,7 +428,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "a0645e76ba1e83c8ede12633c2be144f7b489d41ba2753f286400a0feb67a7a9"
+      "sha256": "a0645e76ba1e83c8ede12633c2be144f7b489d41ba2753f286400a0feb67a7a9",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "type-concept",
@@ -312,7 +445,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "519da7e7ec220041db439df129957c096d4570e47daafa44e27db23101b874d4"
+      "sha256": "519da7e7ec220041db439df129957c096d4570e47daafa44e27db23101b874d4",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "type-report",
@@ -344,7 +478,8 @@
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
-      "sha256": "d983dea91ad1f4fb87c210c7333938b5c422b6366e263aafa46b112c30814196"
+      "sha256": "d983dea91ad1f4fb87c210c7333938b5c422b6366e263aafa46b112c30814196",
+      "notes": "暂不用（3.2.0 起 Pith 不用）"
     },
     {
       "id": "type-answer",
@@ -371,13 +506,61 @@
       "approved": "站主 2026-11-30 在 Pith 1.3.0 第 6 期的对话里看了图批的",
       "colorMode": "currentColor",
       "use": "知识库卡片的类型标签（16px，第二色）：图片",
-      "notes": "1.5.0 加的：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。1.5.0 加的：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
         "rules": "schemes/pith/DESIGN.md §4"
       },
       "sha256": "5bcf20584052cbdffec483de5c7a3b729ee2d2ba4a89109c7dafd59b3bfc655c"
+    },
+    {
+      "id": "type-map",
+      "title": "记录 · 导图",
+      "file": "types/map.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "列表和卡片的类型标签（16px，第二色）：中心圆分两枝，枝头一框一点。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "f93027a6719792fa7c4500100adcecd1a6373615a02d94ebc63fa0d6619ec44c"
+    },
+    {
+      "id": "marker-question",
+      "title": "导图标记 · 问号",
+      "file": "markers/question.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图主题标记（16px），XMind 名称 symbol-question。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "748b8831bb7ba6a4e293558e831a3ba43a57bb9d134b5a974512f884eaad974e"
+    },
+    {
+      "id": "marker-star",
+      "title": "导图标记 · 星",
+      "file": "markers/star.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 批准 Pith 3.2.0「脉和导图」交互页定稿",
+      "colorMode": "currentColor",
+      "use": "导图主题标记（16px），XMind 名称 star-purple。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "f823f2f11d22fad8c252a322c5ff8e55e8d6c491a7c594a7018ea58acf0bc403"
     },
     {
       "id": "stage-seed",
@@ -660,7 +843,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色 Picky（默认）；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：蕨芽：茎往上长、顶上卷一圈半（Logo 那一卷），卷尾一颗果：挑剔、追出处",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：蕨芽：茎往上长、顶上卷一圈半（Logo 那一卷），卷尾一颗果：挑剔、追出处",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -677,7 +860,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「伴读」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：两片子叶从茎顶摊开，像翻开的书，中间一颗芽",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：两片子叶从茎顶摊开，像翻开的书，中间一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -694,7 +877,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「审稿人」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：一根悬钩子枝，两边交替长刺，枝头一颗蔷薇果：唱反调",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：一根悬钩子枝，两边交替长刺，枝头一颗蔷薇果：唱反调",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -711,7 +894,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「编辑」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：造型树：树干穿上两层剪平的树冠，顶上一颗芽：守着文风",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：造型树：树干穿上两层剪平的树冠，顶上一颗芽：守着文风",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -728,7 +911,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "内置角色「编码」；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：地面一道线，上面一株苗，下面的根分叉：在项目里搭东西",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：地面一道线，上面一株苗，下面的根分叉：在项目里搭东西",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -745,7 +928,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「查」：查知识库、文献库；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：罂粟的蒴果像一面放大镜，顶上一圈柱头，果里一颗种子：查知识库和文献库",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：罂粟的蒴果像一面放大镜，顶上一圈柱头，果里一颗种子：查知识库和文献库",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -762,7 +945,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「搜」：联网搜索；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：蒲公英的绒球，一颗种子从缺口飞出去：联网搜索",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：蒲公英的绒球，一颗种子从缺口飞出去：联网搜索",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -779,7 +962,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「读」：读全文；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：完全展开的蕨叶，羽片一对对往上收短，顶上一颗芽：读全文",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：完全展开的蕨叶，羽片一对对往上收短，顶上一颗芽：读全文",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -796,7 +979,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「审」：审工作；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：蓟：茎上一对叶、鼓起来的总苞，顶上一簇刺毛，花心一颗：审工作",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：蓟：茎上一对叶、鼓起来的总苞，顶上一簇刺毛，花心一颗：审工作",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -813,7 +996,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "子代理「工」：在文件里干活；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：靠墙整枝的果树：主干两层横枝，枝头往上，顶上一颗芽：在文件里干活",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：靠墙整枝的果树：主干两层横枝，枝头往上，顶上一颗芽：在文件里干活",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -830,7 +1013,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：橡果：壳斗、果和一截果柄，柄头一颗芽",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：橡果：壳斗、果和一截果柄，柄头一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -847,7 +1030,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：一片带缺口的银杏叶，叶柄上挂一颗白果",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：一片带缺口的银杏叶，叶柄上挂一颗白果",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -864,7 +1047,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：水面上的莲：一笔勾出三瓣的花形，花里一颗莲蓬",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：水面上的莲：一笔勾出三瓣的花形，花里一颗莲蓬",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -881,7 +1064,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：一竿竹，两个竹节，一根小枝两片竹叶，竿头一颗笋芽",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：一竿竹，两个竹节，一根小枝两片竹叶，竿头一颗笋芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -898,7 +1081,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：挂在枝上的松果，两道鳞片，枝头一颗芽",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：挂在枝上的松果，两道鳞片，枝头一颗芽",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -915,7 +1098,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：三片心形的小叶，叶心一颗",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：三片心形的小叶，叶心一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -932,7 +1115,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：一垫苔藓，三根孢蒴柄，中间那根顶上一颗",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：一垫苔藓，三根孢蒴柄，中间那根顶上一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -949,7 +1132,7 @@
       "approved": "站主 2026-12-05 定了新画法（一笔画 + 一颗强调色圆点，留粗环），说不用等他批就同步",
       "colorMode": "currentColor",
       "use": "自建的角色挑的头像；对话里消息旁边 20px、侧栏 32px，第二色（.pith-avatar）",
-      "notes": "植物印章（1.6.2 一笔画）：向日葵：花盘一圈舌瓣，茎上一片叶，花心一颗",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。植物印章（1.6.2 一笔画）：向日葵：花盘一圈舌瓣，茎上一片叶，花心一颗",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",
@@ -1119,7 +1302,7 @@
       "approved": "站主 2026-12-07 从三个方向的候选图里挑的（1.9.0 重画，替掉 1.7.0 的那枚）",
       "colorMode": "currentColor",
       "use": "设置 › 插件：自带的「调查」（深度调研）；20px 起用，悬停有自己的编排（问先跳一下，三路细线一前一后写出去，报告页最后压上纸）",
-      "notes": "左边一颗珊瑚色的问，分三路细线出去，都落进右边一页实心的报告（页上三道字缝）",
+      "notes": "暂不用（3.2.0 起 Pith 不用）。左边一颗珊瑚色的问，分三路细线出去，都落进右边一页实心的报告（页上三道字缝）",
       "source": {
         "generator": "tooling/pith/build.mjs",
         "geometry": "tooling/pith/glyphs.mjs",

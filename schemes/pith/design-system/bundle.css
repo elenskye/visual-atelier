@@ -18,9 +18,10 @@
 .pith-appicon .ap-bg { fill: var(--color-app-ink); }
 .pith-appicon .ap .so { fill: var(--color-app-paper); }
 .pith-appicon .ap .co { fill: var(--color-app-coral); }
+.mk-svg { flex: none; width: 16px; height: 16px; }
 .pith-wordmark { font: 500 23px/1 var(--font-serif); letter-spacing: .005em; white-space: nowrap; color: var(--color-text); }
 
-/* ---------- 顶栏：左边 Logo（点它回对话），三个图标居中、不写字（悬停出名字） ---------- */
+/* ---------- 顶栏：左边 Logo 回对话，居中是脉、思维导图、文献库、设置 ---------- */
 .pith-topbar { position: relative; display: flex; align-items: center; height: 68px; padding: 0 24px; border-bottom: 1px solid var(--color-line); background: var(--color-page); }
 .pith-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text); }
 .pith-brand .pith-logo { width: 30px; height: 30px; }
@@ -28,9 +29,37 @@
 .pith-iconbtn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--color-text-3); transition: color .25s; }
 .pith-iconbtn:hover, .pith-iconbtn.is-hover, .pith-iconbtn.is-current { color: var(--color-text); }
 .pith-iconbtn > .pith-glyph { width: 24px; height: 24px; }
+.pith-topbar-dot { position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: var(--radius-pill); background: var(--color-coral); opacity: 0; transform: scale(.2); transition: opacity .2s, transform .3s var(--ease-out, cubic-bezier(.23,1,.32,1)); pointer-events: none; }
+.is-current > .pith-topbar-dot { opacity: 1; transform: none; }
 .pith-tip { position: absolute; top: 46px; left: 50%; padding: 3px 8px; border-radius: 6px; background: var(--color-text); color: var(--color-page); font: 500 12px/1.4 var(--font-sans); white-space: nowrap; opacity: 0; transform: translate(-50%, -4px); pointer-events: none; transition: opacity .2s, transform .25s var(--ease-out, cubic-bezier(.23,1,.32,1)); }
 .pith-iconbtn:hover .pith-tip { opacity: 1; transform: translate(-50%, 0); transition-delay: .35s; }
 .pith-badge { position: absolute; left: 28px; top: -4px; padding: 1px 6px; border-radius: var(--radius-pill); background: var(--color-coral); color: var(--color-app-ink); font: 700 10.5px/1.4 var(--font-sans); }
+
+/* ---------- 滑杆、分段切换、调节栏 ---------- */
+.pith-range[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; }
+.pith-range::-webkit-slider-runnable-track { height: 2px; border-radius: var(--radius-pill); background: var(--color-line-2); }
+.pith-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: var(--radius-pill); background: var(--color-text); border: 2px solid var(--color-raised); box-shadow: 0 0 0 1px var(--color-line-2); }
+.pith-range::-moz-range-track { height: 2px; border-radius: var(--radius-pill); background: var(--color-line-2); }
+.pith-range::-moz-range-thumb { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--color-text); border: 2px solid var(--color-raised); box-shadow: 0 0 0 1px var(--color-line-2); }
+.pith-range:disabled { opacity: .5; cursor: default; }
+.pith-range:focus-visible, .pith-seg > button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.pith-seg { --pith-seg-radius: 12px; --pith-seg-padding: 3px; --pith-seg-height: 32px; display: inline-flex; gap: 2px; padding: var(--pith-seg-padding); border-radius: var(--pith-seg-radius); background: var(--color-tint); max-width: 100%; }
+.pith-seg > button { display: inline-flex; align-items: baseline; gap: 6px; height: var(--pith-seg-height); padding: 0 12px; border-radius: calc(var(--pith-seg-radius) - var(--pith-seg-padding)); font: 400 var(--text-small)/var(--pith-seg-height) var(--font-sans); color: var(--color-text-3); white-space: nowrap; transition: color .2s, background .2s; }
+.pith-seg > button b { font: 500 var(--text-item)/var(--pith-seg-height) var(--font-serif); }
+.pith-seg > button.is-on { background: var(--color-raised); color: var(--color-text); box-shadow: var(--shadow-sm); }
+.pith-seg--s { --pith-seg-height: 28px; }
+.pith-seg--s > button { padding-inline: 11px; }
+
+.pith-panel { width: 288px; max-width: 100%; overflow: auto; padding: 12px 16px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-l); background: var(--color-raised); box-shadow: var(--shadow-sm); }
+.pith-panel-h { margin: 0 0 4px; font: 500 var(--text-body)/36px var(--font-serif); }
+.pith-panel > .pith-seg { margin: 2px 0 8px; }
+.pith-panel-grp { padding: 12px 0; border-top: 1px solid var(--color-line); }
+.pith-panel-grp-h { margin: 0 0 8px; font: 700 var(--text-label)/14px var(--font-sans); letter-spacing: .08em; color: var(--color-text-3); }
+.pith-panel-grp > .pith-button { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .pith-topbar-dot, .pith-seg > button { transition: none; }
+}
 
 /* ---------- 输入框：居中，衬线的提示；/ @ # 三个记号；发送是强调色的圆 ---------- */
 .pith-composer { display: flex; align-items: center; gap: 8px; width: 100%; max-width: var(--width-composer); height: 56px; padding: 0 10px 0 18px; border: 1px solid var(--color-line-2); border-radius: var(--radius-m); background: var(--color-surface); box-shadow: var(--shadow-sm); }
@@ -76,7 +105,7 @@
 .pith-deliver-ok { display: flex; align-items: center; gap: 8px; font-size: 13.5px; line-height: 1.5; color: var(--color-text-2); text-align: right; }
 .pith-deliver-ok > .pith-agent { width: 24px; height: 24px; color: var(--color-text); }
 
-/* ---------- 知识库卡片：类型标签（第二色）、标题、一句、日期 ---------- */
+/* ---------- 知识库卡片：暂不用（3.2.0 起 Pith 不用） ---------- */
 .pith-kcard { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-m); background: var(--color-surface); }
 .pith-kcard-label { display: flex; align-items: center; gap: 6px; font: 700 10.5px/1 var(--font-sans); letter-spacing: .08em; color: var(--color-second); }
 .pith-kcard-title { font: 430 18px/1.25 var(--font-serif); color: var(--color-text); }
