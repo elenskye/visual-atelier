@@ -333,6 +333,54 @@
       "sha256": "4909706361b47ef97c47051c4c9050e62bdb9cb7e7d01e269c8425f0e41b502f"
     },
     {
+      "id": "structure-map",
+      "title": "导图结构 · 思维导图",
+      "file": "structures/map.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 在 Pith 3.2.0 第 7 期的对话里看了图批的",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "932429c9e825d39337d578c8035fbb47e4edc4832f4799ebff3b495aea184343"
+    },
+    {
+      "id": "structure-fish",
+      "title": "导图结构 · 鱼骨图",
+      "file": "structures/fish.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 在 Pith 3.2.0 第 7 期的对话里看了图批的",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "00a10160de5703f28015a269e3b91506603eb96d1fc294f0b5c51456f716a5b1"
+    },
+    {
+      "id": "structure-timeline",
+      "title": "导图结构 · 横向时间线",
+      "file": "structures/timeline.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-14 在 Pith 3.2.0 第 7 期的对话里看了图批的",
+      "colorMode": "currentColor",
+      "use": "导图格式侧栏的结构选项。动画在 motion/glyph-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "9c073827db54258b4397bf9467e6ccde08456a41b79da59e28c02d25ab3cb046"
+    },
+    {
       "id": "type-full",
       "title": "记录 · 全文",
       "file": "types/full.svg",

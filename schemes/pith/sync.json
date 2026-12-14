@@ -110,6 +110,18 @@
           "src": "marks/structures/brace.svg"
         },
         {
+          "to": "marks/structures/map.svg",
+          "src": "marks/structures/map.svg"
+        },
+        {
+          "to": "marks/structures/fish.svg",
+          "src": "marks/structures/fish.svg"
+        },
+        {
+          "to": "marks/structures/timeline.svg",
+          "src": "marks/structures/timeline.svg"
+        },
+        {
           "to": "marks/markers/question.svg",
           "src": "marks/markers/question.svg"
         },

@@ -105,6 +105,14 @@ for (const [id, cls, title] of [
 ]) add(`structure-${id}`, `导图结构 · ${title}`, `structures/${id}.svg`, svgFile(STRUCTURE[id], `pith-icon pith-icon--${cls}`, { decorative: true }), {
   approved: APPROVED_1100, use: '导图格式侧栏的结构选项。动画在 motion/glyph-grow/。',
 });
+// 1.11.0（Pith 3.2.0 第 7 期）：站主的 XMind 里还用了这三种结构
+for (const [id, cls, title] of [
+  ['map', 'sMap', '思维导图'],
+  ['fish', 'sFish', '鱼骨图'],
+  ['timeline', 'sTimeline', '横向时间线'],
+]) add(`structure-${id}`, `导图结构 · ${title}`, `structures/${id}.svg`, svgFile(STRUCTURE[id], `pith-icon pith-icon--${cls}`, { decorative: true }), {
+  approved: '站主 2026-12-14 在 Pith 3.2.0 第 7 期的对话里看了图批的', use: '导图格式侧栏的结构选项。动画在 motion/glyph-grow/。',
+});
 // 图片（1.5.0，Pith 1.3.0 第 6 期）：站主 11-30 看过图批的
 const PENDING = { image: { approved: '站主 2026-11-30 在 Pith 1.3.0 第 6 期的对话里看了图批的', notes: '1.5.0 加的：粗框里一大一小两片叶，左上一颗珊瑚色的太阳（Pith 1.3.0 知识库收图片）' } };
 TYPES.forEach(([id, t]) => add(`type-${id}`, `记录 · ${t}`, `types/${id}.svg`, svgFile(TYPE[id], `pith-type pith-type--${id}`), { use: `知识库卡片的类型标签（16px，第二色）：${t}`, ...PENDING[id] }));
