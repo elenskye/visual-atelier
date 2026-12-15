@@ -1342,6 +1342,23 @@
       "sha256": "b80cac228f1a04edda46c7b18784a10afbd8f4005ce17c5f4aaeb8fab79d02af"
     },
     {
+      "id": "plugin-format",
+      "title": "插件 · 排版",
+      "file": "plugins/format.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-15 从三个候选图里挑的（A 裁切线）",
+      "colorMode": "currentColor",
+      "use": "设置 › 插件：自带的「排版」（照学校规范排版）；20px 起用，悬停照上墨（.pith-ink）",
+      "notes": "一页方的实心纸，标题居中、正文首行缩进是细缝，四角印刷的裁切线，右上一颗珊瑚色",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "d3ce792af80d36d722189c08a3b577d017ccc77e22ec437df3e0e2564446ad25"
+    },
+    {
       "id": "plugin-research",
       "title": "插件 · 调查",
       "file": "plugins/research.svg",

@@ -234,6 +234,10 @@
           "src": "marks/plugins/excel.svg"
         },
         {
+          "to": "marks/plugins/format.svg",
+          "src": "marks/plugins/format.svg"
+        },
+        {
           "to": "marks/symbols/lens.svg",
           "src": "marks/symbols/lens.svg"
         },
