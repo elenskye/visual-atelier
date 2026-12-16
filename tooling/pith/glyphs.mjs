@@ -142,7 +142,9 @@ const INBOX = `<g class="t"><path class="so" d="M5.5 25.5L16.2 25.5C17 29.6 20.2
 const MAI = `<g class="t"><g class="wh"><path class="st s1" pathLength="1" d="M17.6 21.9L10.9 15.7" stroke-width="2.6"/><path class="st s3" pathLength="1" d="M27 29.5L36.4 36.2" stroke-width="2.6"/><path class="st s2" pathLength="1" d="M25.9 21.6L34.2 12.2" stroke-width="2.6"/><circle class="so hub" cx="22" cy="26" r="6.4"/><circle class="so n1" cx="8" cy="13" r="4.4"/><circle class="so n3" cx="39" cy="38" r="3.8"/><circle class="co co" cx="37" cy="9" r="4.8"/></g></g>`;
 const TMAP = `<g class="t"><circle class="so c" cx="13" cy="24" r="8.4"/><path class="st b2" pathLength="1" d="M21 24C27 24 26 36 31 36" stroke-width="3.2"/><path class="st b1" pathLength="1" d="M21 24C27 24 26 12 32 12" stroke-width="3.2"/><rect class="so p2" x="30" y="31.6" width="13" height="8.8" rx="4.4"/><circle class="rp" cx="36.6" cy="12" r="5.2" fill="none" stroke-width="1.8" style="stroke:var(--color-coral);opacity:0"/><circle class="co co" cx="36.6" cy="12" r="5.2"/></g>`;
 const SIDE = `<g class="t"><path class="so fr" fill-rule="evenodd" d="M10 8H38A4 4 0 0 1 42 12V36A4 4 0 0 1 38 40H10A4 4 0 0 1 6 36V12A4 4 0 0 1 10 8ZM10.6 11.4A1.2 1.2 0 0 0 9.4 12.6V35.4A1.2 1.2 0 0 0 10.6 36.6H37.4A1.2 1.2 0 0 0 38.6 35.4V12.6A1.2 1.2 0 0 0 37.4 11.4Z"/><path class="so dv" d="M27 11.2H30.4V36.8H27Z"/><circle class="co co" cx="34.5" cy="17" r="2.6"/></g>`;
-export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND, inbox: INBOX, mai: MAI, tmap: TMAP, side: SIDE };
+// 导图 AI 小窗（1.13.0，站主 12-16 从三个候选图里挑的 B「叶语」）：实心的对话框、左下一条尾巴，框里镂出一片叶，细线的叶脉，叶柄一颗珊瑚色的芽
+const AI = `<g class="t"><path class="so" fill-rule="evenodd" d="M12 6H36A6 6 0 0 1 42 12V28A6 6 0 0 1 36 34H21L11.5 42.5L13.4 34H12A6 6 0 0 1 6 28V12A6 6 0 0 1 12 6ZM15.4 27.8C15.8 18.4 23.4 12 34 12.2C33.8 22 26 28.4 15.4 27.8Z"/>${st('M16.4 27L28.4 17.6', 1.6)}${ball(15.4, 27.8, 3)}</g>`;
+export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND, inbox: INBOX, mai: MAI, tmap: TMAP, side: SIDE, ai: AI };
 
 // 导图的五种结构（48 格）和两种主题标记（16 格）。
 export const STRUCTURE = {

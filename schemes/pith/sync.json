@@ -66,6 +66,10 @@
           "src": "marks/icons/side.svg"
         },
         {
+          "to": "marks/icons/ai.svg",
+          "src": "marks/icons/ai.svg"
+        },
+        {
           "to": "marks/types/full.svg",
           "src": "marks/types/full.svg"
         },

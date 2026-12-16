@@ -96,6 +96,10 @@ for (const [id, title, use] of [
 ]) add(`icon-${id}`, `图标 · ${title}`, `icons/${id}.svg`, svgFile(ICON[id], `pith-icon pith-icon--${id}`, { decorative: true }), {
   approved: APPROVED_1100, use: `${use}。动画在 motion/glyph-grow/。`,
 });
+add('icon-ai', '图标 · 导图 AI', 'icons/ai.svg', svgFile(ICON.ai, 'pith-icon pith-icon--ai', { decorative: true }), {
+  approved: '站主 2026-12-16 从三个候选图里挑的（B 叶语）',
+  use: '导图页呼出 AI 小窗的备用按钮（格式栏顶上）：实心的对话框镂出一片叶，细线叶脉，叶柄一颗珊瑚色的芽；20px 起用，悬停照上墨（.pith-ink）',
+});
 for (const [id, cls, title] of [
   ['right', 'sRight', '逻辑图向右'],
   ['left', 'sLeft', '逻辑图向左'],
