@@ -12,5 +12,5 @@ Pomelo 的静态资产：柚子（8 个表情、担心、大柚子的 5 个动�
 - **界面小图标**（`icons/`）：186 个（148 个替换 Lucide 的；「时间穿梭」`time-travel`：Atlas 里一年的封面下面，进这一年做过的每一份；见字如面的 19 个，第 3 批；DevJanitor「清理」「环境」两页的类别徽章 14 个，第 4 批，Pomelo 照 Lucide 的名字取用，簸箕的 `Dustpan` 是 Pomelo 起的；第 5 批是磁盘、日历、是什么、问我四个的新版本 `<旧名字>-v2`，只换了看不见的小点，种子照旧名字算（`seed`）），源是 `icons.mjs`（24 格一笔单线：线 `d`、圆 `o`、圆角方块 `rect`、小点 `dots`，中文名、替换的 Lucide 名字、第几批），画法和 Design System 的 Icon、`paint.mjs` 的 `glyphSvg` 是同一份，种子由名字算出来。文件里只有 `currentColor`，用的地方定颜色。小点的半径至少 0.95，更小的画不出来（`icons.mjs` 开头）。
 - **自建模块的图标名 → 贴纸**：`art.mjs` 的 `MADE_ICON_MARKS`（Pomelo 的 `modules/custom/icons.ts` 有同样一份）。
 - **PNG**：`npm run build:marks` 按清单的 `renders` 导出到 `dist/pomelo/marks/png/`：App 图标 1024（蓝笔浅色）、菜单栏 36 像素的模板图（黑）。
-- **状态**：新生成的是 `proposed`，站主在 bench 里批了才改 `approved`（现在 262 个都是 `approved`，谁哪天在哪批的记在 `manifest.json` 的 `approved`）；`approved` 的生成结果一变，生成器就报错、不覆盖。
+- **状态**：新生成的是 `proposed`，站主在 bench 里批了才改 `approved`（现在全部是 `approved`，谁哪天在哪批的记在 `manifest.json` 的 `approved`）；`approved` 的生成结果一变，生成器就报错、不覆盖。
 - 清单字段见 `docs/architecture.md`。

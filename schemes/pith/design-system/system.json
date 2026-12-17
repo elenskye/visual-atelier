@@ -66,6 +66,10 @@
           "name": "pith-icon-side.svg"
         },
         {
+          "id": "icon-ai",
+          "name": "pith-icon-ai.svg"
+        },
+        {
           "id": "icon-kb",
           "name": "pith-icon-kb.svg"
         }
@@ -148,6 +152,18 @@
         {
           "id": "structure-brace",
           "name": "pith-structure-brace.svg"
+        },
+        {
+          "id": "structure-map",
+          "name": "pith-structure-map.svg"
+        },
+        {
+          "id": "structure-fish",
+          "name": "pith-structure-fish.svg"
+        },
+        {
+          "id": "structure-timeline",
+          "name": "pith-structure-timeline.svg"
         }
       ]
     },
@@ -362,6 +378,10 @@
         {
           "id": "plugin-excel",
           "name": "pith-plugin-excel.svg"
+        },
+        {
+          "id": "plugin-format",
+          "name": "pith-plugin-format.svg"
         },
         {
           "id": "plugin-research",

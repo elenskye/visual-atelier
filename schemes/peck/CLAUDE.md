@@ -4,7 +4,7 @@
 
 `AGENTS.md` 是指向本文件的软链接。
 
-- 这是 Peck（`~/Documents/Forge/personal-cli-studio/peck`，站主的本地 Coding Agent）的方案，0.1.0 站主 2026-11-10 批了，2026-11-24 内容不变定为 1.0.0。Peck 的计划在它自己的 `docs/roadmap.md`，规则在它的 `CLAUDE.md`；本仓库的 `ROADMAP.md` 不记 Peck。
+- 这是 Peck（`~/Documents/Forge/personal-cli-studio/peck`，站主的本地 Coding Agent）的方案，0.1.0 站主 2026-11-10 批了，2026-11-24 内容不变定为 1.0.0。Peck 的计划在它自己的 `docs/roadmap.md`，规则在它的 `CLAUDE.md`；本仓库的 `ROADMAP.md` 只在「现在」记它一行。
 - 改任何视觉基线前，先完整阅读 `DESIGN.md`；外框怎么放（三栏、右栏四个页签、卡片、权限三档）在同目录 `peck-rules.md`。
 - `approved` 的资产不改几何与参数，要改开新版本。
 - 本方案的 token 与规则不得借用其他方案（Vermilion、Pomelo）；不写 `tokens/graphic.json`、`tokens/handmade.json`。
@@ -12,4 +12,4 @@
 - **Design System**：只从本目录生成（`npm run build:ds`，`tokens.config.json` 的 themes、fonts、scaleGroups 都要认）。不直接改生成的页面。
 - **和别的会话互不冲突**（根目录 `CLAUDE.md`「几个会话怎么分」）：做 Peck 的会话负责 `schemes/peck/`、`canvases/peck-*/`；Atelier 本体（`bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录）也能直接改、照根目录的规矩提交；别家的方案（`schemes/pomelo/`、`schemes/vermilion/`、`schemes/pith/` 这些）要改先问站主。动共用的文件前先 `git status`，别人没提交的改动别动、别还原。
 - 演示只用假数据：项目名、任务、文件路径都编，不出现站主真实项目的路径。
-- 同步到 Peck 只走 `sync.json`（Peck 的 `src/vendor/peck/`），tag 叫 `peck-v<版本>`；由站主打 tag，Agent 核对 tag 再同步。
+- 同步到 Peck 只走 `sync.json`（Peck 的 `src/vendor/peck/`），tag 叫 `peck-v<版本>`，做 Peck 的会话提交后打（根目录 `CLAUDE.md`「版本与 Git」），核对 tag 再同步。
