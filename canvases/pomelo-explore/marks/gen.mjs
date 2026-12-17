@@ -241,10 +241,12 @@ const B9 = board("Places.dc.html", "设置和日历的贴纸 · 滚动条", `
 `);
 
 // ---------- canvas.json（只动这一页） ----------
-const boards = [B1, B2, B3, B4, ...appBoards, B5, B6, B7, B8, B9];
+// 一组一行：柚子；模块贴纸和换颜色、选图标；App 图标；通用贴纸、设置和日历、空状态
+const rows = [[B1, B2], [B3, B4, B6, B7], appBoards, [B5, B9, B8]];
+const boards = rows.flat();
 const GAP = 120;
 writePage({
   id: PG, name: 'R2：柚子、贴纸、App 图标', prefix: PREFIX,
-  boards: boards.map((b, i) => ({ file: b.file, x: (i % 4) * (b.w + GAP), y: Math.floor(i / 4) * (b.h + GAP + 40), w: b.w, h: b.h, title: b.title })),
+  boards: rows.flatMap((row, r) => row.map((b, i) => ({ file: b.file, x: i * (b.w + GAP), y: r * (b.h + GAP + 40), w: b.w, h: b.h, title: b.title }))),
 });
 console.log(`pomelo-explore/marks：${boards.length} 张画板 → ${path.relative(process.cwd(), PROJECT)}`);

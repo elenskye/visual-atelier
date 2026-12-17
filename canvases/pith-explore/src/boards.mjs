@@ -3,7 +3,7 @@
 import { esc, dcBoard } from '../../_lib/board.mjs';
 import { FONTS } from './base.mjs';
 import { SCHEME_CSS, ALIAS_CSS } from './scheme.mjs';
-import { LOGO, ICON, TYPE, STAGE, AGENTS, AVATARS, svg48, icon, logoMark, agentIcon, avatarIcon, pluginIcon, symbolIcon, appIcon as appIconSpan } from './marks.mjs';
+import { LOGO, ICON, TYPE, STAGE, AGENTS, AVATARS, svg48, icon, logoMark, agentIcon, avatarIcon, pluginIcon, symbolIcon, structureIcon, MARKER, appIcon as appIconSpan } from './marks.mjs';
 const appIcon = () => appIconSpan('').replace(/^<span class="">/, '').replace(/<\/span>$/, '');
 import * as C from './content.mjs';
 
@@ -134,12 +134,16 @@ ${MARKS_CSS_LITE}
 
 // ---------- 整套图标 ----------
 const TYPES = [['full', '全文'], ['excerpt', '摘抄'], ['note', '笔记'], ['web', '网页快照'], ['file', '本机文件'], ['scan', '扫描件'], ['concept', '概念卡'], ['report', '调查报告'], ['wonder', 'WonderLab'], ['answer', '存下的回答'], ['image', '图片']];
-// 名字照 tooling/pith/build.mjs 的 PLUGINS、SYMBOLS；头像的名字是 AVATARS 的 title，前五个内置角色、接着五个子代理、最后八个给自建的角色挑
-const PLUGINS = [['basic', '基础'], ['kb', '知识库'], ['library', '文献库'], ['web', '联网'], ['project', '项目'], ['pdf', 'PDF'], ['files', '文件'], ['word', 'Word'], ['excel', '表格'], ['research', '调查']];
+// 名字照 tooling/pith/build.mjs 的 PLUGINS、SYMBOLS、脉和导图的 ICON、STRUCTURE、MARKER；头像的名字是 AVATARS 的 title，前五个内置角色、接着五个子代理、最后八个给自建的角色挑
+const PLUGINS = [['basic', '基础'], ['kb', '知识库'], ['library', '文献库'], ['web', '联网'], ['project', '项目'], ['pdf', 'PDF'], ['files', '文件'], ['word', 'Word'], ['excel', '表格'], ['format', '排版'], ['research', '调查']];
 const SYMBOLS = [['lens', '放大镜'], ['scale', '天平'], ['pen', '笔'], ['chart', '图表'], ['bookmark', '书签'], ['bulb', '灯泡'], ['talk', '对话'], ['list', '清单'], ['clock', '时钟'], ['map', '地图'], ['ruler', '尺'], ['scissors', '剪刀'], ['mail', '信封'], ['compass', '指南针'], ['tube', '试管'], ['flag', '旗']];
+const MAP_ICONS = [['mai', '脉'], ['tmap', '思维导图'], ['side', '格式侧栏'], ['ai', '导图 AI']];
+const STRUCTURES = [['right', '向右'], ['left', '向左'], ['org', '组织结构'], ['time', '竖向时间线'], ['brace', '括号'], ['map', '思维导图'], ['fish', '鱼骨'], ['timeline', '横向时间线']];
+// 主题标记 16 格，颜色照 tooling/pith/build.mjs 写出的 markers/*.svg
+const marker = (id) => `<svg class="ico mk" viewBox="0 0 16 16" aria-hidden="true">${id === 'question' ? MARKER.question.replace('<circle ', '<circle style="fill:var(--color-text)" ').replace('<text ', '<text text-anchor="middle" dominant-baseline="central" style="fill:var(--color-page);font:700 11px/1 var(--sans)" ') : MARKER.star.replace('<path ', '<path style="fill:var(--color-chart-5)" ')}</svg>`;
 const AVATAR_GROUPS = [['内置角色', AVATARS.slice(0, 5)], ['子代理', AVATARS.slice(5, 10)], ['自建角色挑的', AVATARS.slice(10)]];
 export function iconsBoard() {
-  const W = 1280, H = 1340;
+  const W = 1280, H = 1480;
   const TOP = [['kb', '知识库', '叶序：一根茎上三片互生的叶，一片比一片小，顶上一颗芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，像齿轮，环心是髓']];
   const strip = (th) => `<div class="u" data-palette="{{palId}}" data-theme="${th}"><div class="u-top"><span class="u-b pith-brand">${logoMark('ib-' + th)}<b>Pith</b></span><span class="u-i">${['kb', 'lib', 'set'].map((n, i) => `<span class="pith-ink${i === 0 ? ' on' : ''}">${icon(n)}</span>`).join('')}</span></div>
 <div class="u-body"><p class="u-new pith-row">${svg48(ICON.new, 'ico')}<b>新对话</b></p><div class="u-comp"><span>问 Pith……</span><i>/ @ #</i><em class="pith-sweep">${svg48(ICON.send, 'ico')}</em></div>
@@ -157,6 +161,7 @@ export function iconsBoard() {
 .ib .types{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:12px}.ib .types span{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:11.5px;color:var(--muted)}.ib .types .ico{width:46px;height:46px;color:var(--color-text)}
 .ib .set{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-top:12px}.ib .set span{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 9px;border-radius:10px;text-align:center;font-size:11.5px;color:var(--muted)}.ib .set .ico{width:46px;height:46px;color:var(--color-text)}
 .ib .set.sym .ico{width:40px;height:40px}
+.ib .set .mk{width:26px;height:26px;margin:10px 0}
 .ib .avs{display:grid;grid-template-columns:5fr 5fr 8fr;gap:28px;margin-top:12px}.ib .avs h4{margin:0;font:400 11.5px/1 var(--sans);color:var(--faint)}.ib .avs .set{margin-top:8px}.ib .avs .pith-avatar{width:44px;height:44px}
 .ib .sec{margin-top:26px}
 .ib .stages{display:flex;gap:28px;margin-top:12px}.ib .stages span{display:flex;align-items:center;gap:10px;font:18px/1 var(--serif);white-space:nowrap}.ib .stages .ico{width:38px;height:38px;color:var(--sea)}
@@ -183,7 +188,8 @@ export function iconsBoard() {
 <div class="row2"><div><h3>界面里的</h3><div class="ui">${[['new', '新对话'], ['search', '搜索 ⌘K'], ['send', '发送'], ['inbox', '暂存箱']].map(([n, t]) => `<span>${svg48(ICON[n], 'ico')}${t}</span>`).join('')}</div>
 <h3 style="margin-top:22px">生长阶段 <span>只在这里写名字</span></h3><div class="stages">${[0, 1, 2].map((k) => `<span class="g${k}">${svg48(STAGE[k], 'ico')}${['发芽', '生长', '常青'][k]}</span>`).join('')}</div></div>
 <div><h3>知识库里的十一种记录</h3><div class="types">${TYPES.map(([k, t]) => `<span>${svg48(TYPE[k], 'ico')}${t}</span>`).join('')}</div></div></div>
-<div class="sec"><h3>插件 <span>放上鼠标</span></h3><div class="set" style="--n:10">${PLUGINS.map(([k, t]) => `<span class="pith-ink">${pluginIcon(k)}${t}</span>`).join('')}</div></div>
+<div class="sec"><h3>插件 <span>放上鼠标</span></h3><div class="set" style="--n:11">${PLUGINS.map(([k, t]) => `<span class="pith-ink">${pluginIcon(k)}${t}</span>`).join('')}</div></div>
+<div class="sec"><h3>脉和导图 <span>放上鼠标；最后三枚是导图的类型和主题标记</span></h3><div class="set" style="--n:15">${MAP_ICONS.map(([k, t]) => `<span class="pith-ink">${icon(k)}${t}</span>`).join('')}${STRUCTURES.map(([k, t]) => `<span class="pith-ink">${structureIcon(k)}${t}</span>`).join('')}<span>${svg48(TYPE.map, 'ico')}导图</span><span>${marker('question')}问号</span><span>${marker('star')}星</span></div></div>
 <div class="sec"><h3>通用图标 <span>放上鼠标</span></h3><div class="set sym" style="--n:16">${SYMBOLS.map(([k, t]) => `<span class="pith-ink">${symbolIcon(k)}${t}</span>`).join('')}</div></div>
 <div class="sec"><h3>头像</h3><div class="avs">${AVATAR_GROUPS.map(([g, list]) => `<div><h4>${g}</h4><div class="set" style="--n:${list.length}">${list.map((a) => `<span class="pith-ink">${avatarIcon(a.id)}${esc(a.title)}</span>`).join('')}</div></div>`).join('')}</div></div>
 <h3 style="margin-top:26px">用起来 <span>顶栏、对话历史的「新对话」、输入框、知识库卡片；亮、暗各一条</span></h3><div class="strips">${strip('light')}${strip('dark')}</div>`;

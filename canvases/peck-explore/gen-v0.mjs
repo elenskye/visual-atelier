@@ -394,10 +394,10 @@ const layout = {
   'Main.dc.html': { x: 0, y: 0, w: W, h: H, title: '主界面 · 任务进行中（深色）' },
   'Main-Light.dc.html': { x: W + 80, y: 0, w: W, h: H, title: '主界面 · 任务进行中（浅色）' },
   'Done.dc.html': { x: 0, y: ROW, w: W, h: H, title: '主界面 · 任务完成（默认留着，撤销在右上）' },
-  'Home.dc.html': { x: W + 80, y: ROW, w: W, h: H, title: '项目列表（打开第一眼）' },
-  'Cards.dc.html': { x: 0, y: ROW * 2, w: W, h: H, title: '卡片：ASK、高危确认、要 Key、菜单栏和通知' },
-  'Settings.dc.html': { x: W + 80, y: ROW * 2, w: W, h: H, title: '设置：一个面板替掉三个对话框（浅色）' },
-  'Tokens.dc.html': { x: 0, y: ROW * 3, w: W, h: 1100, title: '色板、字体、控件、动效（左深右浅）' },
+  'Home.dc.html': { x: W + 80, y: ROW, w: W, h: H, title: '项目列表 · 打开第一眼' },
+  'Cards.dc.html': { x: 0, y: ROW * 2, w: W, h: H, title: '卡片 · ASK、高危确认、要 Key、菜单栏和通知' },
+  'Settings.dc.html': { x: W + 80, y: ROW * 2, w: W, h: H, title: '设置 · 一个面板替掉三个对话框（浅色）' },
+  'Tokens.dc.html': { x: 0, y: ROW * 3, w: W, h: 1100, title: 'Token · 色板、字体、控件、动效（左深右浅）' },
 };
 for (const k of Object.keys(layout)) layout[k] = { ...layout[k], radius: 12 };
 const canvas = {

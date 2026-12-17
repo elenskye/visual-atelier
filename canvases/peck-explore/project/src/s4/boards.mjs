@@ -293,7 +293,7 @@ function iconBoard() {
       <div class="icl"><div class="pk-mod pk-mod--run box">${m.modHead('SMALL', '小尺寸重画 · 1:1')}${small}<p class="nt5">第一版的小尺寸借的是第 1 步给菜单栏画的 16 格鸟：头占得太大、喙短、脖子粗。重画的照 J2 一格一格缩：冠羽往后掠、喙张开、脖子收成尖。</p>${kin}</div>
         <div class="pk-mod box">${m.modHead('A3', '现在的图标 · 设置里能换')}${a3}</div>
         <div class="pk-mod box">${m.modHead('MENU BAR', '换成 14 格的鸟 · 收尾')}<div style="display:flex;flex-direction:column;gap:8px">${bar('l')}${bar('d')}</div>${mcmp}<p class="nt5">和 16 像素 App 图标同一只鸟，一格 1pt，@1x、@2x 都是整像素；状态和鸟隔 3 格。</p></div></div></div></div>`;
-  return { file: 'DS-Icon.dc.html', w: 1280, h: 1000, title: '图标 · 底板用第 1 步的比例，小尺寸重画', html: shell({ title: '图标 · 底板用第 1 步的比例', css: ICON_CSS, body, w: 1280, h: 1000 }) };
+  return { file: 'DS-Icon.dc.html', w: 1280, h: 1000, title: '图标 · 底板占 7/8，小尺寸重画', html: shell({ title: '图标 · 底板用第 1 步的比例', css: ICON_CSS, body, w: 1280, h: 1000 }) };
 }
 
 export function boards({ built, published }) {

@@ -113,7 +113,7 @@
 
 ## 6. 标志与图标
 
-- **App 图标 J2**（主图标，Dock、Finder、打包）：32 格像素鸟，鸟青 #00E5FF、冠羽 #A8F6FF，眼睛空着；深海渐变 #16214A → #050816 的底板占画面 7/8（第 1 步的比例，站主 2026-11-10 定），圆角 22.5%。底板占 7/8 时每个尺寸一格都是整像素：1024、512、256 用 J2（32 格），一格 28、14、7 像素；128、64、32 用照 J2 缩、手修的 28 格鸟，一格 4、2、1 像素；16 用 14 格的鸟。（第一版小尺寸借的是菜单栏的 16 格鸟，站主 2026-11-10 说脸太臃肿，重画了。）64 以上加一圈光，128 以上底板下一点阴影；32、16 不加光。底稿 `marks/app-icon/j2.svg`（256 以上）、`j2-128.svg`、`j2-64.svg`、`j2-32.svg`（16@2x 也用它）、`j2-16.svg`。
+- **App 图标 J2**（主图标，Dock、Finder、打包）：32 格像素鸟，鸟青 #00E5FF、冠羽 #A8F6FF，眼睛空着；深海渐变 #16214A → #050816 的底板占画面 7/8（第 1 步的比例，站主 2026-11-10 定），圆角 22.5%。底板占 7/8 时每个尺寸一格都是整像素：1024、512、256 用 J2（32 格），一格 28、14、7 像素；128、64、32 用照 J2 缩、手修的 28 格鸟，一格 4、2、1 像素；16 用 14 格的鸟。64 以上加一圈光，128 以上底板下一点阴影；32、16 不加光。底稿 `marks/app-icon/j2.svg`（256 以上）、`j2-128.svg`、`j2-64.svg`、`j2-32.svg`（16@2x 也用它）、`j2-16.svg`。
 - **A3**（现在的图标润色，设置里能换）：位图 `marks/raster/a3.png`（1024），只出 Dock 用的 128 以上；底板本来就占 87%，和 J2 一样大，不用缩。
 - **菜单栏模板图**：18pt，14 格的鸟（和 16 像素 App 图标同一只，站主 2026-11-10 定换掉第 1 步的 16 格胖脸鸟），一格 1pt，@1x、@2x 都是整像素；黑 + 透明由系统上色，眼睛空着。鸟在 18 格里占 x 4–13、y 5–13，右边的状态和鸟隔 3 格。四个状态：空闲、在跑（三颗点轮流亮）、等你（问号）、在跑 N 个（v0.7 起）。
 - **界面图标**：8×8 像素格画成 16（小处 12、大处 24），26 个，在 Design System 里是 `pk-i pk-i--<名字>`（CSS 遮罩，颜色跟字走）。
@@ -121,7 +121,7 @@
 
 ## 7. Design System
 
-- 云端「Peck」Design System（现用账号）：https://claude.ai/artifact/KpUihg5AHn6cw1ggNTx6s1。源在 `design-system/`（照 visual-atelier 的格式：system.json、tokens.config.json、README.md、bundle.css、components/）；第一主题深色，类名都以 `pk-` 开头，没有 JS 组件。
+- Design System「Peck」的源在 `design-system/`（照 visual-atelier 的格式：system.json、tokens.config.json、README.md、bundle.css、components/）；第一主题深色，类名都以 `pk-` 开头，没有 JS 组件。
 - 挂到画布上：`project/ds/peck/` 放 tokens.json、tokens.css、components/bundle.css、bundle.js 和两个字体文件，画板只引 tokens.css 和 bundle.css。
 
 ## 8. 待确认

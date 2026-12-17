@@ -20,7 +20,7 @@ if (!process.env.VA_ROOT) throw new Error('要设 VA_ROOT（visual-atelier 的 t
 // 1. 方案文件
 const pubPath = path.join(OUT, 'scheme/design-system/published.json');
 const published = existsSync(pubPath) ? JSON.parse(readFileSync(pubPath, 'utf8')) : null;
-const files = schemeFiles({ dsUrl: published?.url, a3: readFileSync(path.join(OUT, '..', A3_SRC)) });
+const files = schemeFiles({ a3: readFileSync(path.join(OUT, '..', A3_SRC)) });
 for (const [p, text] of Object.entries(files)) {
   const f = path.join(OUT, 'scheme', p);
   mkdirSync(path.dirname(f), { recursive: true });

@@ -26,7 +26,7 @@ const cv = JSON.parse(readFileSync(cpath, 'utf8'));
 // 页名、页的先后、画布打开时落在哪一页都以 canvas.json 为准（站主在界面里能改名、删页，2026-11-13）；
 // 这一页还没有时才加上，名字用下面这个
 cv.pages = cv.pages || [];
-if (!cv.pages.some((p) => p.id === PAGE)) cv.pages.push({ id: PAGE, name: '优化 · 外框小样（第四轮为准）：右栏四个模块、ONE SHOT、规则第三版' });
+if (!cv.pages.some((p) => p.id === PAGE)) cv.pages.push({ id: PAGE, name: 'R1：右栏模块、ONE SHOT、外框规则' });
 for (const b of boards) {
   cv.boards[b.file] = { x: b.x, y: b.y, w: b.w || 1280, h: b.h || 800, title: b.title, page: PAGE, is_interactive: true, radius: 12 };
 }

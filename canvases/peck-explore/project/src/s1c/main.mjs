@@ -264,7 +264,7 @@ export function boards() {
     return { root, clock: String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0') };
   }`;
     const html = board({ title, css: CSS, body: body(moment), props: { ...PROPS.theme(def), ...PROPS.font, ...PROPS.lc }, logic });
-    out.push({ file, x, y: 0, title, html });
+    out.push({ file, x, y: 0, title: `主样板 · ${title}`, html });
   }
   return out;
 }

@@ -19,7 +19,7 @@ Pomelo 的 Explore Deck：探索和优化都在这一块，按页分。站主在
 | R1：外框（B3） | 5 张 `Frame-*`，能玩的原型 | `frame/` |
 | R2：柚子、贴纸、App 图标 | 12 张 `Marks-*` | `marks/` |
 | R3：界面小图标 | 3 张 `Icons-*` | `icons/` |
-| R4：动效、空状态 | 7 张 `Motion-*` | `motion/` |
+| R4：动效、空状态 | 8 张 `Motion-*` | `motion/` |
 | R5：Atlas 年度小报 | 5 张 `Atlas-*` | `atlas/` |
 | R6：见字如面原型 | 7 张 `Notes-*`，能玩的原型 | `notes/` |
 | R7：见字如面格式条、PDF | `Notes-Toolbar`、`Notes-Export`、`Notes-PDF-Pomelo`、`Notes-PDF-Print` | `notes/` |

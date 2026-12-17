@@ -4,23 +4,23 @@ Peck（站主的本地 Coding Agent）的视觉探索画布。简报和日志在
 
 页的名字和留什么照 `canvases/README.md`「Explore Deck 的规矩」：探索全留；外框小样四轮是优化，每项只留最新的一份。页的 id 还是原来的（`v0`、`s1r1`…），生成器靠它只写自己那一页。
 
-| 页 | 生成器 | 画板 |
-| --- | --- | --- |
-| EX1：初版（11/08，整版退回） | `gen-v0.mjs`（跑不了，留作记录） | 7 张 `X1-*`：`Main`、`Main-Light`、`Done`、`Home`、`Cards`、`Settings`、`Tokens` |
-| EX2：配色、动效、图标（图形语言第一轮） | `project/src/s1/` | 6 张 `X2-*` |
-| EX3：主样板、四个细节、ASK 卡片、图标（第二轮） | `project/src/s1b/` | 6 张 `X3-*` |
-| EX4：界面字体、浅色的青、像素角、图标（第三轮） | `project/src/s1c/` | 6 张 `X4-*` |
-| R1：右栏模块、ONE SHOT、规则第三版（外框小样第四轮） | `project/src/s2d/` | 5 张 `Frame-*`（`Report`、`Rules`、`Side`、`SideFlow`、`Wide`），`peck-rules.md` 第三版 |
-| R2：外框小样（只在前两轮画过的） | 冻结（`s2/`、`s2b/`） | 6 张 `Frame-*`：`Flow`（流程一览）、`Anatomy`（外框解剖）、`Settings`、`Api`、`States`、`StatesFlow`（迁移测试） |
-| R3：色板、对比度、控件、字和尺寸、图标、动效（方案） | `project/src/s3/` | 7 张 `Scheme-*`；定值源 `tokens.mjs` |
-| R4：Design System | `project/src/s4/` | 4 张 `DS-*`；写方案 `project/scheme/`、构建 Design System、挂到 `project/ds/peck/` |
+| 页 | 哪一轮 | 生成器 | 画板 |
+| --- | --- | --- | --- |
+| EX1：初版（11/08，整版退回） | 初版 | `gen-v0.mjs`（跑不了，留作记录） | 7 张 `X1-*`：`Main`、`Main-Light`、`Done`、`Home`、`Cards`、`Settings`、`Tokens` |
+| EX2：配色、动效、图标 | 第 1 步图形语言第一轮 | `project/src/s1/` | 6 张 `X2-*` |
+| EX3：主样板、四个细节、ASK 卡片、图标 | 第 1 步第二轮 | `project/src/s1b/` | 6 张 `X3-*` |
+| EX4：界面字体、浅色的青、像素角、图标 | 第 1 步第三轮 | `project/src/s1c/` | 6 张 `X4-*` |
+| R1：右栏模块、ONE SHOT、外框规则 | 第 2 步外框小样第四轮 | `project/src/s2d/` | 5 张 `Frame-*`（`Report`、`Rules`、`Side`、`SideFlow`、`Wide`），`peck-rules.md` 第三版 |
+| R2：外框小样 | 第 2 步前两轮（只在那里画过的） | 冻结（`s2/`、`s2b/`） | 6 张 `Frame-*`：`Flow`（流程一览）、`Anatomy`（外框解剖）、`Settings`、`Api`、`States`、`StatesFlow`（迁移测试） |
+| R3：色板、对比度、控件、字和尺寸、图标、动效 | 第 3 步方案 | `project/src/s3/` | 7 张 `Scheme-*`；定值源 `tokens.mjs` |
+| R4：Design System | 第 4 步 | `project/src/s4/` | 4 张 `DS-*`；写方案 `project/scheme/`、构建 Design System、挂到 `project/ds/peck/` |
 
 `s2/`、`s2b/`、`s2c/` 的生成器一跑就停（`FROZEN_OK=1 PECK_OUT=<别的目录>` 才跑），别写回 `project/`。
 
 ## 这些文件是什么
 
 - `project/`：画板、`canvas.json`、简报、规则、生成器 `src/`、方案 `scheme/`、挂上的 Design System `ds/peck/`。生成器在 `project/src/`。
-- `project/scheme/` 就是 `schemes/peck/` 的生成部分（0.1.0，approved）。`schemes/peck/` 另有不是生成的：`CLAUDE.md`、`AGENTS.md`、`sync.json`、各目录 `README.md`、`type/fonts/`。
+- `project/scheme/` 就是 `schemes/peck/` 的生成部分（1.0.1，approved）。`schemes/peck/` 另有不是生成的：`CLAUDE.md`、`AGENTS.md`、`sync.json`、各目录 `README.md`、`type/fonts/`。
 - `blobs/`：画板用的六个文件（两个字体，第 1 步的四张位图：现在的图标原图 `b44f0f…`、A1 `75a536…`、A2 `2e8a78…`、A3 `b2b77d…`）。
 - `gen-v0.mjs`：初版 7 张的生成器，读的是第一版方案（已经整份换掉），现在跑不了，留作记录。
 - `.ds/`（不进 Git）：第 4 步生成器构建出的 Design System。

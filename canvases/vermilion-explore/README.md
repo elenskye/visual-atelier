@@ -5,7 +5,7 @@ Vermilion 图形语言的探索画布，探索已经结束。四轮都是探索�
 | 页 | 画板（`project/<名字>.dc.html`） | 图片来自 |
 | --- | --- | --- |
 | EX1：五个方向（A 一笔、B 流线、C 涟漪、D 剪纸、E 笔势） | `X1-Overview-light`、`X1-Overview-dark`；放进网站里看：`X1-A-one-line`、`X1-B-flow`、`X1-C-ripple`、`X1-D-paper`、`X1-E-brush` | `render.js`；B 方向的 6 个分类图形（明暗共 12 张）在 `blobs/`；放进网站的图形内联在页面里 |
-| EX2：深挖笔势，融合剪纸 | `X2-Dimensions`、`X2-Fusion`、`X2-Site-light`、`X2-Site-dark` | `render.js`、`render2.js` |
+| EX2：深挖笔势、融合剪纸 | `X2-Dimensions`、`X2-Fusion`、`X2-Site-light`、`X2-Site-dark` | `render.js`、`render2.js` |
 | EX3：规则成文、迁移测试 | `X3-Icons`、`X3-PPT`、`X3-Pomelo`、`X3-Loading` | `render2.js`、`render3.js`、`render4.js`；加载动画全部内联 |
 | EX4：飞白、大图的墨感 | `X4-Ink` | `render3.js`、`render4.js` |
 
