@@ -25,6 +25,7 @@ function consumerOf(scheme, name) {
   const spec = readJson(path.join(ROOT, 'schemes', scheme, 'sync.json'));
   const c = spec.consumers[name];
   if (!c) throw new Error(`schemes/${scheme}/sync.json 没有登记消费方 ${name}`);
+  if (!c.root) throw new Error(`schemes/${scheme}/sync.json 的 ${name} 没有 root：这个消费方的仓库不在了，清单只是留档`);
   const root = path.resolve(expandHome(c.root));
   const target = path.resolve(root, c.dir);
   if (!target.startsWith(root + path.sep)) throw new Error(`同步目录 ${c.dir} 不在 ${root} 里面`);

@@ -23,16 +23,15 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 ## 几个会话怎么分（谁能改什么）
 
-用 Atelier 的项目（现在是 Pomelo、Peck、Pith，以后加的也一样）的会话，和本仓库的会话一样在这里做事、照本文件的规矩：
+用 Atelier 的项目（现在是 Pomelo、Pith，以后加的也一样）的会话，和本仓库的会话一样在这里做事、照本文件的规矩：
 
 - **先读本文件**：这次要用到本仓库（改视觉、同步方案、用 `dw` 看画布、改 Atelier 本身），开工前先读本文件，再照「开工前」读要读的。
 - **全部权限**：Atelier 本体（`bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录的规则和配置、`package.json`）和自己负责的那块（下表）都能直接编辑、优化、更新，照「版本与 Git」提交、打 tag，不用先问、不用另开会话。发现 Atelier 不顺，就在这里改，记进 `CHANGELOG.md`。
 - **别家的方案先问**：下表里别的项目负责的方案、画布、工具，要改先问站主（核心约定 1）；站主同意的例外记在 `ROADMAP.md`「授权记录」。
 
 各会话负责的块（这块的发版、Design System 的发布、同步进消费方由它做）：
-- 本仓库的会话：Atelier 本体的计划（`ROADMAP.md`「接下来」）、`schemes/vermilion/`、`schemes/_template/`、`canvases/vermilion-*/`、还没有归属的新方案。
+- 本仓库的会话：Atelier 本体的计划（`ROADMAP.md`「接下来」）、`schemes/vermilion/`、`schemes/_template/`、`canvases/vermilion-*/`、还没有归属的新方案；留档的 `schemes/peck/`、`canvases/peck-*/`（Peck 的仓库已停止开发并删除，只作参考）。
 - Pomelo 的会话：`schemes/pomelo/`、`canvases/pomelo-*/`、`tooling/atlas/`、`tooling/handmade/`。
-- Peck 的会话：`schemes/peck/`、`canvases/peck-*/`。
 - Pith 的会话：`schemes/pith/`、`schemes/pith-wonder-*/`、`canvases/pith-*/`、`tooling/pith/`。
 几个会话在同一个工作区里一起做：动之前读最新的；只 `git add` 自己改的文件；别人没提交的改动别动、别还原；共用的 `CHANGELOG.md`、`ROADMAP.md`「现在」的方案行、`README.md` 的方案表各写各的那一条。细则、第二条线的 Git 规矩在 `docs/sessions.md`。
 

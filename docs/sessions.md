@@ -15,7 +15,7 @@
 
 ## 几个会话一起做
 
-同一个仓库、同一个工作区，各照各的计划：本仓库的会话照 `ROADMAP.md`，Pomelo、Peck、Pith 的会话照各自仓库的计划。谁能改什么见 `CLAUDE.md`「几个会话怎么分」。
+同一个仓库、同一个工作区，各照各的计划：本仓库的会话照 `ROADMAP.md`，Pomelo、Pith 的会话照各自仓库的计划。谁能改什么见 `CLAUDE.md`「几个会话怎么分」。
 
 - **从别的项目来**：会话开在自己的仓库、把本仓库加为第二个目录（Pith 那边叫「pith 环境」），也可能直接开在这里。用到本仓库先读 `CLAUDE.md`；在这里的提交、版本、tag 照本仓库的规矩。改了本体跑对应的验证，记进 `CHANGELOG.md`。
 - **Pith 用别的方案就复制**：复制成新方案 `pith-wonder-<名字>`（Design System「Pith Wonder - <名字>」），原方案不动，`DESIGN.md` 第一节写从哪个方案、哪个版本复制的。App 用的 `pith` 和 WonderLab 用的 `pith-wonder-*` 不共用 token。

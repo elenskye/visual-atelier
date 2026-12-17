@@ -1,6 +1,6 @@
 # ROADMAP
 
-visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各自的仓库）。结果的摘要在 `CHANGELOG.md`，历史归档见 `history/README.md`。方案的版本号各记各的，和仓库的版本号分开。
+visual-atelier 自己的状态和计划（Pomelo、Pith 的计划在各自的仓库）。结果的摘要在 `CHANGELOG.md`，历史归档见 `history/README.md`。方案的版本号各记各的，和仓库的版本号分开。
 
 ## 现在
 
@@ -8,14 +8,14 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **方案**（每个方案一行，各会话只改自己那一行）：
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。
   - **Pomelo** `1.0.4`：已同步进 Pomelo；方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
-  - **Peck** `1.0.1`：由 Peck 的会话做（`schemes/peck/CLAUDE.md`）。
-  - **Pith** `1.13.1`：跟着 Pith 3.4.1（每一版在 `CHANGELOG.md`「方案版本」），视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
-- **几个会话一起做**：本仓库、Pomelo、Peck、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。
+  - **Peck** `1.0.1`：留档。Peck 的仓库已经停止开发并删除（2026-12-17 站主定），方案、Design System、画布留作别的仓库和以后开发的参考（`schemes/peck/CLAUDE.md`）。
+  - **Pith** `1.13.2`：跟着 Pith 3.4.1（每一版在 `CHANGELOG.md`「方案版本」），视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
+- **几个会话一起做**：本仓库、Pomelo、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。
 
 ## 接下来
 
-- **本仓库**：没有排期的本体开发；Pomelo、Peck、Pith 用的时候发现工具、Skill 不顺，回这里改。
-- **以后**（没排期）：Peck 方案的后续视觉；Vermilion 的新工作（网站、PPT、动图）；MCP 接 Pomelo 的柚子和 Peck。
+- **本仓库**：没有排期的本体开发；Pomelo、Pith 用的时候发现工具、Skill 不顺，回这里改。
+- **以后**（没排期）：Vermilion 的新工作（网站、PPT、动图）；MCP 接 Pomelo 的柚子。
 
 ## 知道的限制
 
@@ -44,7 +44,7 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 ## 授权记录
 
 - **网站**：默认只读，要改照 `CLAUDE.md`「权限边界」按文件问站主。
-- **用 Atelier 的项目**：Pomelo、Peck、Pith 的会话对本仓库有全部权限，照 `CLAUDE.md`「几个会话怎么分」。
+- **用 Atelier 的项目**：Pomelo、Pith 的会话对本仓库有全部权限，照 `CLAUDE.md`「几个会话怎么分」。
 - **Pomelo 仓库**：由 Pomelo 的会话开发；本仓库的会话只读，要改先问站主。例外：能写 Pomelo 的 `docs/atelier-sync.md`（用时再建，Pomelo 做完删）。
 - **Pith 仓库**（`~/Documents/Forge/pith`）：由 Pith 的会话开发，照它自己的 `CLAUDE.md`；本仓库别的会话对它只读。同步进 Pith 照 `docs/adoption.md`，每次要站主说一声。
 - **Codex、Antigravity 的配置**：项目级配置在仓库里；用户目录里的没改。

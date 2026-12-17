@@ -81,7 +81,7 @@ Pomelo「有板有眼」靠这一套在自己的窗口里启动、停止、看�
 | Codex | `.codex/config.toml` | 只在目录被信任时读：第一次问时同意，或 `~/.codex/config.toml` 给路径写 `trust_level = "trusted"`。项目里的优先。`codex mcp add` 只写用户配置 |
 | Antigravity（Argon） | `.agents/plugins/dw/`（`plugin.json` 加 `mcp_config.json`） | 它不读工作区根的 `.agents/mcp_config.json`，工作区里的 MCP 只能放进插件；全局配置在 `~/.gemini/config/mcp_config.json`，这里不用。命令行 `agy` 同样读这个插件，服务器名 `dw_dw`，用 `call_mcp_tool` 调，说明里点名 `dw_dw` 它才找得到 |
 
-Codex、Antigravity 的命令是 `/bin/sh -c 'exec "$(git rev-parse --show-toplevel)/bench/bin/dw-mcp.sh"'`，从仓库哪一层启动都找得到根。Peck 自己的循环不读 `.mcp.json`，要在 Peck 的「设置 → MCP」加一台：名字 `dw`，命令写本仓库（或 worktree）`bench/bin/dw-mcp.sh` 的完整路径。
+Codex、Antigravity 的命令是 `/bin/sh -c 'exec "$(git rev-parse --show-toplevel)/bench/bin/dw-mcp.sh"'`，从仓库哪一层启动都找得到根。不读 `.mcp.json` 的 Agent 自己加一台：名字 `dw`，命令写本仓库（或 worktree）`bench/bin/dw-mcp.sh` 的完整路径。
 
 自己试（仓库根目录）：
 

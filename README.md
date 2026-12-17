@@ -6,8 +6,8 @@
 | --- | --- | --- |
 | `schemes/vermilion/`（朱红） | 个人网站，以及站主的 PPT 与动图 | `1.5.0`，已上线 |
 | `schemes/pomelo/`（柚儿园） | Pomelo | `1.0.4`；由 Pomelo 的会话做，计划在 Pomelo 的 `docs/roadmap.md` |
-| `schemes/peck/` | Peck（站主的本地 Coding Agent） | `1.0.1`；由 Peck 的会话做，计划在 Peck 自己的仓库 |
-| `schemes/pith/` | Pith（站主的 macOS 研究工作台）的 App 界面：花园笔记 × 铅字 × 数字花园；WonderLab 作品另起 `pith-wonder-*` | `1.13.1`；由 Pith 的会话做 |
+| `schemes/peck/` | Peck（站主的本地 Coding Agent） | `1.0.1`，留档：Peck 的仓库已停止开发并删除，方案和 Design System 留作参考 |
+| `schemes/pith/` | Pith（站主的 macOS 研究工作台）的 App 界面：花园笔记 × 铅字 × 数字花园；WonderLab 作品另起 `pith-wonder-*` | `1.13.2`；由 Pith 的会话做 |
 
 ## 开始
 

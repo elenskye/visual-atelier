@@ -6,7 +6,7 @@ Peck（站主的本地 Coding Agent）的视觉探索画布。简报和日志在
 
 | 页 | 哪一轮 | 生成器 | 画板 |
 | --- | --- | --- | --- |
-| EX1：初版（11/08，整版退回） | 初版 | `gen-v0.mjs`（跑不了，留作记录） | 7 张 `X1-*`：`Main`、`Main-Light`、`Done`、`Home`、`Cards`、`Settings`、`Tokens` |
+| EX1：初版 | 初版，11/08 整版退回 | `gen-v0.mjs`（跑不了，留作记录） | 7 张 `X1-*`：`Main`、`Main-Light`、`Done`、`Home`、`Cards`、`Settings`、`Tokens` |
 | EX2：配色、动效、图标 | 第 1 步图形语言第一轮 | `project/src/s1/` | 6 张 `X2-*` |
 | EX3：主样板、四个细节、ASK 卡片、图标 | 第 1 步第二轮 | `project/src/s1b/` | 6 张 `X3-*` |
 | EX4：界面字体、浅色的青、像素角、图标 | 第 1 步第三轮 | `project/src/s1c/` | 6 张 `X4-*` |

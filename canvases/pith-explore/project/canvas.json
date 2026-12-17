@@ -12,7 +12,7 @@
   "pages": [
     {
       "id": "r1",
-      "name": "R1：Pith 定稿（App、Logo、顶栏、Pith 在想、图标）"
+      "name": "R1：Pith 定稿"
     }
   ],
   "boards": {
@@ -83,7 +83,7 @@
       "namespace": "pith",
       "artifact": "https://claude.ai/artifact/CPavXvD8wdYuEEXbVhYqAb",
       "version": null,
-      "copiedAt": "2026-12-17T07:50:57Z"
+      "copiedAt": "2026-12-17T08:54:22Z"
     }
   ]
 }

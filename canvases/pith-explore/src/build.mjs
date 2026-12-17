@@ -19,6 +19,6 @@ const row = [
 let x = 0;
 const boards = [{ file: 'Pith-Notes.dc.html', html: G.html, x: 0, y: 0, w: G.w, h: G.h, title: '先看这张 · 这一页是什么、方案在哪、怎么用' }];
 for (const [file, b, title, inter] of row) { boards.push({ file, html: b.html, x, y: G.h + 120, w: b.w, h: b.h, title, ...(inter ? { is_interactive: true } : {}) }); x += b.w + GAP; }
-writePage({ id: 'r1', name: 'R1：Pith 定稿（App、Logo、顶栏、Pith 在想、图标）', prefix: 'Pith-', boards });
+writePage({ id: 'r1', name: 'R1：Pith 定稿', prefix: 'Pith-', boards });
 for (const r of await apcaReport()) console.log(`${r.palette} ${r.mode === 'light' ? '亮' : '暗'}：${r.pass ? '全过' : '有不过的'}，最紧的一对 ${r.min.use} Lc ${r.min.lc.toFixed(1)}（要 ${r.min.min}）`);
 console.log(`r1：${boards.length} 张板（含说明板）`);
