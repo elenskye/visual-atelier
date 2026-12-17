@@ -3,7 +3,7 @@
   "name": "pith",
   "title": "Pith",
   "status": "approved",
-  "version": "1.13.1",
+  "version": "1.13.2",
   "motion": {
     "default": "calm",
     "expressive": "registered-surfaces-only"

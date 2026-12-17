@@ -8,7 +8,7 @@
   "trigger": "悬停或键盘聚焦；用 .is-hover 重演，.is-frame 加 --at 定格",
   "durationMs": 600,
   "reducedMotion": "直接显示图标终态，显式定格仍可用",
-  "use": "顶栏的脉和思维导图、格式侧栏按钮、导图的五种结构",
+  "use": "顶栏的脉和思维导图、格式侧栏按钮、导图的八种结构",
   "source": "Pith 3.2.0「脉和导图」交互页 12-14 定稿",
   "requires": ["design-system/bundle.css"],
   "files": {

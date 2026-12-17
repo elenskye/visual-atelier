@@ -146,7 +146,7 @@ const SIDE = `<g class="t"><path class="so fr" fill-rule="evenodd" d="M10 8H38A4
 const AI = `<g class="t"><path class="so" fill-rule="evenodd" d="M12 6H36A6 6 0 0 1 42 12V28A6 6 0 0 1 36 34H21L11.5 42.5L13.4 34H12A6 6 0 0 1 6 28V12A6 6 0 0 1 12 6ZM15.4 27.8C15.8 18.4 23.4 12 34 12.2C33.8 22 26 28.4 15.4 27.8Z"/>${st('M16.4 27L28.4 17.6', 1.6)}${ball(15.4, 27.8, 3)}</g>`;
 export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND, inbox: INBOX, mai: MAI, tmap: TMAP, side: SIDE, ai: AI };
 
-// 导图的五种结构（48 格）和两种主题标记（16 格）。
+// 导图的八种结构（48 格）和两种主题标记（16 格）。
 export const STRUCTURE = {
   right: `<g class="t"><rect class="so r" x="4" y="18" width="13" height="12" rx="4"/><path class="st l1" pathLength="1" d="M17 24C23 24 22 11 28 11" stroke-width="2.2"/><path class="st l2" pathLength="1" d="M17 24H28" stroke-width="2.2"/><path class="st l3" pathLength="1" d="M17 24C23 24 22 37 28 37" stroke-width="2.2"/><rect class="co p1" x="29" y="8" width="14" height="6" rx="3"/><rect class="so p2" x="29" y="21" width="11" height="6" rx="3"/><rect class="so p3" x="29" y="34" width="14" height="6" rx="3"/></g>`,
   left: `<g class="t"><rect class="so r" x="31" y="18" width="13" height="12" rx="4"/><path class="st l1" pathLength="1" d="M31 24C25 24 26 11 20 11" stroke-width="2.2"/><path class="st l2" pathLength="1" d="M31 24H20" stroke-width="2.2"/><path class="st l3" pathLength="1" d="M31 24C25 24 26 37 20 37" stroke-width="2.2"/><rect class="co p1" x="5" y="8" width="14" height="6" rx="3"/><rect class="so p2" x="8" y="21" width="11" height="6" rx="3"/><rect class="so p3" x="5" y="34" width="14" height="6" rx="3"/></g>`,
