@@ -13,7 +13,8 @@
 | 1.0.3 | 11-27 | 用 Atelier 的项目对本仓库有全部权限，四个仓库的规则对齐 |
 | 1.0.4 | 12-02 | `~/Documents/GitHub` 改名 `~/Documents/Forge`，路径跟着改 |
 | 1.0.5 | 12-04 | 仓库公开，规则和画布说明按公开范围校正 |
-| 1.0.6 | 12-07 | 文档压过一遍（历史只留线索，云端只留 `docs/cloud.md` 的做法）；Pomelo、Peck 探索页的画板照规范改名；站主在界面里的改名、删板、删页记进 `edits.json`，重跑生成器不再改回去；`build:ds` 每次从空目录构建，bench 列出没上传过的资产；三块画布的 Design System 副本重装；动效导出时间停住、每帧用新副本，`atlas-envelope` 和四个柚子表情两次导出逐字节一样（Pomelo 11 个零件的 GIF 字节因此变了，下次发版重出） |
+| 1.0.6 | 12-07 | 文档压过一遍（历史只留线索，云端只留 `docs/cloud.md` 的做法）；Pomelo、Peck 探索页的画板照规范改名；站主在界面里的改名、删板、删页记进 `edits.json`，重跑生成器不再改回去；`build:ds` 每次从空目录构建，bench 列出没上传过的资产；三块画布的 Design System 副本重装；动效导出时间停住、每帧用新副本，`atlas-envelope` 和四个柚子表情两次导出逐字节一样（Pomelo 11 个零件的 GIF 字节因此变了；GIF 只在 `dist/`，不进 Git、不同步，重新构建就是新的） |
+| 1.0.7 | 12-17 | 四套方案只在本地整理：Pith 的 Design System 跟上 1.13.1（补导图 AI、三种结构、排版插件，插件和通用图标有了说明），Pomelo 的 Design System 说明照现状改（9 个表情、22 个模块贴纸、186 个图标、表情动画已有），四套重建、`check:ds` 全过；Vermilion、Pomelo、Peck 探索页的页名和板名照规范改（记进 `edits.json`，Peck 的生成器跟着改），Pomelo 探索页 R2 的板按组成行，Pith Explore 的 `Pith-Icons` 补上脉和导图、排版，Peck 画布里的方案副本跟上 1.0.1；文档的版本、数字、路径对齐 |
 
 ## 方案版本
 

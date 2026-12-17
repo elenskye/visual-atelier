@@ -4,12 +4,12 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 
 ## 现在
 
-- **仓库 `1.0.6`**：版本记录见 `CHANGELOG.md`。
+- **仓库 `1.0.7`**：版本记录见 `CHANGELOG.md`。
 - **方案**（每个方案一行，各会话只改自己那一行）：
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。
   - **Pomelo** `1.0.4`：已同步进 Pomelo；方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
   - **Peck** `1.0.1`：由 Peck 的会话做（`schemes/peck/CLAUDE.md`）。
-  - **Pith** `1.10.0`：收录 Pith 3.2.0 第 3 期「脉的图」定稿，视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
+  - **Pith** `1.13.1`：跟着 Pith 3.4.1（每一版在 `CHANGELOG.md`「方案版本」），视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`、Design System 的 Tile、Effect、GlyphPick、Flow 四个组件。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
 - **几个会话一起做**：本仓库、Pomelo、Peck、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。
 
 ## 接下来
@@ -36,7 +36,7 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **产出**以静态图和 GIF 为主，暂不做视频；**素材**以几何和代码生成为主，没有手绘素材。
 - **探索**：样稿放在 Claude 画布格式的画布上本地看，不用独立版 Claude Design；Claude 会话打不开共享画布时由 Claude Code 写进画布。
 - **和 Pith 联动**：本仓库给 Pith 出视觉、Design System 和资产，Pith 用的时候发现的问题反过来改本仓库；两边计划各自独立，v1.0 以后本仓库主要当别的项目的工具。
-- **Design System**：只从本仓库生成和发布，不在页面上直接改；组件是静态预览（HTML 加和消费方同名同值的样式），不做 React；字体用 Google Fonts 托管的同款，不上传。Pomelo 的例外（Mac 系统字体、`bundle.js` 带手画零件、主题只放默认配色）见 `schemes/pomelo/DESIGN.md`。
+- **Design System**：只从本仓库生成和发布，不在页面上直接改；组件是静态预览（HTML 加和消费方同名同值的样式），不做 React；字体用 Google Fonts 托管的同款，不上传。Pomelo 的例外（Mac 系统字体、`bundle.js` 带手画零件、主题只放默认配色）见 `schemes/pomelo/design-system/`（`README.md`「怎么用」、`tokens.config.json`）。
 - **工具**：GIF 用 gifenc，不依赖 ffmpeg；浏览器用 playwright-core。
 - **迁入范围**：只迁消费方自定义的视觉资产，不含私人页面、第三方图标与品牌标识、字体文件、内容图片。
 - **写在别处的**（别再问）：版本与 Git、谁能改什么、规则文档怎么写 → `CLAUDE.md`；画布、Explore Deck 的页名、探索和优化两档门槛 → `canvases/README.md`；bench 的五类、Checks、断网也能看、MCP → `bench/README.md`；问卷 → `skills/questionnaire`；视觉探索的做法 → `skills/design-craft`；会话分工、第二条线 → `docs/sessions.md`；同步、tag → `docs/adoption.md`、`tooling/README.md`。
@@ -49,4 +49,5 @@ visual-atelier 自己的状态和计划（Pomelo、Peck、Pith 的计划在各�
 - **Pith 仓库**（`~/Documents/Forge/pith`）：由 Pith 的会话开发，照它自己的 `CLAUDE.md`；本仓库别的会话对它只读。同步进 Pith 照 `docs/adoption.md`，每次要站主说一声。
 - **Codex、Antigravity 的配置**：项目级配置在仓库里；用户目录里的没改。
 - **第二条线**：做版的 Agent 能在自己的分支 `agent/<名字>/<任务>` 上提交（`docs/sessions.md`「第二条线」）；现在没有进行中的。
+- **四套方案的整理**（2026-12-17）：站主授权 Atelier 1.0.7 动 Vermilion、Pomelo、Peck、Pith 四套的 Design System 源、画布的页名和板名、文档，只在本地，不碰云端、不同步。
 - **GitHub**：`github.com/elenskye/visual-atelier`（公开）；push（连 tag）由站主做。

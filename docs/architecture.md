@@ -98,7 +98,7 @@ node bench/bin/dw.js scheme new <方案名> --title <显示名>
 
 `marks/` 放资产文件，位图放 `raster/` 与 `illustrations/`。`marks/manifest.json` 每个资产一条：`id`、`title`、`file`、`kind`（`svg`、`raster` 或 `css`）、`status`（`draft` / `proposed` / `approved`）、`colorMode`（`currentColor` 由使用处决定颜色，`fixed` 写死在文件里，`roles` 用角色变量给多色图形上色）、`colorRole`（`currentColor` 的资产预览时用哪个角色；没写就按正文色 `text`/`ink` 预览，比如 macOS 菜单栏的模板图）、`origin`（来自哪个仓库、哪个路径、何时迁入；本仓库生成的资产改用 `source`）、`renders`（要导出的 PNG）、`notes`、`sha256`（迁入时的校验和，用于发现被手改）。从页面内联 SVG 提取、没有独立源文件的资产，`origin` 加 `inline: true` 与 `contains`（来源里必须仍然存在的几何片段），质量检查改为核对这些片段。
 
-`type/fonts.json` 是字体清单：字体、用途、字重、许可、能否转曲线。字体文件本身不进仓库。
+`type/fonts.json` 是字体清单：字体、用途、字重、许可、能否转曲线。字体文件一般不进仓库；要打包的 OFL 字体（现在只有 Peck 的两个）放在方案的 `type/fonts/`，带许可原文，登记在 `docs/licensing.md`。
 
 `motion/<id>/` 每个动效一个目录：`motion.json`（`id`、`tier`、`signature`、`trigger`、`durationMs`、`reducedMotion`、`origin`、`files`、`capture`）、一份 CSS、一份 HTML 片段。`capture` 记录导出参数：缩放、边距、帧率、首尾停留、明暗主题。
 
