@@ -202,44 +202,8 @@
           "src": "marks/agents/done.svg"
         },
         {
-          "to": "marks/plugins/basic.svg",
-          "src": "marks/plugins/basic.svg"
-        },
-        {
-          "to": "marks/plugins/kb.svg",
-          "src": "marks/plugins/kb.svg"
-        },
-        {
-          "to": "marks/plugins/library.svg",
-          "src": "marks/plugins/library.svg"
-        },
-        {
-          "to": "marks/plugins/web.svg",
-          "src": "marks/plugins/web.svg"
-        },
-        {
           "to": "marks/plugins/project.svg",
           "src": "marks/plugins/project.svg"
-        },
-        {
-          "to": "marks/plugins/pdf.svg",
-          "src": "marks/plugins/pdf.svg"
-        },
-        {
-          "to": "marks/plugins/files.svg",
-          "src": "marks/plugins/files.svg"
-        },
-        {
-          "to": "marks/plugins/word.svg",
-          "src": "marks/plugins/word.svg"
-        },
-        {
-          "to": "marks/plugins/excel.svg",
-          "src": "marks/plugins/excel.svg"
-        },
-        {
-          "to": "marks/plugins/format.svg",
-          "src": "marks/plugins/format.svg"
         },
         {
           "to": "marks/symbols/lens.svg",

@@ -3,13 +3,13 @@
 // 内联进页面时保留 .t .so .st .co 这些类名，动效零件（schemes/pith/motion/）和 Design System 照类名动它。
 // 用法（仓库根目录）：node tooling/pith/build.mjs            写文件
 //                     node tooling/pith/build.mjs --check    只比对，不一样就报出来（退出码 1）
-// 同时按 glyph-grow.mjs 的表生成图标动效 CSS。
+// 同时按 glyph-grow.mjs 的表生成图标动效 CSS，并照它写 hover.css 里上墨的排除名单。
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOGO, logoGrow, ICON, STRUCTURE, TYPE, MARKER, STAGE, AGENTS, AVATARS, PLUGIN, SKILL, appIcon, leafMark } from './glyphs.mjs';
-import { glyphGrowCss } from './glyph-grow.mjs';
+import { glyphGrowCss, GROWN } from './glyph-grow.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SCHEME = path.join(ROOT, 'schemes/pith');
@@ -167,6 +167,19 @@ for (const asset of assets) if (asset.file.startsWith('avatars/') || unused.has(
 const manifest = { scheme: 'pith', $note: 'Pith 的资产，全部由 node tooling/pith/build.mjs 从 tooling/pith/glyphs.mjs 生成，别手改（改几何改 glyphs.mjs 再跑）。SVG 单独打开靠属性上色，内联时保留 .t .so .st .co 类名给动效用。status 见 docs/workflow.md；approved 的不改几何，要改开新的。', assets: assets.map((a) => JSON.parse(JSON.stringify(a))) };
 files.set('marks/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 files.set('motion/glyph-grow/glyph-grow.css', glyphGrowCss());
+// 通用的悬停上墨给有自己生长动效的图标让开：排除名单照 GROWN 写，不手抄。
+// （1.11.0 加思维导图、鱼骨图、横向时间线时漏了这一步：两套动效叠在一起，悬停第 0 秒整个图案就在。）
+const HOVER = 'motion/hover/hover.css';
+const hoverCss = readFileSync(path.join(SCHEME, HOVER), 'utf8');
+let hoverLists = 0;
+files.set(HOVER, hoverCss.replace(/\.pith-glyph:not\(([^)]*)\)/g, (_, list) => {
+  hoverLists += 1;
+  const rest = list.split(',').map((x) => x.trim()).filter((x) => x && !GROWN.includes(x));
+  const at = rest.findIndex((x) => !x.startsWith('.pith-icon--'));
+  rest.splice(at < 0 ? rest.length : at, 0, ...GROWN);
+  return `.pith-glyph:not(${rest.join(', ')})`;
+}));
+if (hoverLists !== 3) { console.log(`${HOVER}：上墨的排除名单应有 3 处，找到 ${hoverLists} 处`); process.exit(1); }
 
 const broken = [...files].filter(([rel]) => rel.endsWith('.svg')).flatMap(([rel, body]) => duplicateAttrs(body).map((x) => `${rel}：重复的属性 ${x}`));
 if (broken.length) { console.log(broken.join('\n')); process.exit(1); }

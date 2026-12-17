@@ -130,13 +130,15 @@ const KEYFRAMES = `
 `.trim();
 
 const hosts = ':is(.pith-ink, .pith-lift, .pith-row)';
-const glyphs = Object.keys(PARTS).map((name) => `.pith-icon--${name}`).join(', ');
+/** 有自己的生长动效的图标（类名）。通用的悬停上墨（motion/hover/hover.css）要给它们让开，build.mjs 照这份名单写排除项。 */
+export const GROWN = Object.keys(PARTS).map((name) => `.pith-icon--${name}`);
+const glyphs = GROWN.join(', ');
 const seconds = (ms) => `${Number((ms / 1000).toFixed(6))}s`;
 
 export function glyphGrowCss() {
   const rules = [];
   for (const [icon, parts] of Object.entries(PARTS)) {
-    // 五枚结构的每段时长和延迟同乘 0.6 / 0.62。
+    // 结构图标（s 开头的）每段时长和延迟同乘 0.6 / 0.62。
     const pace = /^s[A-Z]/.test(icon) ? 600 / 620 : 1;
     for (const [part, [x, y], animations] of parts) {
       const selector = `${hosts}:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-glyph.pith-icon--${icon} > .t .${part}`;
