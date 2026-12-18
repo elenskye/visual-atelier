@@ -3,7 +3,7 @@
    文献库：书一本本落下来摆好，第三本先立着、再斜靠过去；叶书签最后从中间那本里冒出来（1.05 秒）。
    设置：一圈叶边转边一片片长出来（转得匀，每片都在同一个位置冒出来，像被转出来的），转慢、停住，轻轻「咔」一下，环心的珊瑚色最后出现（1.32 秒）。
    触发：图标按钮 .pith-ink 悬停、键盘聚焦、.is-hover；.is-frame 加 --at（秒）定在某一刻（分解图用）。叶的 --o 是叶柄那一点（图标 SVG 里写好了）。
-   开发：这三个比一般的悬停长，每次鼠标进来都重演；刚演过的那个一两秒内别再重演（界面记一下时间，不加 .is-hover 的替身就行）。 */
+   开发：这三个比一般的悬停长，每次鼠标进来都重演，不记冷却（Pith 的做法，2026-12-18 定）。 */
 .is-frame, .is-frame * { animation-play-state: paused !important; }
 /* 知识库 */
 .pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--kb .stem{stroke-dasharray:1 2;animation:pith-kb-stem .5s cubic-bezier(.3,.6,.3,1) calc(0s - var(--at, 0s)) both}
