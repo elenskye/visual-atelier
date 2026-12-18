@@ -7,7 +7,7 @@ visual-atelier 自己的状态和计划（Pomelo、Pith 的计划在各自的仓
 - **仓库 `1.0.7`**：版本记录见 `CHANGELOG.md`。
 - **方案**（每个方案一行，各会话只改自己那一行）：
   - **Vermilion** `1.5.0`：网站线上在用，没有新工作。
-  - **Pomelo** `1.0.4`：已同步进 Pomelo；方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
+  - **Pomelo** `1.0.5`：已同步进 Pomelo；方案和设计由 Pomelo 的会话做（`schemes/pomelo/DESIGN.md`、`canvases/pomelo-explore/README.md`）。
   - **Peck** `1.0.1`：留档。Peck 的仓库已经停止开发并删除（2026-12-17 站主定），方案、Design System、画布留作别的仓库和以后开发的参考（`schemes/peck/CLAUDE.md`）。
   - **Pith** `1.14.0`：跟着 Pith 3.4.3（每一版在 `CHANGELOG.md`「方案版本」），视觉基线和开发说明在 `schemes/pith/DESIGN.md`。待批：`stage-grow`、palette-lake 1.2.0、1.1.0 起的新组件、两层选框 `Pick`。WonderLab 的 `pith-wonder-*` 等 Pith 做到 WonderLab 再起。
 - **几个会话一起做**：本仓库、Pomelo、Pith 各一个（`CLAUDE.md`「几个会话怎么分」、`docs/sessions.md`）。

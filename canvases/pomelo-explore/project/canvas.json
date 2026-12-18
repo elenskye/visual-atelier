@@ -822,7 +822,7 @@
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "Atlas · 走一遍（Tabloid 1.1.1）",
+      "title": "Atlas · 走一遍（Tabloid 1.1.2）",
       "is_interactive": true,
       "radius": 12,
       "page": "atlas"
@@ -852,7 +852,7 @@
       "y": 0,
       "w": 1280,
       "h": 800,
-      "title": "Atlas 模块页 · 一年一张封面（Tabloid 1.1.1 画的）",
+      "title": "Atlas 模块页 · 一年一张封面（Tabloid 1.1.2 画的）",
       "is_interactive": false,
       "radius": 12,
       "page": "atlas"
@@ -1275,7 +1275,7 @@
       "y": 0,
       "w": 560,
       "fill": "orange",
-      "text": "怎么看这一页（Tabloid 1.1.1，第一轮定稿）\n\n· 「走一遍」点 Play：点信封拆开，小报跟着节拍自己翻，碰一下就停；点星星、纸条、卡片弹出原记录；下面一条是上一页、下一页、自动翻、目录、收进抽屉。\n· 右上角的 Tweaks：换配色和明暗、减弱动态效果；「这一年」里能关掉几幕（没数据的幕不出现）、换成「今年没过完」、换一年聊的话题（看通用的泡泡）。\n· 「全部的页摊开看」是同一份页；「泡泡」是聊天页能用的全部 18 个。\n\n数据全是编的。设计的源在 schemes/pomelo/atlas/tabloid/，冻结的快照在 schemes/pomelo/atlas/releases/。",
+      "text": "怎么看这一页（Tabloid 1.1.2，第一轮定稿）\n\n· 「走一遍」点 Play：点信封拆开，小报跟着节拍自己翻，碰一下就停；点星星、纸条、卡片弹出原记录；下面一条是上一页、下一页、自动翻、目录、收进抽屉。\n· 右上角的 Tweaks：换配色和明暗、减弱动态效果；「这一年」里能关掉几幕（没数据的幕不出现）、换成「今年没过完」、换一年聊的话题（看通用的泡泡）。\n· 「全部的页摊开看」是同一份页；「泡泡」是聊天页能用的全部 18 个。\n\n数据全是编的。设计的源在 schemes/pomelo/atlas/tabloid/，冻结的快照在 schemes/pomelo/atlas/releases/。",
       "page": "atlas"
     },
     "x8-how": {

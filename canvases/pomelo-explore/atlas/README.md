@@ -1,6 +1,6 @@
 # Pomelo Explore · Atlas 年度小报
 
-Pomelo Explore「R5：Atlas 年度小报」那一页：Atlas 的设计 Tabloid（现在是 1.1.1）的审看。设计的源和冻结的快照在方案里（`schemes/pomelo/atlas/`，规矩和数据的样子见它的 `README.md`）；这里只用一份编的数据（它的 `sample.mjs`）把它摆出来，画板没有自己的页面代码。
+Pomelo Explore「R5：Atlas 年度小报」那一页：Atlas 的设计 Tabloid（现在是 1.1.2）的审看。设计的源和冻结的快照在方案里（`schemes/pomelo/atlas/`，规矩和数据的样子见它的 `README.md`）；这里只用一份编的数据（它的 `sample.mjs`）把它摆出来，画板没有自己的页面代码。
 
 | 画板 | 内容 |
 | --- | --- |

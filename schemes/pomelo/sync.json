@@ -1111,12 +1111,12 @@
           "src": "atlas/releases/tabloid-1.0.3/design.json"
         },
         {
-          "to": "atlas/tabloid-1.1.1/design.js",
-          "src": "atlas/releases/tabloid-1.1.1/design.js"
+          "to": "atlas/tabloid-1.1.2/design.js",
+          "src": "atlas/releases/tabloid-1.1.2/design.js"
         },
         {
-          "to": "atlas/tabloid-1.1.1/design.json",
-          "src": "atlas/releases/tabloid-1.1.1/design.json"
+          "to": "atlas/tabloid-1.1.2/design.json",
+          "src": "atlas/releases/tabloid-1.1.2/design.json"
         }
       ]
     }

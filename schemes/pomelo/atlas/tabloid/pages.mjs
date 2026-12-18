@@ -14,7 +14,7 @@ export const SCENES = [['prologue', '序章 · 星图', 'star'], ['days', '留�
 /** 记录的种类 → 它在哪个模块（贴纸、名字）。 */
 const KINDS = { note: ['notes', '念念不忘'], goal: ['todo', '一步一步'], trip: ['packing', '出门走走'], offer: ['jobs', '投石问路'], day: ['days', '来日方长'], book: ['books', '摸鱼读读'], film: ['films', '好奇看看'], course: ['drawing', '随意画画'], talk: ['heart', '柚子'], game: ['games', '玩物有志'], article: ['articles', '见字如面'] };
 export const MARKS = [...new Set([...SCENES.map((s) => s[2]), ...Object.values(KINDS).map((k) => k[0]), ...MADE_MARKS, 'star', 'atlas'])];
-const MONEY = { CNY: '¥', SGD: 'S$', HKD: 'HK$', USD: 'US$' };
+const MONEY = { CNY: '¥', SGD: 'S$', HKD: 'HK$', USD: 'US$', JPY: 'JP¥' };
 const MD = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 /** 把存下的「呈现结果」理成画页要的样子。 */
