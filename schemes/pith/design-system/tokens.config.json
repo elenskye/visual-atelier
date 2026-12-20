@@ -22,6 +22,7 @@
     "color-chart-3": "图表系列 3：纸与海是墨蓝，雾与赭是海绿。放在 page、surface 上（Lc ≥ 60）。",
     "color-chart-4": "图表系列 4：纸与海是金压深的赭，雾与赭是珊瑚压深的玫红。放在 page、surface 上（Lc ≥ 60）。",
     "color-chart-5": "图表系列 5：纸与海是第二色那一族的酒红，雾与赭是紫。放在 page、surface 上（Lc ≥ 60）。",
+    "color-chart-6": "图表系列 6：纸与海是叶绿，雾与赭是橄榄绿；也用于脉的演示文稿点。放在 page、surface 上（Lc ≥ 60）。",
     "color-chart-grid": "图表的网格线、对照表的分隔（装饰，不查对比，和 color-line 一样淡）。",
     "color-chart-axis": "图表的坐标轴、刻度和刻度上的字。放在 page、surface 上（Lc ≥ 60）。",
     "color-app-ink": "App 图标的墨色方块（每套配色一个值，明暗一样）。",

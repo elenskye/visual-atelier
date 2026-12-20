@@ -146,6 +146,18 @@
       "use": "图表 5 / surface"
     },
     {
+      "fg": "chart-6",
+      "bg": "page",
+      "min": 60,
+      "use": "图表 6 / page"
+    },
+    {
+      "fg": "chart-6",
+      "bg": "surface",
+      "min": 60,
+      "use": "图表 6 / surface"
+    },
+    {
       "fg": "chart-axis",
       "bg": "page",
       "min": 60,
