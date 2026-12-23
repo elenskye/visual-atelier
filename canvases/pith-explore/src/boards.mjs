@@ -1,4 +1,4 @@
-// R1 除 App 以外的几张板：Logo 的生长、顶栏三个图标的悬停、Agent 动态图标、整套图标。颜色、动效、图形全从 schemes/pith 来（scheme.mjs、marks.mjs），
+// R1 除 App 以外的几张板：Logo 的生长、顶栏四个图标的悬停、Agent 动态图标、整套图标。颜色、动效、图形全从 schemes/pith 来（scheme.mjs、marks.mjs），
 // 和 Design System、Motion Deck 是同一份；悬停和别的动效零件在 bench 的 Motion Deck 里看（/#/motion/pith）。原注：EX11 的几张板：都挂同一套配色（纸与海默认），Tweaks 换配色和明暗。
 import { esc, dcBoard } from '../../_lib/board.mjs';
 import { FONTS } from './base.mjs';
@@ -100,11 +100,12 @@ ${MARKS_CSS_LITE}
 }
 const MARKS_CSS_LITE = `.mark,.ico{overflow:visible;flex:none}.wm{font:500 23px/1 var(--serif);white-space:nowrap}`;
 
-// ---------- 顶栏三个图标的悬停 ----------
+// ---------- 顶栏四个图标的悬停 ----------
 export function topbarBoard() {
-  const W = 1280, H = 960;
+  const W = 1280, H = 1184;
   const R = [
     ['kb', '知识库', '从底下长出来', '茎从底下画上去，三片叶跟着茎依次展开，顶上的芽最后弹出来。', '0.9 秒', [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9]],
+    ['lab', '实验', '边转边长，停住', '不可能三角边转边长，三块依次从中心长出来，转慢、停住，轻轻「咔」一下，正中的珊瑚点最后弹出来。', '1.24 秒', [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 1, 1.25]],
     ['lib', '文献库', '书一本本摆出来', '三本书一本本落下来站好，第三本先立着、再斜靠过去；中间那本里的叶书签最后冒出来。', '1.05 秒', [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.75, 0.9, 1.1]],
     ['set', '设置', '叶子一片片转出来，停住', '一圈叶边转边一片片长出来（转得匀，每片都在同一个位置冒出来），转慢、停住，轻轻「咔」一下，环心的珊瑚色最后出现。', '1.3 秒', [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1, 1.35]],
   ];
@@ -125,11 +126,11 @@ export function topbarBoard() {
 ${FRAMES_CSS}
 ${MARKS_CSS_LITE}
 `;
-  const body = `<p class="kick">R1 · 顶栏</p><h1>三个图标各自长出来，珊瑚色最后出现</h1>
-<p class="lede">悬停时不再是统一的「上墨」，三个图标各按自己是什么长出来：知识库是一株从底下长出来的叶，文献库是一本本摆上书架的书，设置是一圈转出来的叶。珊瑚色（芽、叶书签、髓）都在最后出现。最上面是真的顶栏，把鼠标放上去；下面每行左边的大图自己一直演，右边是按时间截的分解。</p>
-<div class="bar"><span class="brand pith-brand">${logoMark('tb0')}<b class="wm">Pith</b></span><nav>${['kb', 'lib', 'set'].map((n) => `<span class="pith-ink">${icon(n)}</span>`).join('')}</nav><span class="say">放上鼠标看</span></div>
+  const body = `<p class="kick">R1 · 顶栏</p><h1>四个图标各自长出来，珊瑚色最后出现</h1>
+<p class="lede">悬停时不再是统一的「上墨」，四个图标各按自己是什么长出来：知识库是一株从底下长出来的叶，实验是一枚边转边长的不可能三角，文献库是一本本摆上书架的书，设置是一圈转出来的叶。珊瑚色（芽、正中的点、叶书签、髓）都在最后出现。最上面是真的顶栏，把鼠标放上去；下面每行左边的大图自己一直演，右边是按时间截的分解。</p>
+<div class="bar"><span class="brand pith-brand">${logoMark('tb0')}<b class="wm">Pith</b></span><nav>${['kb', 'lab', 'lib', 'set'].map((n) => `<span class="pith-ink">${icon(n)}</span>`).join('')}</nav><span class="say">放上鼠标看</span></div>
 <div class="rows">${R.map(([n, t, e, d, dur, T]) => `<div class="row"><span class="big pith-ink {{pl}}">${icon(n)}</span><div class="txt"><b>${t}</b><em>${e}</em><p>${esc(d)}</p><code>${dur}</code></div>${frames(T, () => `<span class="pith-ink is-frame">${icon(n)}</span>`)}</div>`).join('')}</div>`;
-  return { html: page({ title: 'Pith · 顶栏三个图标的悬停', root: 'tb', w: W, h: H, css, body, script: LOOP(2000, 600) }), w: W, h: H };
+  return { html: page({ title: 'Pith · 顶栏四个图标的悬停', root: 'tb', w: W, h: H, css, body, script: LOOP(2000, 600) }), w: W, h: H };
 }
 
 // ---------- 整套图标 ----------

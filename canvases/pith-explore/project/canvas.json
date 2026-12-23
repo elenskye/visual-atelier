@@ -46,8 +46,8 @@
       "x": 3040,
       "y": 740,
       "w": 1280,
-      "h": 960,
-      "title": "顶栏 · 三个图标各自长出来",
+      "h": 1184,
+      "title": "顶栏 · 四个图标各自长出来",
       "is_interactive": true,
       "page": "r1"
     },
@@ -83,7 +83,7 @@
       "namespace": "pith",
       "artifact": "https://claude.ai/artifact/CPavXvD8wdYuEEXbVhYqAb",
       "version": null,
-      "copiedAt": "2026-12-23T06:53:07Z"
+      "copiedAt": "2026-12-23T08:20:51Z"
     }
   ]
 }

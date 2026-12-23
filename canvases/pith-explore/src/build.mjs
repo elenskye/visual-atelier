@@ -12,7 +12,7 @@ const G = guide();
 const row = [
   ['Pith-App.dc.html', app(), 'App · 能点的原型（对话、知识库、文献库、设置）', true],
   ['Pith-Logo.dc.html', logoBoard(), 'Logo · 蕨芽从底下长出来，结一颗果', true],
-  ['Pith-Topbar.dc.html', topbarBoard(), '顶栏 · 三个图标各自长出来', true],
+  ['Pith-Topbar.dc.html', topbarBoard(), '顶栏 · 四个图标各自长出来', true],
   ['Pith-Agents.dc.html', agentsBoard(), 'Pith 在想 · Agent 行为的动态图标'],
   ['Pith-Icons.dc.html', iconsBoard(), '图标 · 铅字 × 数字花园'],
 ];

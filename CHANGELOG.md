@@ -47,6 +47,7 @@
 | 1.14.0 | 12-18 | Pith 3.4.3：退回并拿掉 Pith 已不用的四个待批组件 Tile、Effect、GlyphPick、Flow（原设置 › 插件页的；站主 12-18 定）。Tile 带的小卡 `pith-chip` 一起拿掉，它原来盖住了输入框里同名的小记号，Pith 的输入框记号回到 Composer 的样子。`DESIGN.md`「待确认」四条照 Pith 的做法定了写进正文（中文用系统字体不打包、App 图标两套配色共用一个、顶栏悬停每次都演不记冷却、不设危险色），这一节删掉，「在 Pith 里怎么接」改成第 8 节 |
 | 1.15.0 | 12-20 | 脉新增演示文稿点，图表补第六色 `chart-6`（纸与海为叶绿、雾与赭为橄榄绿），各有明暗；四版的 page、surface 上 APCA Lc 绝对值均 ≥ 60。同步更新 Panel 的六种点筛选、Design System 和 Pith Explore。 |
 | 1.16.0 | 12-23 | 顶栏加第三格「实验」：图标 `icons/lab`（不可能三角：两根实心棱、一根细线、正中一颗珊瑚点），悬停「边转边长」进 `topbar-grow`；站主 12-23 批了形状和动效。WonderLab 用 `pith` 这一套，不另起 `pith-wonder-*`（站主 12-23 定） |
+| 1.17.0 | 12-23 | 脉新增实验点，图表补第七色 `chart-7`（纸与海为紫藤、雾与赭为湖青，站主选的色相），各有明暗；四版的 page、surface 上 APCA Lc 绝对值均 ≥ 60，暗色两个和雾与赭的亮色在同一色相里微调过，色弱模拟下和邻色拉开一些。同步更新 Panel 的七种点筛选、Design System 和 Pith Explore；`Pith-Topbar` 补上「实验」那一枚 |
 
 ### Pomelo（Pomelo 的会话做；0.x 的 tag 没有，只有表里的记录）
 
