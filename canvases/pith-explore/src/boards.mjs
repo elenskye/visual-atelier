@@ -144,12 +144,12 @@ const marker = (id) => `<svg class="ico mk" viewBox="0 0 16 16" aria-hidden="tru
 const AVATAR_GROUPS = [['内置角色', AVATARS.slice(0, 5)], ['子代理', AVATARS.slice(5, 10)], ['自建角色挑的', AVATARS.slice(10)]];
 export function iconsBoard() {
   const W = 1280, H = 1480;
-  const TOP = [['kb', '知识库', '叶序：一根茎上三片互生的叶，一片比一片小，顶上一颗芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，像齿轮，环心是髓']];
+  const TOP = [['lab', '实验', '不可能三角：两根实心棱、一根细线，正中一颗珊瑚点'], ['kb', '知识库', '叶序：一根茎上三片互生的叶，一片比一片小，顶上一颗芽'], ['lib', '文献库', '三本书，中间那本夹着一片叶当书签'], ['set', '设置', '轮生：一圈六片叶围着一个环，像齿轮，环心是髓']];
   const strip = (th) => `<div class="u" data-palette="{{palId}}" data-theme="${th}"><div class="u-top"><span class="u-b pith-brand">${logoMark('ib-' + th)}<b>Pith</b></span><span class="u-i">${['kb', 'lib', 'set'].map((n, i) => `<span class="pith-ink${i === 0 ? ' on' : ''}">${icon(n)}</span>`).join('')}</span></div>
 <div class="u-body"><p class="u-new pith-row">${svg48(ICON.new, 'ico')}<b>新对话</b></p><div class="u-comp"><span>问 Pith……</span><i>/ @ #</i><em class="pith-sweep">${svg48(ICON.send, 'ico')}</em></div>
 <div class="u-card pith-lift"><span class="lbl">${svg48(TYPE.excerpt, 'ico')}摘抄</span><b>Stigler 1951 的摘抄</b><span class="m">${svg48(STAGE[1], 'sg')}读《国富论》 · 11 月 4 日</span></div></div></div>`;
   const css = `
-.ib .top{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.ib .top{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
 .ib figure{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .ib .cell{position:relative;width:112px;height:112px;margin:0 auto}
 .ib .cell .g48{position:absolute;inset:0;width:112px;height:112px;stroke:var(--sea);opacity:.3}
@@ -183,7 +183,7 @@ export function iconsBoard() {
 .u .ico{overflow:visible}
 `;
   const body = `<p class="kick">R1 · 图标</p><h1>铅字 × 数字花园</h1>
-<p class="lede">图形语言定为铅字：实心、一粗一细，每个图标一处珊瑚色（芽、种子、注码），是它「活」的那一点。顶栏三个借植物的特征：知识库是叶序，文献库是夹着一片叶的书，设置是轮生的叶。最下面两条能把鼠标放上去看悬停（顶栏三个各自长出来，见「顶栏」那张）。</p>
+<p class="lede">图形语言定为铅字：实心、一粗一细，每个图标一处珊瑚色（芽、种子、注码），是它「活」的那一点。顶栏的实验是一枚不可能三角；另外几枚借植物的特征：知识库是叶序，文献库是夹着一片叶的书，设置是轮生的叶。最下面两条能把鼠标放上去看悬停（顶栏的图标各自长出来，见「顶栏」那张）。</p>
 <div class="top">${TOP.map(([n, t, d]) => `<figure><div class="cell">${grid48}${svg48(ICON[n], 'ico')}</div><figcaption><b>${t}</b><span>${esc(d)}</span></figcaption></figure>`).join('')}</div>
 <div class="row2"><div><h3>界面里的</h3><div class="ui">${[['new', '新对话'], ['search', '搜索 ⌘K'], ['send', '发送'], ['inbox', '暂存箱']].map(([n, t]) => `<span>${svg48(ICON[n], 'ico')}${t}</span>`).join('')}</div>
 <h3 style="margin-top:22px">生长阶段 <span>只在这里写名字</span></h3><div class="stages">${[0, 1, 2].map((k) => `<span class="g${k}">${svg48(STAGE[k], 'ico')}${['发芽', '生长', '常青'][k]}</span>`).join('')}</div></div>

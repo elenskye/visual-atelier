@@ -3,7 +3,7 @@
 Pith 的图形，全部由 `node tooling/pith/build.mjs` 从 `tooling/pith/glyphs.mjs` 生成（清单 `manifest.json`，`--check` 核对），别手改：
 
 - `logo/`：`pith.svg` 蕨芽 Logo；`pith-grow.svg` 会长的那一版（只在 `motion/logo-grow/` 用）；`app-icon.svg` App 图标（颜色写死，纸与海）。
-- `icons/`：顶栏四个（mai 脉、tmap 思维导图，1.10.0；lib、set）、界面（new、search、send、side 格式侧栏 1.10.0、ai 导图 AI 1.13.0）；原顶栏的 kb 和 1.7.0 的 inbox 暂存箱暂不用。
+- `icons/`：顶栏五个（mai 脉、tmap 思维导图，1.10.0；lab 实验 1.16.0；lib、set）、界面（new、search、send、side 格式侧栏 1.10.0、ai 导图 AI 1.13.0）；原顶栏的 kb 和 1.7.0 的 inbox 暂存箱暂不用。
 - `structures/`：导图的八种结构（right、left、org、time、brace 1.10.0；map、fish、timeline 1.11.0），悬停的生长在 `motion/glyph-grow/`。`markers/`：导图主题标记问号、星（16 格）。
 - `plugins/`：设置 › 插件里自带的十一个（1.7.0；`format` 排版 1.12.0 加的）。`symbols/`：十六枚通用图标，给自写的技能挑（1.7.0）。
 - `types/`：知识库的十一种记录（`image` 图片 1.5.0 加的），加导图的类型 `map`（1.10.0）。`stages/`：生长阶段（seed、sprout、evergreen）。

@@ -100,6 +100,10 @@ add('icon-ai', '图标 · 导图 AI', 'icons/ai.svg', svgFile(ICON.ai, 'pith-ico
   approved: '站主 2026-12-16 从三个候选图里挑的（B 叶语）',
   use: '导图页呼出 AI 小窗的备用按钮（格式栏顶上）：实心的对话框镂出一片叶，细线叶脉，叶柄一颗珊瑚色的芽；20px 起用，悬停照上墨（.pith-ink）',
 });
+add('icon-lab', '图标 · 实验', 'icons/lab.svg', svgFile(ICON.lab, 'pith-icon pith-icon--lab', { decorative: true }), {
+  approved: '站主 2026-12-23 在对话里批准（不可能三角：两根实心棱、一根细线、正中一颗珊瑚点；动效「边转边长」）',
+  use: '顶栏第三格「实验」。动画在 motion/topbar-grow/。',
+});
 for (const [id, cls, title] of [
   ['right', 'sRight', '逻辑图向右'],
   ['left', 'sLeft', '逻辑图向左'],

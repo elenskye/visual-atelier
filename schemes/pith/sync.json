@@ -42,6 +42,10 @@
           "src": "marks/icons/tmap.svg"
         },
         {
+          "to": "marks/icons/lab.svg",
+          "src": "marks/icons/lab.svg"
+        },
+        {
           "to": "marks/icons/lib.svg",
           "src": "marks/icons/lib.svg"
         },

@@ -21,7 +21,7 @@
 .mk-svg { flex: none; width: 16px; height: 16px; }
 .pith-wordmark { font: 500 23px/1 var(--font-serif); letter-spacing: .005em; white-space: nowrap; color: var(--color-text); }
 
-/* ---------- 顶栏：左边 Logo 回对话，居中是脉、思维导图、文献库、设置 ---------- */
+/* ---------- 顶栏：左边 Logo 回对话，居中是脉、思维导图、实验、文献库、设置 ---------- */
 .pith-topbar { position: relative; display: flex; align-items: center; height: 68px; padding: 0 24px; border-bottom: 1px solid var(--color-line); background: var(--color-page); }
 .pith-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text); }
 .pith-brand .pith-logo { width: 30px; height: 30px; }

@@ -32,7 +32,7 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 各会话负责的块（这块的发版、Design System 的发布、同步进消费方由它做）：
 - 本仓库的会话：Atelier 本体的计划（`ROADMAP.md`「接下来」）、`schemes/vermilion/`、`schemes/_template/`、`canvases/vermilion-*/`、还没有归属的新方案；留档的 `schemes/peck/`、`canvases/peck-*/`（Peck 的仓库已停止开发并删除，只作参考）。
 - Pomelo 的会话：`schemes/pomelo/`、`canvases/pomelo-*/`、`tooling/atlas/`、`tooling/handmade/`。
-- Pith 的会话：`schemes/pith/`、`schemes/pith-wonder-*/`、`canvases/pith-*/`、`tooling/pith/`。
+- Pith 的会话：`schemes/pith/`、`canvases/pith-*/`、`tooling/pith/`。
 几个会话在同一个工作区里一起做：动之前读最新的；只 `git add` 自己改的文件；别人没提交的改动别动、别还原；共用的 `CHANGELOG.md`、`ROADMAP.md`「现在」的方案行、`README.md` 的方案表各写各的那一条。细则、第二条线的 Git 规矩在 `docs/sessions.md`。
 
 ## 版本与 Git

@@ -269,6 +269,22 @@
       "sha256": "84a30b2d48ea38cbe070a7989b1b5851604127f85baa315984b12a2194a75824"
     },
     {
+      "id": "icon-lab",
+      "title": "图标 · 实验",
+      "file": "icons/lab.svg",
+      "kind": "svg",
+      "status": "approved",
+      "approved": "站主 2026-12-23 在对话里批准（不可能三角：两根实心棱、一根细线、正中一颗珊瑚点；动效「边转边长」）",
+      "colorMode": "currentColor",
+      "use": "顶栏第三格「实验」。动画在 motion/topbar-grow/。",
+      "source": {
+        "generator": "tooling/pith/build.mjs",
+        "geometry": "tooling/pith/glyphs.mjs",
+        "rules": "schemes/pith/DESIGN.md §4"
+      },
+      "sha256": "655e068e81349ca281aea3535e9cb89761a59f929b39d2357a0290e2a6bf29b5"
+    },
+    {
       "id": "structure-right",
       "title": "导图结构 · 逻辑图向右",
       "file": "structures/right.svg",

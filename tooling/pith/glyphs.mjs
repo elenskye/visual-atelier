@@ -138,13 +138,18 @@ const SEARCH = `<g class="t"><path class="so" fill-rule="evenodd" d="M20 6A14 14
 const SEND = `<g class="t">${st('M6 24L32 24')}<path class="so" d="M27.5 12L44 24L27.5 36L31.6 24Z"/></g>`;
 // 暂存箱（1.7.0）：一只浅盘，盘心凹下去一块，一颗珊瑚色的种子正落进来（和「存进知识库」的种子是同一颗）
 const INBOX = `<g class="t"><path class="so" d="M5.5 25.5L16.2 25.5C17 29.6 20.2 32.4 24 32.4C27.8 32.4 31 29.6 31.8 25.5L42.5 25.5L42.5 36.6C42.5 39.2 40.4 41.2 37.9 41.2L10.1 41.2C7.6 41.2 5.5 39.2 5.5 36.6Z"/>${st('M8.4 21.4L12.4 9.4L35.6 9.4L39.6 21.4')}${ball(24, 19.4, 3.6)}</g>`;
+// 实验（1.16.0，站主 12-23 批的不可能三角）：同一个形状转 0、-120、-240 度，两块是实心棱（长边带一段短臂，合成 L 形），第三块是一根细线，正中一颗珊瑚点。
+// 重心在 (24, 28.7)，三块和动效（motion/topbar-grow 的「边转边长」）都绕着它转。外层 g 只管摆位置，动效加在里层的 .k0–.k2 上（免得 CSS 的 transform 盖掉这里的）。
+const LAB_BAR = '<path class="so" d="M8.93 40.09L38.67 40.09L26.52 19.05L24.4 22.72L32.31 36.41L6.8 36.41Z"/>';
+const labPiece = (k, g) => `<g transform="rotate(${-120 * k} 24 28.7)"><g class="k${k}">${g}</g></g>`;
+const LAB = `<g class="t"><g class="wh">${labPiece(0, LAB_BAR)}${labPiece(1, LAB_BAR)}${labPiece(2, st('M9.35 38.25L35.49 38.25L26.06 21.93', 2.4))}</g>${ball(24, 28.7, 2.5)}</g>`;
 // 脉、思维导图、格式侧栏（站主 12-14 批准）。
 const MAI = `<g class="t"><g class="wh"><path class="st s1" pathLength="1" d="M17.6 21.9L10.9 15.7" stroke-width="2.6"/><path class="st s3" pathLength="1" d="M27 29.5L36.4 36.2" stroke-width="2.6"/><path class="st s2" pathLength="1" d="M25.9 21.6L34.2 12.2" stroke-width="2.6"/><circle class="so hub" cx="22" cy="26" r="6.4"/><circle class="so n1" cx="8" cy="13" r="4.4"/><circle class="so n3" cx="39" cy="38" r="3.8"/><circle class="co co" cx="37" cy="9" r="4.8"/></g></g>`;
 const TMAP = `<g class="t"><circle class="so c" cx="13" cy="24" r="8.4"/><path class="st b2" pathLength="1" d="M21 24C27 24 26 36 31 36" stroke-width="3.2"/><path class="st b1" pathLength="1" d="M21 24C27 24 26 12 32 12" stroke-width="3.2"/><rect class="so p2" x="30" y="31.6" width="13" height="8.8" rx="4.4"/><circle class="rp" cx="36.6" cy="12" r="5.2" fill="none" stroke-width="1.8" style="stroke:var(--color-coral);opacity:0"/><circle class="co co" cx="36.6" cy="12" r="5.2"/></g>`;
 const SIDE = `<g class="t"><path class="so fr" fill-rule="evenodd" d="M10 8H38A4 4 0 0 1 42 12V36A4 4 0 0 1 38 40H10A4 4 0 0 1 6 36V12A4 4 0 0 1 10 8ZM10.6 11.4A1.2 1.2 0 0 0 9.4 12.6V35.4A1.2 1.2 0 0 0 10.6 36.6H37.4A1.2 1.2 0 0 0 38.6 35.4V12.6A1.2 1.2 0 0 0 37.4 11.4Z"/><path class="so dv" d="M27 11.2H30.4V36.8H27Z"/><circle class="co co" cx="34.5" cy="17" r="2.6"/></g>`;
 // 导图 AI 小窗（1.13.0，站主 12-16 从三个候选图里挑的 B「叶语」）：实心的对话框、左下一条尾巴，框里镂出一片叶，细线的叶脉，叶柄一颗珊瑚色的芽
 const AI = `<g class="t"><path class="so" fill-rule="evenodd" d="M12 6H36A6 6 0 0 1 42 12V28A6 6 0 0 1 36 34H21L11.5 42.5L13.4 34H12A6 6 0 0 1 6 28V12A6 6 0 0 1 12 6ZM15.4 27.8C15.8 18.4 23.4 12 34 12.2C33.8 22 26 28.4 15.4 27.8Z"/>${st('M16.4 27L28.4 17.6', 1.6)}${ball(15.4, 27.8, 3)}</g>`;
-export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND, inbox: INBOX, mai: MAI, tmap: TMAP, side: SIDE, ai: AI };
+export const ICON = { kb: KB, lib: LIB, set: SET, new: NEW, search: SEARCH, send: SEND, inbox: INBOX, mai: MAI, tmap: TMAP, side: SIDE, ai: AI, lab: LAB };
 
 // 导图的八种结构（48 格）和两种主题标记（16 格）。
 export const STRUCTURE = {

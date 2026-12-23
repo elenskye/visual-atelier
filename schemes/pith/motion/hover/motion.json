@@ -7,7 +7,7 @@
   "trigger": "鼠标放上、键盘聚焦（演示加 .is-hover）：图标按钮 .pith-ink、链接 .pith-link、列表行 .pith-row、卡片 .pith-lift、按钮 .pith-sweep",
   "durationMs": 600,
   "reducedMotion": "直接到终态：淡底在、珊瑚点在，不滑、不写、不弹",
-  "use": "所有能悬停的地方（顶栏的三个图标和 Logo 另有生长：topbar-grow、logo-grow）",
+  "use": "所有能悬停的地方（顶栏的实验、文献库、设置和 Logo 另有生长：topbar-grow、logo-grow）",
   "source": "canvases/pith-explore EX10、EX11（站主 11-23、11-24 定的动效）",
   "requires": [
     "design-system/bundle.css"

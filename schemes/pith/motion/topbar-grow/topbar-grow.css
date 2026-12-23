@@ -1,9 +1,10 @@
-/* 顶栏三个图标的悬停（expressive，登记的表面 topbar-grow，≤ 1.32 秒）：各按自己是什么长出来，珊瑚色都在最后出现（站主 2026-11-24）。
+/* 顶栏图标的悬停（expressive，登记的表面 topbar-grow，≤ 1.32 秒）：各按自己是什么长出来，珊瑚色都在最后出现（站主 2026-11-24）。
    知识库：茎从底下画上去，三片叶跟着茎依次展开，顶上的芽最后弹出来（0.9 秒）。
    文献库：书一本本落下来摆好，第三本先立着、再斜靠过去；叶书签最后从中间那本里冒出来（1.05 秒）。
    设置：一圈叶边转边一片片长出来（转得匀，每片都在同一个位置冒出来，像被转出来的），转慢、停住，轻轻「咔」一下，环心的珊瑚色最后出现（1.32 秒）。
+   实验：不可能三角边转边长，三块依次从中心长出来，转慢、停住、「咔」一下，正中的珊瑚点最后弹出来（1.24 秒，1.16.0）。
    触发：图标按钮 .pith-ink 悬停、键盘聚焦、.is-hover；.is-frame 加 --at（秒）定在某一刻（分解图用）。叶的 --o 是叶柄那一点（图标 SVG 里写好了）。
-   开发：这三个比一般的悬停长，每次鼠标进来都重演，不记冷却（Pith 的做法，2026-12-18 定）。 */
+   开发：它们比一般的悬停长，每次鼠标进来都重演，不记冷却（Pith 的做法，2026-12-18 定）。 */
 .is-frame, .is-frame * { animation-play-state: paused !important; }
 /* 知识库 */
 .pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--kb .stem{stroke-dasharray:1 2;animation:pith-kb-stem .5s cubic-bezier(.3,.6,.3,1) calc(0s - var(--at, 0s)) both}
@@ -31,4 +32,10 @@
 @keyframes pith-set-lock{0%{scale:1}40%{scale:1.07}100%{scale:1}}
 @keyframes pith-set-ring{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 @keyframes pith-set-leaf{from{transform:scale(0)}to{transform:none}}
-@media (prefers-reduced-motion: reduce) { .pith-ink:not(.is-frame) :is(.pith-icon--kb, .pith-icon--lib, .pith-icon--set) * { animation: none !important; } }
+/* 实验 */
+.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab .wh{transform-box:view-box;transform-origin:24px 28.7px;animation:pith-lab-spin .9s calc(0s - var(--at, 0s)) both,pith-set-lock .22s ease-out calc(0.9s - var(--at, 0s)) both}
+.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab :is(.k0,.k1,.k2){transform-box:view-box;transform-origin:24px 28.7px;animation:pith-set-leaf .32s cubic-bezier(.34,1.56,.64,1) both}
+.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab .k0{animation-delay:calc(0s - var(--at, 0s))}.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab .k1{animation-delay:calc(0.16s - var(--at, 0s))}.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab .k2{animation-delay:calc(0.32s - var(--at, 0s))}
+.pith-ink:is(:hover, :focus-visible, .is-hover, .is-frame) .pith-icon--lab .co{transform-box:fill-box;transform-origin:center;animation:pith-gr-pop .32s cubic-bezier(.34,1.56,.64,1) calc(0.92s - var(--at, 0s)) both}
+@keyframes pith-lab-spin{0%{transform:rotate(-240deg);animation-timing-function:linear}55%{transform:rotate(-70deg);animation-timing-function:cubic-bezier(.33,.67,.5,1)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce) { .pith-ink:not(.is-frame) :is(.pith-icon--kb, .pith-icon--lib, .pith-icon--set, .pith-icon--lab) * { animation: none !important; } }

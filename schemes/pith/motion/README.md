@@ -16,7 +16,7 @@ Pith 的动效零件：每个一个目录，一份规格（`motion.json`）、�
 | --- | --- | --- |
 | `hover/` | calm（0.52 秒） | 上墨：图标按钮、链接、列表行、卡片、按钮 |
 | `stage-grow/` | calm（≤ 0.6 秒） | 生长阶段的三个图标各演各的：发芽、生长、常青（1.3.0，待批） |
-| `topbar-grow/` | expressive（≤ 1.32 秒） | 文献库、设置各自长出来，珊瑚色最后出现；保留原知识库的动效 |
+| `topbar-grow/` | expressive（≤ 1.32 秒） | 实验、文献库、设置各自长出来，珊瑚色最后出现；保留原知识库的动效 |
 | `glyph-grow/` | calm（0.6 秒） | 脉、思维导图、格式侧栏和八种结构各自长出来 |
 | `logo-grow/` | expressive（1.74 秒） | Logo 从底下长出来，结一颗果 |
 | `agents/` | expressive（循环） | Pith 在想：十四个 Agent 图标、状态行的光、「存进知识库」的 `.once` |

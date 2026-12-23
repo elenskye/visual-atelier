@@ -32,6 +32,10 @@
           "name": "pith-icon-tmap.svg"
         },
         {
+          "id": "icon-lab",
+          "name": "pith-icon-lab.svg"
+        },
+        {
           "id": "icon-lib",
           "name": "pith-icon-lib.svg"
         },
