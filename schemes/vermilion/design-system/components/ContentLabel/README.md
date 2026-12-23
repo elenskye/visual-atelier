@@ -1,10 +1,9 @@
 # ContentLabel
 
-内容类别与日期的小标签：纯文字、没有底色和边框，`text-xs`，最小高度 26px。
+内容类别与日期的小标签：纯文字、没有底色和边框。`.content-label` 是类别名，`.date-label` 是日期。
 
-- `.content-label`：类别名（写作、项目、画廊、创作），`color-accent-strong`。
-- `.date-label`：日期，`color-muted`，只到月份：中文页「2026年7月」，英文页「Jul 2026」。
-- 放进元信息行（`.wander-card-meta` 或 `.wander-article-meta`）时，第二项起自动在前面插入 `color-line` 的「·」，间距 `space-2`。
+- 日期只到月份：中文页「2026年7月」，英文页「Jul 2026」。
+- 放进元信息行（`.wander-card-meta` 或 `.wander-article-meta`）时，「·」由样式自动插入，不要自己写。
 
 **使用方提供**：类别名、语言、日期。
 

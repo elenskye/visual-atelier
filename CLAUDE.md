@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`）共用一套工具（`tooling/`），画布的源（`canvases/`）和看画布的引擎（`bench/`）也在这里；产出以 SVG、GIF、PNG、动效零件和 Design System 为主。站主没有设计软件和设计经验，用自然语言指挥：方向由 Agent 摆出来让站主挑，不要默认站主会画图。
+visual-atelier：站主的个人视觉仓库。多套视觉方案共用一套工具，产出以 SVG、GIF、PNG、动效零件和 Design System 为主。站主没有设计软件和设计经验，用自然语言指挥：方向由 Agent 摆出来让站主挑，不要默认站主会画图。
 
 `AGENTS.md` 指向本文件，所有 Agent 通用。这里只放核心规则，细则在每节指向的文件里。
 
@@ -8,7 +8,7 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 1. 读本文件和 `ROADMAP.md`（现在在哪、定过什么、现行授权）。动某套方案再读它的 `DESIGN.md` 和 `CLAUDE.md`；动某块画布再读它的 `README.md`；做视觉探索、写简报、评估几家的版本，先读 `skills/design-craft/SKILL.md`。
 2. 新会话、新 worktree、换账号：照 `docs/sessions.md`「新会话接手」冷启动（`npm ci`、构建、`npm test` 全过），认清自己是哪个会话、能动哪些文件。只认提交过的东西。
-3. 每次开发前先问站主这次属于哪种程度（见「版本与 Git」）；站主已写明版本号就不用问。
+3. 动本体前先问站主这次属于哪种程度；站主已写明版本号就不用问，哪些活不用问见「版本与 Git」。
 4. 方案获批不等于开工许可：开始实现要站主明确说；「进入 Plan 阶段」只调研、提问、写文档。计划里上一个 Phase 验收后，下一个直接开工。
 5. 定过的不再问（跨方案的在 `ROADMAP.md`，方案的在它的 `DESIGN.md`）。要站主定的，工作中直接用提问功能（AskUserQuestion）问，别等写完长篇汇报再列问题。
 6. 保留站主手写的内容；工作区里不认识的改动多半是别的会话的，别动也别还原，先问。文档用中文，只写结论。
@@ -25,19 +25,21 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 用 Atelier 的项目（现在是 Pomelo、Pith，以后加的也一样）的会话，和本仓库的会话一样在这里做事、照本文件的规矩：
 
-- **先读本文件**：这次要用到本仓库（改视觉、同步方案、用 `dw` 看画布、改 Atelier 本身），开工前先读本文件，再照「开工前」读要读的。
-- **全部权限**：Atelier 本体（`bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录的规则和配置、`package.json`）和自己负责的那块（下表）都能直接编辑、优化、更新，照「版本与 Git」提交、打 tag，不用先问、不用另开会话。发现 Atelier 不顺，就在这里改，记进 `CHANGELOG.md`。
+- **先读本文件**：这次要用到本仓库（改视觉、同步方案、用 `dw` 看画布、改 Atelier 本身），先照「开工前」读要读的。
+- **全部权限**：Atelier 本体（`bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录的规则和配置、`package.json`）和自己负责的那块（下表）都能直接编辑、优化、更新，照「版本与 Git」提交、打 tag，不用先要权限、不用另开会话；给 Atelier 加功能仍要先问（「开发程度」）。发现 Atelier 不顺，就在这里改，记进 `CHANGELOG.md`。
 - **别家的方案先问**：下表里别的项目负责的方案、画布、工具，要改先问站主（核心约定 1）；站主同意的例外记在 `ROADMAP.md`「授权记录」。
 
 各会话负责的块（这块的发版、Design System 的发布、同步进消费方由它做）：
-- 本仓库的会话：Atelier 本体的计划（`ROADMAP.md`「接下来」）、`schemes/vermilion/`、`schemes/_template/`、`canvases/vermilion-*/`、还没有归属的新方案；留档的 `schemes/peck/`、`canvases/peck-*/`（Peck 的仓库已停止开发并删除，只作参考）。
+
+- 本仓库的会话：Atelier 本体的计划（`ROADMAP.md`「接下来」）、`schemes/vermilion/`、`schemes/_template/`、`canvases/vermilion-*/`、还没有归属的新方案；留档的 `schemes/peck/`、`canvases/peck-*/`（只作参考）。
 - Pomelo 的会话：`schemes/pomelo/`、`canvases/pomelo-*/`、`tooling/atlas/`、`tooling/handmade/`。
 - Pith 的会话：`schemes/pith/`、`canvases/pith-*/`、`tooling/pith/`。
+
 几个会话在同一个工作区里一起做：动之前读最新的；只 `git add` 自己改的文件；别人没提交的改动别动、别还原；共用的 `CHANGELOG.md`、`ROADMAP.md`「现在」的方案行、`README.md` 的方案表各写各的那一条。细则、第二条线的 Git 规矩在 `docs/sessions.md`。
 
 ## 版本与 Git
 
-- **版本号**：整个仓库一个版本号，记在 `package.json` 的 `version`（连 `package-lock.json`）。各方案自己的版本记在 `scheme.json`，给消费方的 tag 是 `<方案>-v<版本>`（`docs/adoption.md`），和仓库的版本号分开。
+- **两种版本号**：仓库的记在 `package.json` 的 `version`（连 `package-lock.json`），tag 是 `v<版本>`；各方案的记在自己的 `scheme.json`，给消费方的 tag 是 `<方案>-v<版本>`（`docs/adoption.md`）。
 - **本体才升仓库的版本号**：本体是 `bench/`、共用的 `tooling/`、`skills/`、`docs/`、根目录的规则和配置。谁改本体谁升，升之前读最新的 `package.json`。给某套方案、某块画布做的更新（方案发版、资产、画板、Design System、同步，连同只给一套方案用的 `tooling/<方案>/`）不升仓库版本、不打 `v<版本>`、不用问开发程度；方案版本升在 `scheme.json`、打 `<方案>-v<版本>`，提交信息写当前的仓库版本。
 - **开发程度**（本体），开工前先问站主（别的项目的会话顺手修小毛病、改顺手的，直接按小幅优化升，不用问；给 Atelier 加功能先问）：小幅优化、Bug 修复：1.0.0 → 1.0.1，不分 Phase。新增功能、大幅优化：1.0.0 → 1.1.0，分 Phase。1.0.0 → 2.0.0：由站主决定，分 Phase。
 - **正式版**：改 `package.json` 的版本，`CHANGELOG.md` 记一条，打 tag `v<版本>`。1.0.1 这类做完自动出；1.1.0、2.0.0 只在最后一轮收尾出，中间的 Phase 不出，除非站主要求。方案的 tag 由做这个方案的会话在提交后打。
@@ -45,10 +47,9 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 ## 仓库结构
 
-- `schemes/<方案>/`：一套视觉方案（`tokens/`、`marks/`、`motion/`、`type/`、`DESIGN.md`、`CLAUDE.md`、`scheme.json`，可选 `design-system/`、`history/`）；新方案用 `dw scheme new`（`docs/architecture.md`）。
-- `tooling/`：所有方案共用的脚本（`tooling/README.md`）。`canvases/<画布名>/`：一块画布或一个问卷页的全部源，`_lib/` 是共用零件（`canvases/README.md`）。
-- `bench/`：看画布的引擎，`dw` 命令行和 MCP、本地界面、运行时副本、测试（`bench/README.md`）。`skills/`：本仓库的 Skill（`.claude/skills`、`.agents/skills` 指向它）。
-- `.mcp.json`、`.codex/`、`.agents/`：各家 Agent 的项目级配置。`docs/`：细则。`history/`：历史归档，不是规则（`history/README.md`）。`dist/`、`scratch/`：不进 Git。
+- `schemes/<方案>/`：一套视觉方案，新方案用 `dw scheme new`（`docs/architecture.md`）。`tooling/`：共用的脚本。`canvases/<画布名>/`：一块画布或一个问卷页的全部源。`bench/`：看画布的引擎，`dw` 命令行、MCP、本地界面。
+- `skills/`：本仓库的 Skill，`.claude/skills`、`.agents/skills` 指向它。`.mcp.json`、`.codex/`、`.agents/`：各家 Agent 的项目级配置。
+- `history/`：历史线索，不是规则。`dist/`、`scratch/`：不进 Git。
 
 ## 核心约定
 
@@ -57,7 +58,7 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 3. **动效是时间的函数**：每个动效只写一份实现，既能实时播放，也能逐帧定格导出 GIF。
 4. **两档动效 `calm` / `expressive`**（`docs/motion-tiers.md`）：每个动效标明档位，带减弱动效下的静态终态。
 5. **资产状态** `draft` → `proposed` → `approved`：只有站主能批准；`approved` 的不改几何和参数，要改开新版本。
-6. **版本**：每个方案独立 semver，记在 `scheme.json` 和 `CHANGELOG.md`。
+6. **版本**：每个方案独立 semver，每一版在 `CHANGELOG.md` 记一条。
 7. **字体**：只有可再分发许可（OFL 等）的能转曲线或打包；系统字体只作原生运行时字体。许可登记在 `docs/licensing.md`。
 8. **产物预算**：图片 ≤ 1.5 MB，其他公开文件 ≤ 5 MB；GIF 以平涂色为主。
 9. **对比度**：改色过 APCA（正文 Lc ≥ 75，次要文字和交互色 Lc ≥ 60），明暗都验。Explore Deck 的探索页（EX）只提示、不挡，不过的写进交付说明；优化页（R）和方案必须过。
@@ -65,8 +66,8 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 ## 画布与 bench
 
-- 格式和 Claude 画布同一套（`project/canvas.json` 加 `*.dc.html`）；看、批、改名的分工，Explore Deck 的页名和两档门槛，都在 `canvases/README.md`。站主看、批，不改内容；批准退回只由站主做，Agent 只标「待批」。
-- 运行时（`bench/vendor/claude-design/`）不手改。服务只听 127.0.0.1，不加遥测。有 `dw` 的 MCP 就用它（`bench/README.md`「MCP」）；`node bench/bin/dw.js help` 列出全部命令。
+- 画布的格式、看和批的分工、Explore Deck 的页名和两档门槛，都在 `canvases/README.md`。站主看、批，不改内容；批准退回只由站主做，Agent 只标「待批」。
+- 运行时（`bench/vendor/claude-design/`）不手改。服务只听 127.0.0.1，不加遥测。有 `dw` 的 MCP 就用它（`bench/README.md`「MCP」）；命令看 `node bench/bin/dw.js help`。
 
 ## 验证
 
@@ -77,13 +78,14 @@ visual-atelier：站主的个人视觉仓库。多套视觉方案（`schemes/`�
 
 ## 采用、工具与 Skill
 
-- **采用**：单向复制已发版本到消费方，消费方不手改；每个消费方每次同步都要站主授权；同步前核对 tag；不用 `file:` 之类的本机链接（`docs/adoption.md`）。
+- **采用**：单向复制已发版本到消费方，消费方不手改；每个消费方每次同步都要站主授权（Pomelo 例外：资产批了就能同步）；同步前核对 tag；不用 `file:` 之类的本机链接（`docs/adoption.md`）。
 - **放哪**：脚本放 `tooling/`，引擎放 `bench/`，Skill 放 `skills/<名字>/SKILL.md`（自包含），不放用户全局目录。
 
 ## 文档职责
 
-同一件事只写一处，别处指过去。
-- `CLAUDE.md`：核心规则、仓库结构、文档职责，只放规则。`ROADMAP.md`：现在、接下来、知道的限制、跨方案的决定、现行授权，不写过程。`CHANGELOG.md`：做完且验证过的结果，不写待办。`README.md`：给站主看。
-- `docs/`：`sessions.md` 会话接手和分工、`workflow.md` 工作流和验证、`cloud.md` 发云端的做法、`architecture.md` 分层和新方案怎么起、`adoption.md` 同步到消费方、`motion-tiers.md` 动效档位、`licensing.md` 字体许可。
-- `canvases/README.md`、`bench/README.md`、`tooling/README.md`：画布的约定、引擎怎么用、每个脚本做什么和确定性。`skills/<名字>/SKILL.md`：一类活怎么做。
+同一件事只写一处，别处指过去；读代码、`dw help`、脚本开头就能知道的不写。
+
+- `CLAUDE.md`：核心规则，只放规则。`ROADMAP.md`：现在、接下来、知道的限制、跨方案的决定、现行授权，不写过程。`CHANGELOG.md`：做完且验证过的结果，不写待办。`README.md`：给站主看。
+- `docs/`：`docs/sessions.md` 会话接手和第二条线、`docs/workflow.md` 工作流和验证、`docs/cloud.md` 发云端、`docs/architecture.md` 分层和新方案怎么起、`docs/adoption.md` 同步到消费方、`docs/motion-tiers.md` 动效档位、`docs/licensing.md` 字体许可。
+- `canvases/README.md`、`bench/README.md`、`tooling/README.md`：画布的约定、引擎怎么用、脚本和确定性。`skills/<名字>/SKILL.md`：一类活怎么做。
 - `schemes/<方案>/` 的 `DESIGN.md`、`CLAUDE.md`、`scheme.json`：方案的视觉基线、规矩、版本。

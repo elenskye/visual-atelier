@@ -8,5 +8,5 @@
 - 改任何视觉基线前，先完整阅读 `DESIGN.md`。
 - `approved` 的资产不改几何与参数，要改开新版本。
 - 本方案的 token 与规则不得借用其他方案。
-- Design System 只从本目录生成：改 token、规则、组件或资产后，改 `design-system/` 与相关源文件，`npm run build:ds -- --scheme {{name}}` 重建，按 `tooling/README.md` 发布；不在 Design System 页面上直接改。
+- Design System 只从本目录生成：改 token、规则、组件或资产后，改 `design-system/` 与相关源文件，`npm run build:ds -- --scheme {{name}}` 重建，要发云端照 `docs/cloud.md`；不在 Design System 页面上直接改。
 - 探索和审看都加成 `canvases/{{name}}-explore/` 的一页（`canvases/README.md`「Explore Deck 的规矩」）。

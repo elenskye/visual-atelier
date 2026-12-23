@@ -2,7 +2,7 @@
 
 只在站主明确要求时做；平时画布和 Design System 只在本地。问卷页发出去给站主填，照 `skills/questionnaire`。
 
-`dw` 自己不联网：Agent 用 artifact 工具（claude-artifacts 的 `list_files`、`read_file`、`publish_files`、`upload_asset`、`create_from_type`，或 Claude Code 自带的 Artifact 工具）碰云端，把清单存成 JSON，交给 `dw` 列单子、核对。全部命令和参数见 `node bench/bin/dw.js help`（`target`、`pull`、`publish`、`verify`、`db`）。
+`dw` 自己不联网：Agent 用 artifact 工具（claude-artifacts 的 `list_files`、`read_file`、`publish_files`、`upload_asset`、`create_from_type`，或 Claude Code 自带的 Artifact 工具）碰云端，把清单存成 JSON，交给 `dw` 列单子、核对。命令和参数见 `node bench/bin/dw.js help`。
 
 ## 账号
 

@@ -2,38 +2,29 @@
 
 看画布的引擎：`canvases/` 里每块画布的本地版本历史、本地服务、无头截图自检。只给 Claude 和其他 Agent 用，不做编辑器。
 
-命令都在仓库根目录跑，依赖在根 `node_modules/`，Design System 页读根 `dist/`。第一次用见根目录 `README.md`「第一次用」，非交互 shell 见 `docs/sessions.md`「新会话接手」。全部命令和参数：`node bench/bin/dw.js help`，单条 `dw <命令> --help`。
+命令都在仓库根目录跑，全部命令和参数看 `node bench/bin/dw.js help`、`dw <命令> --help`；画布目录、运行时、端口、Chrome 位置在 `bench/config.json`。第一次用见根目录 `README.md`「第一次用」，非交互 shell 见 `docs/sessions.md`「新会话接手」。
 
-## 命令什么时候用
+容易选错的几条：
 
-| 要做的事 | 命令 |
-| --- | --- |
-| 看画布 | `dw serve` 打开 http://127.0.0.1:4321/ ；`dw open` 只给地址 |
-| 自检 | `dw check <画布名>`：减弱动效下截终态，查报错、版面、画布自带 `lint.mjs`；截图在 `canvases/<画布名>/.shots/check/` |
-| 看动效 | `dw frames`：不减弱动效按时间线截几帧拼总览，先点按钮加 `--click`；时间有一两百毫秒误差，只为看。要确定的导出用 `dw export`、`npm run build:motion` |
-| 导出 | `dw export`：PNG 或单文件 HTML（断网能开：React 打进文件，Google Fonts 只留这张板用到的字） |
-| 改名、删除 | `dw rename`、`dw delete`；删掉的进 `canvases/.trash/`（不进 Git），`dw trash` 看、`restore` 放回。改页之前自动存本地版本 |
-| 批准状态 | `dw review`；Agent 只能 `--propose` 标待批，批准、退回只由站主在界面里做 |
-| 版本 | `dw snapshot`、`versions`、`restore`；删板、改名、并画布之前先 `snapshot` |
-| Design System、方案 | `dw ds install <画布名> <方案>` 挂到画布；`dw scheme new` 起新方案（`docs/architecture.md`） |
-| 动效零件 | `dw motion list/export`，和 `npm run build:motion` 同一个函数 |
-| 页面存储 | `dw db <名字> survey/answers`（问卷答案） |
-| 断网缓存 | `dw offline`：联网时一次取齐 React 和字体分块，存进 `bench/.cache/cdn/`（不进 Git）；服务把外网请求改走 `/_cdn/`，React 按运行时写的 sha384 核对 |
-| 云端往返 | `dw target/pull/verify/publish`：只在站主要求时用，做法见 `docs/cloud.md` |
+- **自检和看动效**：`dw check` 减弱动效下截终态；`dw frames` 不减弱动效按时间线截几帧，有一两百毫秒误差，只为看。动效要确定的导出用 `npm run build:motion`；`dw export` 的 PNG 是实时截的，有动效的板两次可能不一样。
+- **删掉的**进 `canvases/.trash/`（不进 Git），`dw trash` 看、放回。
+- **批准状态**：Agent 只能 `dw review --propose` 标待批，批准、退回只由站主在界面里做。
+- **断网缓存**：`dw offline` 联网时一次取齐 React 和字体分块；服务把外网请求改走 `/_cdn/`。单文件 HTML 断网能开，也靠它先取过。
+- **云端往返**：`dw target/pull/verify/publish`，只在站主要求时用（`docs/cloud.md`）。
 
 ## 界面
 
-菜单五类，次序固定（`src/server/catalog.js`）：Design System（`/#/ds/<方案>`）、Motion Deck（`/#/motion/<方案>`）、Explore Deck（`/#/<画布名>?page=<页>&board=<文件>`）、Questionnaire（`/#/<名字>`，单独打开 `/c/<名字>/`）、Checks（`/#/qa/all`）。
+菜单五类，次序固定（`src/server/catalog.js`）：Design System（`/#/ds/<方案>`）、Motion Deck（`/#/motion/<方案>`）、Explore Deck（`/#/<画布名>?page=<页>&board=<文件>`，`page` 在 `canvas.json` 的 `pages` 里，没有分页就不写）、Questionnaire（`/#/<名字>`，单独打开 `/c/<名字>/`）、Checks（`/#/qa/all`）。
 
 - **不卡**：画布上的板按离视野中心的远近排队载入，载完 1.5 秒后看不见的、缩得很小的板定格（`src/board/embed.js`）；单张铺满、导出、自检都是画板原样。为的是 Pomelo「有板有眼」（WKWebView，共用主线程）不被拖慢。
-- **单张铺满**：双击画板或标题条上的 ⤢；`←`、`→` 换板，`Esc` 回画布。「对比」并排看另一张或本地某个旧版本，地址带 `&vs=<文件>` 或 `&vs=@<版本>`。
+- **单张铺满**：双击画板或标题条上的 ⤢。「对比」并排看另一张或本地某个旧版本，地址带 `&vs=<文件>` 或 `&vs=@<版本>`。
 - **Tweaks**：改了马上看到，不写回文件；站主说「就这个」，Agent 再改源。改过的值记在浏览器 `localStorage` 的 `dw.tweaks.<画布>`。
 - **改名、删除**：菜单里画布、页、画板后面的「⋯」。Design System、Motion Deck 只能改 bench 里显示的名字，记在 `bench/names.json`。板的改名、删板、删页记在画布目录的 `edits.json`，重跑页的生成器照它保留（`canvases/README.md`）。
 - **深色、减弱动效**：顶栏开关管所有画板；带 `dark` 参数的板直接改参数，其余由 `src/board/emulate.js` 模拟。
 - **批准状态**：板名后的小牌子（待批、已批准、退回；标完又改过多「· 改过」），记在这块画布 `db.json` 的 `review/<画板>`。
-- **Design System 页**：Colors 里 `color-` 后面那个词有别的 token 接着往下写的（`color-surface-cool` → surface，`color-surface` 也进去）自成一组，其余是 Palette；读构建好的那份（`npm run build:ds` 之后刷新）；构建没写出 index 时照 `system.json` 补，没上传过的资产也用本机构建的文件列出来。
-- **Motion Deck**：演示页就是逐帧导出那一页（`tooling/render/motion.mjs` 的 `partPage`）；拖时间轴是定格，和导出同一个算法（`tooling/lib/motion-harness.mjs`），预览面板藏起来时也准；「导出 GIF」调 `renderPart`，和 `npm run build:motion` 逐字节一样。
-- **Checks**：`npm run all` 上次的结果；「跑一遍」在后台启动 `tooling/qa/all.mjs`。数据在 `dist/qa/run.json`、`dist/<方案>/qa-report.json`、`dist/qa/watermark.json`。
+- **Design System 页**：Colors 里 `color-` 后面那个词有别的 token 接着往下写的（`color-surface-cool` → surface，`color-surface` 也进去）自成一组，其余是 Palette。读的是构建好的那份（`npm run build:ds` 之后刷新），没上传过的资产也用本机构建的文件列出来。
+- **Motion Deck**：拖时间轴是定格，和逐帧导出同一个算法，预览面板藏起来时也准；「导出 GIF」和 `npm run build:motion` 逐字节一样。
+- **Checks**：`npm run all` 上次的结果；「跑一遍」在后台启动它。
 
 ## 约定
 
@@ -41,6 +32,7 @@
 - 会改东西的请求（GET、HEAD 以外）都用 JSON 发，`Host` 和 `Origin`（带的话）要是 `127.0.0.1:<端口>` 或 `localhost:<端口>`：别处的网页改不了画布。不肯时回 `{ code, message }`，`message` 是中文。
 - 运行时 `vendor/claude-design/` 是 Claude 画布运行时的副本，不手改。换了运行时（`dw pull`、`verify`、`publish` 读到清单会提示），对照 sha256 整份换掉、更新 `runtime.json`、跑 `npm test`。
 - 测试：`npm test` 只在临时目录里跑，不碰真的 `canvases/`、`dist/`；`test/tools/` 要开着 `dw serve` 手动跑（`compare-cloud.mjs`、`check-tweaks.mjs`）。
+- 自检和截图遇到 Chrome 的报错页必须报错、不能当通过（沙箱拦了本机端口时 Chrome 会给一张报错页）：改 `src/server/headless.js` 要保住 `errorText`、`chrome-error://`、HTTP 状态这三条判断。
 - 画布目录可用环境变量 `DW_CANVASES=<目录>` 改（测试、试跑）。
 
 ## 给别的程序用
@@ -69,7 +61,7 @@ Pomelo「有板有眼」靠这一套在自己的窗口里启动、停止、看�
 
 - 只读工具标了 `readOnlyHint`，会删、会覆盖的标了 `destructiveHint`。
 - `check`、`frames` 的 `image: true` 把截图一起给回来，Agent 能看见。
-- `dw` 工具照命令行跑其余命令（拉回、发回、版本、动效导出、断网缓存……）。
+- 没有专门工具的命令用 `dw` 工具照命令行跑。
 - `serve_*`：几份同时开（主工作区和 worktree）各用各的 `port`；端口上开着的是别的仓库或 worktree 的 bench 时说换个端口，不当成自己的、也不停它。
 
 配置都在仓库里、进 Git，不写绝对路径，所以在新 worktree 里连的就是它自己的 `dw`（要先在那里 `npm ci`）。**每家第一次在一个文件夹里用都要站主点一次信任或批准**，记在各家用户目录里，不进仓库：
@@ -78,7 +70,7 @@ Pomelo「有板有眼」靠这一套在自己的窗口里启动、停止、看�
 | --- | --- | --- |
 | Claude Code | `.mcp.json` | 没批过时 `claude mcp get dw` 写「Pending approval」，非交互（`claude -p`）不问、直接不连：开一次 Claude Code 点同意，或在不进 Git 的 `.claude/settings.local.json` 写 `{"enabledMcpjsonServers": ["dw"]}`。新 worktree 要再批 |
 | Grok、Muse | 读 `.mcp.json` | 文件夹要被信任（Grok 第一次点信任或 `/hooks-trust`；Muse 选「Trust and continue」），Muse 每个 worktree 各点一次。Grok 工具名 `dw__<工具>`，看连上没有用 `grok mcp doctor` |
-| Codex | `.codex/config.toml` | 只在目录被信任时读：第一次问时同意，或 `~/.codex/config.toml` 给路径写 `trust_level = "trusted"`。项目里的优先。`codex mcp add` 只写用户配置 |
+| Codex | `.codex/config.toml` | 只在目录被信任时读：第一次问时同意，或 `~/.codex/config.toml` 给路径写 `trust_level = "trusted"`。项目里的优先。`codex mcp add` 只写用户配置。不问就只用标了 `readOnlyHint` 的工具 |
 | Antigravity（Argon） | `.agents/plugins/dw/`（`plugin.json` 加 `mcp_config.json`） | 它不读工作区根的 `.agents/mcp_config.json`，工作区里的 MCP 只能放进插件；全局配置在 `~/.gemini/config/mcp_config.json`，这里不用。命令行 `agy` 同样读这个插件，服务器名 `dw_dw`，用 `call_mcp_tool` 调，说明里点名 `dw_dw` 它才找得到 |
 
 Codex、Antigravity 的命令是 `/bin/sh -c 'exec "$(git rev-parse --show-toplevel)/bench/bin/dw-mcp.sh"'`，从仓库哪一层启动都找得到根。不读 `.mcp.json` 的 Agent 自己加一台：名字 `dw`，命令写本仓库（或 worktree）`bench/bin/dw-mcp.sh` 的完整路径。
@@ -90,16 +82,3 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocol
 ```
 
 调工具把第二行换成 `tools/call`，结果在 `result.content[0].text`（JSON 字符串）。
-
-## 目录
-
-代码目录看 `bench/src/` 自己的名字；要知道的几处：
-
-| 路径 | 内容 |
-| --- | --- |
-| `config.json` | 画布目录、运行时位置、端口、Chrome 位置 |
-| `names.json` | 站主在 bench 里给 Design System、Motion Deck 起的名字（没改过就没有） |
-| `bridges/claude/` | Claude「导出单文件 HTML」的外壳模板：`dw import` 解包、`dw export --html` 打包用 |
-| `.cache/` | 不进 Git：`cdn/` 断网缓存，`serve.log` MCP 启动的服务的输出 |
-
-别处：规矩 `CLAUDE.md`；画布的约定 `canvases/README.md`；云端 `docs/cloud.md`。

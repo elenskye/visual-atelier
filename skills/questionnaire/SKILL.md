@@ -16,18 +16,13 @@ description: 在 visual-atelier 里做一份问卷页，和站主对齐一个 Ph
 - 这份问卷要定的事、给站主的背景（只写结论，不贴过程）。问的是一轮视觉探索的简报时，题目照 `skills/design-craft/brief-template.md` 出（参照、反例、要避开的默认、真实任务、第一轮交什么都要问到）。
 - 名字：小写字母、数字、连字符，比如 `v1-phase2-questionnaire`。
 
-## 模板已经做好的
+## 模板里别动的
 
-不用自己写，也别删：
+题型、建议、每页的补充、核对页、明暗和手机宽度模板都做好了，照示例填题就行。几处看着能改、改了就坏的：
 
-- **题型**：单选、限数的多选（`max`）、矩阵（每行选一个）、文字（可不填）。
-- **建议**：`rec` 标「建议」（矩阵是一个圆点）；每页有「没选的都按建议填」，核对页能一次按建议填完全卷。
-- **每页的补充**：每页最后自动有「这一页想补充的」，存成 `note<页号>`。
-- **最后一页核对**：自动加，按页列出全部答案，没选的标红、能「去改」；提交以后还能改。
-- **存储**：`connectDb()` 每 100ms 看一次 `window.claude.use`，最多等 10 秒（云端运行时放上 `window.claude` 比页面脚本晚）。源码里照字面写着 `window.claude.use(`：本地 `dw serve` 只在看到这几个字时才注入本地版存储，别改写法。改了答案 500ms 后写一次 `{ answers, summary, submitted, submittedAt, updatedAt }`；`answers` 是原始值，`summary` 是「题号 题目」→「选中的文字」，Agent 直接读 `summary`。打开时谁的 `updatedAt` 新用谁。
-- **连不上存储时**：页头写「答案只存在这台设备上」，核对页的「复制答案」一直都在，站主贴回对话。
-- **样子是 Vermilion 朱红的**：tokens 写在 `/* vermilion:tokens */` 那一段，字体在 `<!-- vermilion:fonts -->` 那一段，由 `template/vermilion.mjs` 从构建好的 Design System 写进去，别手改；颜色配对明暗都过 APCA。
-- 手机宽度、明暗（跟系统，`?theme=dark` 能指定）、减弱动效都照顾到了。
+- **存储**：源码里照字面写着 `window.claude.use(`，本地 `dw serve` 只在看到这几个字时才注入本地版存储。云端运行时放上 `window.claude` 比页面脚本晚，所以 `connectDb()` 要轮询等它，不能只看一次。
+- **答案的样子**：`{ answers, summary, submitted, submittedAt, updatedAt }`；`answers` 是原始值，`summary` 是「题号 题目」→「选中的文字」，Agent 直接读 `summary`。
+- **样子是 Vermilion 朱红的**：`/* vermilion:tokens */` 和 `<!-- vermilion:fonts -->` 两段由 `template/vermilion.mjs` 从构建好的 Design System 写进去，别手改。
 
 ## 步骤
 
@@ -37,7 +32,7 @@ description: 在 visual-atelier 里做一份问卷页，和站主对齐一个 Ph
    - `README.md`：问卷链接（发了再填）、每页有哪些题、答案存在哪。
 2. **写题**：只改 `<script>` 开头「改这里」那一段，下面的不动。
    - `SURVEY.title` 是顶栏的名字，`SURVEY.key` 是本机暂存用的名字，每份问卷不一样。
-   - `PAGES` 每页 `{ name, title, lead, note?, items }`，一页 3–8 题。题的写法照那一段开头的注释和示例：单选 `single`、多选 `multi`（`max`）、矩阵 `rows`（`scale` 加 `rows`，行多时用 `groups` 分块）、文字 `text`。题的 `id` 全卷不能重复。
+   - `PAGES` 每页 `{ name, title, lead, note?, items }`，一页 3–8 题。题的写法照那一段开头的注释和示例。题的 `id` 全卷不能重复。
    - 能给建议的都给 `rec`，站主可以一键照建议填；纯粹核对事实的题（「看过没问题吗」）不给。
    - **选项配示意图**：会改变样子、流程的选项都写 `fig`（一小段内联 SVG 或图），别只靠文字；纯文字的选项站主看不出在比什么。
    - **出问卷之前先用提问功能问**几个会改变问卷走向的决定，问卷里不再问；对话里已经定了的写成「已经定了」列出来，不再问。
@@ -66,6 +61,5 @@ description: 在 visual-atelier 里做一份问卷页，和站主对齐一个 Ph
 
 ## 验证
 
-- `dw check <名字>` 通过，截图看过。
-- 本地点一题，`dw db` 读得到；页面顶上是「已连接」而不是「答案只存在这台设备上」。测试答案删干净。
+- 步骤 3 全过，测试答案删干净。
 - 发到云端的：打开链接能填，`db_get` 读得到。

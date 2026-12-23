@@ -20,7 +20,6 @@ description: 在 visual-atelier 中沉淀、创建或迭代可复用 Agent 技�
 ## 输入
 
 - 要沉淀的做法：从哪几次工作里来、步骤、命令、踩过的坑。
-- 现有的 `skills/README.md` 和相关的 `SKILL.md`。
 
 ## 步骤
 

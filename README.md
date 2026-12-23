@@ -1,6 +1,6 @@
 # visual-atelier
 
-公开的个人视觉仓库。多套视觉方案，每套独立定义自己的色彩、图形、字标与动效，共用同一套构建与导出工具；画布的源和看画布的引擎也在这里。产出是 SVG、PNG、GIF 与动效零件。
+公开的个人视觉仓库。多套视觉方案（`schemes/`），每套独立定义自己的色彩、图形、字标与动效，共用同一套构建与导出工具（`tooling/`）；画布的源（`canvases/`）和看画布的引擎（`bench/`）也在这里。
 
 | 方案 | 给谁用 | 状态 |
 | --- | --- | --- |
@@ -11,12 +11,10 @@
 
 ## 开始
 
-- 每个目录、每份文档管什么：`CLAUDE.md`「仓库结构」「文档职责」。
-- 想知道做到哪了、下一步做什么：读 `ROADMAP.md`。
-- 想了解规则：读 `CLAUDE.md`；做视觉探索先读 `skills/design-craft/SKILL.md`。
-- 想了解整体设计：读 `docs/architecture.md`。
-- 看画布：读 `bench/README.md`。画布发云端只在站主要求时做（`docs/cloud.md`）。
-- 新建一套方案：`node bench/bin/dw.js scheme new <方案名> --title <显示名>`（`docs/architecture.md`「新方案怎么起」）。
+- 做到哪了、下一步做什么：`ROADMAP.md`。
+- 规则，每份文档管什么：`CLAUDE.md`。
+- 整体设计、新建一套方案：`docs/architecture.md`。
+- 看画布：`bench/README.md`。
 
 ## 第一次用
 
@@ -26,7 +24,7 @@
 nvm use && npm ci
 ```
 
-完整构建一次（五、六分钟，动效 GIF 占大头；Agent 跑要把超时设够或放到后台。Design System 页和挂到画布上都用构建产物）。浏览器用系统的 Chrome；不想用就先 `npx playwright-core install chromium` 下载一个，去掉前面的环境变量：
+完整构建一次（五、六分钟，动效 GIF 占大头；Agent 跑要把超时设够或放到后台。Design System 页和挂到画布上都用构建产物）。浏览器用系统的 Chrome：
 
 ```bash
 VA_BROWSER_CHANNEL=chrome npm run build
@@ -42,7 +40,12 @@ npm test
 node bench/bin/dw.js offline
 ```
 
-浏览器怎么选：环境变量 `VA_CHROMIUM`（可执行文件路径）优先，其次 `VA_BROWSER_CHANNEL`（`chrome` 或 `msedge`）。两个都没设时：`npm run …` 的构建和导出用 playwright-core 下载的 Chromium（没下载就报错，告诉你怎么办）；bench（`npm test`、`dw check`、`dw frames`、Motion Deck、Checks）直接用系统的 Chrome，所以 `npm test` 不用带变量。Agent 在非交互的 shell、沙箱里跑要注意的，见 `docs/sessions.md`「新会话接手」。
+浏览器有两条启动路径，`VA_CHROMIUM`（可执行文件路径）在两边都最优先：
+
+- **构建和导出**（`npm run …`）：再看 `VA_BROWSER_CHANNEL`（`chrome` 或 `msedge`）；都没设就用 playwright-core 自己的 Chromium，要先 `npx playwright-core install chromium`。bench 的 Motion Deck、Checks 也走这条，没设时改用系统的 Chrome。
+- **bench 截图**（`dw check`、`dw frames`、`dw export`）：再看 `CHROME_PATH`，然后是 `bench/config.json` 里写的位置，默认是系统的 Chrome；不看 `VA_BROWSER_CHANNEL`。
+
+所以 `npm test` 和 `dw` 平时都不用带变量。Agent 在非交互的 shell、沙箱里跑要注意的，见 `docs/sessions.md`「新会话接手」。
 
 ## 常用命令
 
@@ -53,4 +56,4 @@ npm run serve        本地看画布：http://127.0.0.1:4321/
 open dist/catalog/index.html   用浏览器浏览所有资产与动效
 ```
 
-全部工具和参数见 `tooling/README.md`，`dw` 的全部命令见 `node bench/bin/dw.js help`。Agent 用的 MCP 服务 `dw`：三家的配置都在仓库里，工具清单和怎么看连上没有见 `bench/README.md`「MCP」。
+脚本见 `tooling/README.md`，`dw` 的全部命令见 `node bench/bin/dw.js help`，Agent 用的 MCP 服务见 `bench/README.md`「MCP」。
